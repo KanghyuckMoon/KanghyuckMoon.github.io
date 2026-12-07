@@ -1,0 +1,155 @@
+---
+import { groups, projects, imageFor, repoFor, videoFor } from '../data/portfolio';
+const first = projects[0];
+const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+<section id="work" class="section cartridge-gallery" aria-labelledby="work-title" data-cartridge-gallery>
+  <header class="section-head">
+    <div><p class="eyebrow">01 / CARTRIDGE COLLECTION</p><h2 id="work-title">작품 컬렉션</h2><p>게임 칩을 선택하면 작품과 제가 맡은 일을 미리 볼 수 있어요.</p></div>
+    <div class="filters" role="group" aria-label="작품 분류" data-filters hidden>
+      <button type="button" data-filter="all" aria-pressed="true">전체</button>
+      {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
+    </div>
+  </header>
+
+  <section id="reader-preview" class="reader" aria-labelledby="reader-title" data-reader data-theme={first.group}>
+    <div class="reader-topbar"><span><b></b> CARTRIDGE READER</span><span data-position>{number(0)} / {number(projects.length - 1)}</span></div>
+    <div class="reader-content" data-swap>
+      <div class="reader-media">
+        <img data-preview-image src={imageFor(first)} alt={first.title + ' 플레이 영상 썸네일'} width="640" height="360" decoding="async" />
+        <span class="caption" data-caption>플레이 영상 썸네일</span>
+      </div>
+      <div class="reader-copy">
+        <p class="eyebrow" data-preview-kind>{groups[first.group]} / {first.type}</p>
+        <h3 id="reader-title" data-preview-title>{first.title}</h3>
+        <p data-preview-summary>{first.summary}</p>
+        <p class="credit" data-preview-role>{first.role}</p>
+        <ul class="tags preview-tags" aria-label="기술" data-preview-tags>{first.stack.map(tag => <li>{tag}</li>)}</ul>
+        <div class="reader-actions">
+          <a class="button primary" data-detail href={pathFor(first)}>작품 상세 ↗</a>
+          <a class="button secondary" data-video href={videoFor(first) ?? undefined} hidden={!first.video}>플레이 영상 ↗</a>
+          <a class="button secondary" data-repo href={repoFor(first)}>GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rack-top"><span>SELECT A CARTRIDGE</span><span class="keyboard-hint">← → 키로 선택</span></div>
+  <div class="rack" data-rack role="group" aria-label="작품 게임 칩" hidden>
+    {projects.map((project, index) => (
+      <button type="button" class="cartridge" aria-pressed={index === 0 ? 'true' : 'false'} aria-label={project.title + ' 미리보기'} aria-controls="reader-preview"
+        data-cartridge data-group={project.group} data-pos={number(index)}
+        data-title={project.title} data-kind={groups[project.group] + ' / ' + project.type} data-summary={project.summary}
+        data-credit={project.role} data-stack={project.stack.join('|')} data-image={imageFor(project)}
+        data-detail-url={pathFor(project)} data-repo-url={repoFor(project)} data-video-url={videoFor(project) ?? ''}>
+        <span class="chip-pin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="chip-label">
+          <img src={imageFor(project)} alt="" width="320" height="180" loading="lazy" decoding="async" />
+          <span class="chip-meta"><b>{number(index)}</b>{groups[project.group]}</span>
+          <span class="chip-title">{project.title}</span>
+        </span>
+        <span class="chip-edge" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+  <p class="sr" role="status" data-gallery-status></p>
+  <noscript><ul>{projects.map(project => <li><a href={pathFor(project)}>{project.title}</a></li>)}</ul></noscript>
+</section>
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-cartridge-gallery]');
+  if (gallery) {
+    const reader = gallery.querySelector<HTMLElement>('[data-reader]');
+    const swap = gallery.querySelector<HTMLElement>('[data-swap]');
+    const rack = gallery.querySelector<HTMLElement>('[data-rack]');
+    const filterBar = gallery.querySelector<HTMLElement>('[data-filters]');
+    const status = gallery.querySelector<HTMLElement>('[data-gallery-status]');
+    const cards = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-cartridge]'));
+    const filters = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const thumb = gallery.querySelector<HTMLImageElement>('[data-preview-image]');
+    const detail = gallery.querySelector<HTMLAnchorElement>('[data-detail]');
+    const repo = gallery.querySelector<HTMLAnchorElement>('[data-repo]');
+    const video = gallery.querySelector<HTMLAnchorElement>('[data-video]');
+    const tagList = gallery.querySelector<HTMLElement>('[data-preview-tags]');
+    let active = cards[0];
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const visible = () => cards.filter(card => !card.hidden);
+    const write = (key: string, value: string) => {
+      const el = gallery.querySelector<HTMLElement>('[' + key + ']');
+      if (el) { el.textContent = value; }
+    };
+
+    function select(card: HTMLButtonElement, fromClick = false) {
+      if (card.hidden || card === active) { return; }
+      const { group, pos, title, kind, summary, credit, stack, image, detailUrl, repoUrl, videoUrl } = card.dataset;
+      if (!title || !group || !detailUrl || !repoUrl || !image) { return; }
+      active = card;
+      cards.forEach(item => item.setAttribute('aria-pressed', String(item === card)));
+      if (reader) { reader.dataset.theme = group; }
+      write('data-position', (pos ?? '') + ' / ' + String(cards.length).padStart(2, '0'));
+      write('data-preview-kind', kind ?? '');
+      write('data-preview-title', title);
+      write('data-preview-summary', summary ?? '');
+      write('data-preview-role', credit ?? '');
+      write('data-caption', videoUrl ? '플레이 영상 썸네일' : '프로젝트 개념 표지');
+      if (thumb) {
+        thumb.src = image;
+        thumb.alt = title + (videoUrl ? ' 플레이 영상 썸네일' : ' 프로젝트 개념 표지');
+      }
+      if (detail) { detail.href = detailUrl; }
+      if (repo) { repo.href = repoUrl; }
+      if (video) {
+        video.hidden = !videoUrl;
+        if (videoUrl) { video.href = videoUrl; }
+        else { video.removeAttribute('href'); }
+      }
+      if (tagList) {
+        tagList.replaceChildren(...(stack ?? '').split('|').filter(Boolean).map(value => {
+          const li = document.createElement('li');
+          li.textContent = value;
+          return li;
+        }));
+      }
+      if (status) { status.textContent = title + ' 미리보기 선택'; }
+      if (!reduced.matches) {
+        swap?.getAnimations().forEach(animation => animation.cancel());
+        swap?.animate([{opacity:.48, transform:'translateY(7px)'},{opacity:1, transform:'translateY(0)'}], {duration:240,easing:'ease-out'});
+      }
+      if (fromClick && reader && window.matchMedia('(max-width: 540px)').matches && reader.getBoundingClientRect().bottom < 100) {
+        reader.scrollIntoView({block:'start',behavior:reduced.matches ? 'instant' : 'smooth'});
+      }
+    }
+
+    if (rack && filterBar && cards.length) {
+      rack.hidden = false;
+      filterBar.hidden = false;
+      cards.forEach(card => card.addEventListener('click', event => select(card, event.detail > 0)));
+      filters.forEach(filter => filter.addEventListener('click', () => {
+        const key = filter.dataset.filter;
+        cards.forEach(card => { card.hidden = key !== 'all' && card.dataset.group !== key; });
+        filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
+        const next = visible();
+        if (active.hidden && next.length) { select(next[0]); }
+        if (status) { status.textContent = filter.textContent + ' 작품 ' + next.length + '개 표시 · ' + active.dataset.title + ' 선택'; }
+      }));
+      rack.addEventListener('keydown', event => {
+        const entries = visible();
+        const index = entries.findIndex(card => card === event.target);
+        if (index < 0 || !entries.length) { return; }
+        const columns = getComputedStyle(rack).gridTemplateColumns.split(' ').length;
+        let next = index;
+        if (event.key === 'ArrowRight') { next = index + 1; }
+        else if (event.key === 'ArrowLeft') { next = index - 1; }
+        else if (event.key === 'ArrowDown') { next = index + columns; }
+        else if (event.key === 'ArrowUp') { next = index - columns; }
+        else if (event.key === 'Home') { next = 0; }
+        else if (event.key === 'End') { next = entries.length - 1; }
+        else { return; }
+        event.preventDefault();
+        const card = entries[((next % entries.length) + entries.length) % entries.length];
+        card.focus();
+        select(card);
+      });
+    }
+  }
+</script>

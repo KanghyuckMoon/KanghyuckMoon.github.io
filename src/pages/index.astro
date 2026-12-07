@@ -1,7 +1,8 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { github, groups, projects, imageFor } from '../data/portfolio';
+import { github } from '../data/portfolio';
+import CartridgeGallery from '../components/CartridgeGallery.astro';
 ---
 <PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
   <div class="shell">
@@ -32,52 +33,7 @@ import { github, groups, projects, imageFor } from '../data/portfolio';
         <figcaption><b>개발 작업 기록</b><span>SWITCH-INSPIRED THEME</span></figcaption>
       </figure>
     </section>
-    <section id="work" class="section" aria-labelledby="work-title">
-      <header class="section-head">
-        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">만들어 온 것들</h2><p>무엇을 만들었고, 그중 어떤 일을 맡았는지.</p></div>
-        <div class="filters" id="work-filters" role="group" aria-label="작품 분류" hidden>
-          <button type="button" data-filter="all" aria-pressed="true">전체</button>
-          {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
-        </div>
-      </header>
-      <p class="sr" id="work-status" role="status"></p>
-      <div class="grid">
-        {projects.map((project, i) => (
-          <article class="project" data-project={project.group}>
-            <a class="visual" href={'/work/' + project.slug + '/'} tabindex="-1" aria-hidden="true">
-              <img src={imageFor(project)} alt="" width="640" height="360" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-              <span class="index">{String(i + 1).padStart(2, '0')} / {groups[project.group]}</span>
-            </a>
-            <div class="card-body">
-              <span class="kind">{project.type}</span>
-              <h3>{project.title}</h3>
-              <p class="desc">{project.summary}</p>
-              <ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul>
-              <a class="card-link" href={'/work/' + project.slug + '/'} aria-label={project.title + ' 자세히 보기'}>자세히 보기 ↗</a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
+    <CartridgeGallery />
     <aside class="below" aria-label="더 알아보기"><span>게임을 만들며 배운 것과 실험의 기록.</span><a href="/blog/#videos">블로그에서 게임 영상 보기 ↗</a></aside>
   </div>
 </PortfolioLayout>
-<script>
-  const filters = document.querySelector<HTMLElement>('#work-filters');
-  const status = document.querySelector<HTMLElement>('#work-status');
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
-  const buttons = Array.from(filters?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? []);
-  if (filters && cards.length && buttons.length) {
-    filters.hidden = false;
-    buttons.forEach(button => button.addEventListener('click', () => {
-      const key = button.dataset.filter;
-      let count = 0;
-      cards.forEach(card => {
-        card.hidden = key !== 'all' && card.dataset.project !== key;
-        if (!card.hidden) { count++; }
-      });
-      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      if (status) { status.textContent = button.textContent + ' 작품 ' + count + '개 표시'; }
-    }));
-  }
-</script>
