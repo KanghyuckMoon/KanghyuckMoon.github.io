@@ -1,86 +1,20 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
+import PortfolioLayout from './PortfolioLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
-
 type Props = CollectionEntry<'blog'>['data'];
-
 const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
-
-<html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
-
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class="last-updated-on">
-										Last updated on <FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html>
+<PortfolioLayout title={title + ' | 문강혁'} description={description}>
+  <article class="shell detail post">
+    <a class="back" href="/blog/">← 개발 블로그</a>
+    <p class="eyebrow">DEV LOG</p><h1>{title}</h1>
+    <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · 수정 <FormattedDate date={updatedDate} /></span>}</p>
+    {heroImage && <Image class="hero-image" width={860} height={430} src={heroImage} alt="" />}
+    <div class="prose"><slot /></div>
+  </article>
+</PortfolioLayout>
+<style>
+.hero-image{width:100%;height:auto;max-height:430px;object-fit:cover;border-radius:6px;margin:1.6rem 0}.prose{margin-top:1.6rem;color:var(--muted);overflow-wrap:anywhere}.prose :global(h1),.prose :global(h2),.prose :global(h3),.prose :global(h4){color:var(--ink);margin:1.5em 0 .55em}.prose :global(p),.prose :global(ul),.prose :global(ol),.prose :global(blockquote){margin:.85em 0}.prose :global(a){color:var(--accent)}.prose :global(pre){padding:.9rem;max-width:100%;overflow:auto}.prose :global(table){display:block;max-width:100%;overflow:auto}.prose :global(img){height:auto}
+</style>

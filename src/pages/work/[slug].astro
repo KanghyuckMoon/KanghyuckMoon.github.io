@@ -1,0 +1,30 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import { projects, groups, imageFor, repoFor, videoFor } from '../../data/portfolio';
+export function getStaticPaths() {
+  return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const video = videoFor(project);
+---
+<PortfolioLayout title={project.title + ' | 문강혁'} description={project.summary}>
+  <article class="shell detail">
+    <a class="back" href="/#work">← 작품 목록</a>
+    <p class="eyebrow">{groups[project.group]} / {project.type}</p>
+    <h1>{project.title}</h1>
+    <p class="lede">{project.summary}</p>
+    <div class="actions">
+      <a class="button primary" href={repoFor(project)}>GitHub 저장소 ↗</a>
+      {video && <a class="button" href={video}>플레이 영상 ↗</a>}
+    </div>
+    <figure class="cover">
+      <img src={imageFor(project)} width="640" height="360" alt={project.title + (video ? ' 플레이 영상 썸네일' : ' 프로젝트 표지')} />
+      <figcaption>{video ? '기존 플레이 영상의 썸네일' : '프로젝트 개념 표지 · 실제 실행 화면 아님'}</figcaption>
+    </figure>
+    <div class="detail-copy">
+      <section aria-labelledby="role"><h2 id="role">제작 노트</h2><p>{project.role}</p></section>
+      <section aria-labelledby="idea"><h2 id="idea">살펴볼 지점</h2><p>{project.note}</p></section>
+    </div>
+    <div class="below"><ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul><a href="/#work">다른 작품 보기 ↗</a></div>
+  </article>
+</PortfolioLayout>

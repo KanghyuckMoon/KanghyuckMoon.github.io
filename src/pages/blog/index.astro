@@ -1,114 +1,23 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import BaseHead from '../../components/BaseHead.astro';
-import Footer from '../../components/Footer.astro';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
-import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
-
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+import { isTemplatePost } from '../../data/blog';
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const examples = posts.filter(isTemplatePost);
+const entries = posts.filter(post => !isTemplatePost(post));
 ---
-
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{
-						posts.map((post) => (
-							<li>
-								<a href={`/blog/${post.id}/`}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title">{post.data.title}</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</p>
-								</a>
-							</li>
-						))
-					}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
+<PortfolioLayout title="개발 블로그 | 문강혁" description="게임 개발과 기술 실험에 대한 문강혁의 기록입니다.">
+  <article class="shell detail blog-index">
+    <p class="eyebrow">DEV LOG</p><h1>개발 블로그</h1>
+    <p class="lede">게임을 만들며 해결한 문제와, 그 과정에서 해본 실험을 기록하는 공간입니다.</p>
+    <section class="blog-section" aria-labelledby="posts">
+      <h2 id="posts">개발 글</h2>
+      {entries.length ? <ul class="posts">{entries.map(post => <li><a href={'/blog/' + post.id + '/'}>{post.data.title}</a><FormattedDate date={post.data.pubDate} /><p>{post.data.description}</p></li>)}</ul> : <p>아직 올린 개발 글이 없어요. 그동안 만든 것은 <a href="/#work">작품 목록</a>에서 볼 수 있습니다.</p>}
+    </section>
+    {examples.length > 0 && <details class="examples"><summary>기존 Astro 예제 글</summary><ul>{examples.map(post => <li><a href={'/blog/' + post.id + '/'}>{post.data.title}</a></li>)}</ul></details>}
+  </article>
+</PortfolioLayout>
+<style>
+.blog-section,.examples{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted)}.blog-section h2,.examples summary{color:var(--ink);margin-bottom:.45rem}.examples summary{cursor:pointer}.blog-index a{color:var(--accent);text-underline-offset:4px}.posts{list-style:none;margin:0;padding:0}.posts li{padding:.75rem 0;border-bottom:1px solid var(--line)}.posts time{margin-left:.8rem;font-size:.8rem}.posts li p{margin-top:.35rem}
+</style>

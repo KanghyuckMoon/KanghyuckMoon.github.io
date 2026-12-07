@@ -1,49 +1,83 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { github, groups, projects, imageFor } from '../data/portfolio';
 ---
-
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This template
-				serves as a lightweight, minimally-styled starting point for anyone looking to build a personal
-				website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a>{' '}
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>{' '}
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+<PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
+  <div class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">KANGHYUCK MOON / GAME DEVELOPER</p>
+        <h1 id="hero-title">규칙을 바꿔 보고,<br /><strong>직접 만들어 봅니다.</strong></h1>
+        <p>안녕하세요, 문강혁입니다. Unity와 C#으로 게임을 만들다가 생긴 질문을 멀티플레이, 객체 탐지, 하드웨어 실험으로 이어가고 있습니다.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">작품 보기 <span aria-hidden="true">↓</span></a>
+          <a class="button" href={github}>GitHub 프로필 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="instrument">
+        <svg viewBox="0 0 464 290" aria-hidden="true" focusable="false">
+          <defs><pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#243849" stroke-width="1"/></pattern></defs>
+          <path fill="url(#grid)" d="M0 0h464v290H0z" />
+          <path d="M38 224h109V149h72v-39h92V64h112M38 244h174v-34h157v-50h54" fill="none" stroke="#3b6d73" stroke-width="2.5" />
+          <g fill="#80efd6"><circle cx="38" cy="224" r="4"/><circle cx="423" cy="64" r="4"/><circle cx="423" cy="160" r="4"/></g>
+          <path d="M48 67h80v55H48z" fill="#172c39" stroke="#4d7883"/>
+          <path d="M83 80h12v19H83zM71 92h36v8H71z" fill="#80efd6"/>
+          <path d="M179 105h80v72h-80z" fill="#142832" stroke="#80efd6" stroke-width="2"/>
+          <path d="M203 127l-10 10 10 10m32-20 10 10-10 10m-14-24-6 29" fill="none" stroke="#80efd6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M326 79h93v65h-93z" fill="#172c39" stroke="#4d7883"/>
+          <path d="m339 118 11-16 12 23 12-28 12 18h19" fill="none" stroke="#9bdcf5" stroke-width="2.8"/>
+          <g font-family="monospace" font-size="11" fill="#acc4cf" letter-spacing="2"><text x="49" y="57">01 / INPUT</text><text x="181" y="196">02 / RULE</text><text x="326" y="68">03 / PLAY</text></g>
+        </svg>
+        <figcaption><b>개발 작업 기록</b><span>GAME / SYSTEM / HARDWARE</span></figcaption>
+      </figure>
+    </section>
+    <section id="work" class="section" aria-labelledby="work-title">
+      <header class="section-head">
+        <div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">만들어 온 것들</h2><p>무엇을 만들었고, 그중 어떤 일을 맡았는지.</p></div>
+        <div class="filters" id="work-filters" role="group" aria-label="작품 분류" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">전체</button>
+          {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
+        </div>
+      </header>
+      <p class="sr" id="work-status" role="status"></p>
+      <div class="grid">
+        {projects.map((project, i) => (
+          <article class="project" data-project={project.group}>
+            <a class="visual" href={'/work/' + project.slug + '/'} tabindex="-1" aria-hidden="true">
+              <img src={imageFor(project)} alt="" width="640" height="360" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="index">{String(i + 1).padStart(2, '0')} / {groups[project.group]}</span>
+            </a>
+            <div class="card-body">
+              <span class="kind">{project.type}</span>
+              <h3>{project.title}</h3>
+              <p class="desc">{project.summary}</p>
+              <ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul>
+              <a class="card-link" href={'/work/' + project.slug + '/'} aria-label={project.title + ' 자세히 보기'}>자세히 보기 ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+    <aside class="below" aria-label="더 알아보기"><span>게임을 만들며 배운 것과 실험의 기록.</span><a href="/blog/">개발 블로그 ↗</a></aside>
+  </div>
+</PortfolioLayout>
+<script>
+  const filters = document.querySelector<HTMLElement>('#work-filters');
+  const status = document.querySelector<HTMLElement>('#work-status');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-project]'));
+  const buttons = Array.from(filters?.querySelectorAll<HTMLButtonElement>('[data-filter]') ?? []);
+  if (filters && cards.length && buttons.length) {
+    filters.hidden = false;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const key = button.dataset.filter;
+      let count = 0;
+      cards.forEach(card => {
+        card.hidden = key !== 'all' && card.dataset.project !== key;
+        if (!card.hidden) { count++; }
+      });
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      if (status) { status.textContent = button.textContent + ' 작품 ' + count + '개 표시'; }
+    }));
+  }
+</script>
