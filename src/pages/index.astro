@@ -8,28 +8,28 @@ import { github, groups, projects, imageFor } from '../data/portfolio';
     <section class="hero" aria-labelledby="hero-title">
       <div>
         <p class="eyebrow">KANGHYUCK MOON / GAME DEVELOPER</p>
-        <h1 id="hero-title">규칙을 바꿔 보고,<br /><strong>직접 만들어 봅니다.</strong></h1>
-        <p>안녕하세요, 문강혁입니다. Unity와 C#으로 게임을 만들다가 생긴 질문을 멀티플레이, 객체 탐지, 하드웨어 실험으로 이어가고 있습니다.</p>
+        <h1 id="hero-title">궁금한 건,<br /><strong>무엇이든 직접.</strong></h1>
+        <p>안녕하세요, 게임 프로그래머 문강혁입니다. 제가 가장 존경하는 사람은 <strong>이와타 사토루</strong>입니다. 궁금한 건 직접 만들어 보고, 동작할 때까지 확인하는 태도를 중요하게 생각합니다.</p>
         <div class="actions">
           <a class="button primary" href="#work">작품 보기 <span aria-hidden="true">↓</span></a>
           <a class="button" href={github}>GitHub 프로필 <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <figure class="instrument">
-        <svg viewBox="0 0 464 290" aria-hidden="true" focusable="false">
-          <defs><pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#243849" stroke-width="1"/></pattern></defs>
-          <path fill="url(#grid)" d="M0 0h464v290H0z" />
-          <path d="M38 224h109V149h72v-39h92V64h112M38 244h174v-34h157v-50h54" fill="none" stroke="#3b6d73" stroke-width="2.5" />
-          <g fill="#80efd6"><circle cx="38" cy="224" r="4"/><circle cx="423" cy="64" r="4"/><circle cx="423" cy="160" r="4"/></g>
-          <path d="M48 67h80v55H48z" fill="#172c39" stroke="#4d7883"/>
-          <path d="M83 80h12v19H83zM71 92h36v8H71z" fill="#80efd6"/>
-          <path d="M179 105h80v72h-80z" fill="#142832" stroke="#80efd6" stroke-width="2"/>
-          <path d="M203 127l-10 10 10 10m32-20 10 10-10 10m-14-24-6 29" fill="none" stroke="#80efd6" stroke-width="3" stroke-linecap="round"/>
-          <path d="M326 79h93v65h-93z" fill="#172c39" stroke="#4d7883"/>
-          <path d="m339 118 11-16 12 23 12-28 12 18h19" fill="none" stroke="#9bdcf5" stroke-width="2.8"/>
-          <g font-family="monospace" font-size="11" fill="#acc4cf" letter-spacing="2"><text x="49" y="57">01 / INPUT</text><text x="181" y="196">02 / RULE</text><text x="326" y="68">03 / PLAY</text></g>
-        </svg>
-        <figcaption><b>개발 작업 기록</b><span>GAME / SYSTEM / HARDWARE</span></figcaption>
+      <figure class="instrument switch-console">
+        <div class="console-body">
+          <div class="controller controller-left" aria-hidden="true"><span class="control-sign">−</span><span class="stick"></span><span class="direction"><i></i><i></i><i></i><i></i></span><span class="capture"></span></div>
+          <div class="console-screen">
+            <p class="screen-mark"><span></span> KANGHYUCK MOON <small>HOME</small></p>
+            <div class="screen-grid">
+              <span class="screen-tile focus-tile"><b aria-hidden="true">✦</b><small>GAME</small></span>
+              <span class="screen-tile"><b aria-hidden="true">⌘</b><small>SYSTEM</small></span>
+              <span class="screen-tile"><b aria-hidden="true">▦</b><small>HARDWARE</small></span>
+            </div>
+            <p class="screen-footer">BUILD <span>·</span> PLAY <span>·</span> EXPLORE</p>
+          </div>
+          <div class="controller controller-right" aria-hidden="true"><span class="control-sign">+</span><span class="direction"><i></i><i></i><i></i><i></i></span><span class="stick"></span><span class="capture"></span></div>
+        </div>
+        <figcaption><b>개발 작업 기록</b><span>SWITCH-INSPIRED THEME</span></figcaption>
       </figure>
     </section>
     <section id="work" class="section" aria-labelledby="work-title">
@@ -59,7 +59,7 @@ import { github, groups, projects, imageFor } from '../data/portfolio';
         ))}
       </div>
     </section>
-    <aside class="below" aria-label="더 알아보기"><span>게임을 만들며 배운 것과 실험의 기록.</span><a href="/blog/">개발 블로그 ↗</a></aside>
+    <aside class="below" aria-label="더 알아보기"><span>게임을 만들며 배운 것과 실험의 기록.</span><a href="/blog/#videos">블로그에서 게임 영상 보기 ↗</a></aside>
   </div>
 </PortfolioLayout>
 <script>
