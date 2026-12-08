@@ -1,27 +1,37 @@
 ---
 import { github } from '../data/portfolio';
 const path = Astro.url.pathname;
-const onBlog = path.startsWith('/blog');
-const onAbout = path.startsWith('/about');
+const home = path === '/';
 ---
 <header class="topbar">
-  <a class="brand" href="/" aria-label="문강혁 포트폴리오 홈"><span class="brand-mark" aria-hidden="true">KM</span><span>문강혁</span></a>
-  <nav aria-label="주 메뉴">
-    <a href="/#arcade" aria-current={path.startsWith('/play/') ? 'page' : undefined}>게임</a>
-    <a href="/#work">작품</a>
-    <a href="/about/" aria-current={onAbout ? 'page' : undefined}>소개</a>
-    <a href="/blog/" aria-current={onBlog ? 'page' : undefined}>블로그</a>
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="문강혁 포트폴리오 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>BX23</strong>
+    </a>
+    <nav aria-label="주 메뉴">
+      <a href={home ? '#home' : '/#home'} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>소개</a>
+      <a href={home ? '#work' : '/#work'} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>작품</a>
+      <a href="/blog/" aria-current={path.startsWith('/blog') ? 'location' : undefined}>블로그</a>
+    </nav>
     <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
-  </nav>
+  </div>
 </header>
 <style>
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(1120px,calc(100% - 48px));height:72px;margin:auto;border-bottom:1px solid var(--line,#273342)}
-.brand{display:inline-flex;align-items:center;gap:.65rem;color:var(--ink,#16202b);font-weight:750;text-decoration:none;white-space:nowrap}
-.brand-mark{display:grid;place-items:center;width:34px;height:34px;box-shadow:inset -4px 0 var(--warm,#ff6f64);background:var(--accent,#52d6ed);color:#111922;border-radius:4px;font:750 .78rem ui-monospace,monospace}
-nav{display:flex;align-items:center;gap:clamp(.75rem,3vw,1.75rem);font-size:.9rem}
-nav a{display:inline-flex;align-items:center;min-height:40px;color:var(--ink,#16202b);text-decoration:none;white-space:nowrap}
-nav a:hover,nav a[aria-current]{color:var(--accent,#14665a);text-decoration:underline;text-underline-offset:5px}
-.github-link{padding:.35rem .62rem;border:1px solid var(--line,#273342);border-radius:4px}
-@media(max-width:540px){.topbar{width:calc(100% - 32px);height:60px;gap:.45rem}.brand{gap:.4rem;font-size:.86rem}.brand-mark{width:26px;height:26px;font-size:.68rem}nav{gap:.64rem;font-size:.78rem}.github-link{padding:.28rem .38rem}}
-@media(max-width:360px){.github-link{display:none}}
+  .topbar{background:#0d141e;border-bottom:1px solid var(--edge)}
+  .topbar-inner{width:min(1120px,calc(100% - clamp(32px,9vw,100px)));margin:auto;min-height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+  .topbar a{text-decoration:none}
+  .brand{display:inline-flex;align-items:center;gap:9px;justify-self:start;min-height:44px;font-size:1.18rem;line-height:1;letter-spacing:-.06em}
+  .brand-mark{display:flex;gap:3px;align-items:center;transform:skewX(-15deg)}
+  .brand-mark i{width:8px;height:19px;background:var(--accent)}
+  .brand-mark i+i{height:11px;background:var(--warm)}
+  nav{display:flex;gap:clamp(2px,2vw,20px)}
+  nav a{display:flex;align-items:center;min-height:66px;padding:0 8px;color:var(--muted);font-size:.87rem;font-weight:700;white-space:nowrap}
+  nav a:hover,nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
+  .github-link{justify-self:end;color:var(--muted);font-size:.84rem;white-space:nowrap}
+  .github-link:hover{color:var(--accent)}
+  @media(max-width:420px){
+    .topbar-inner{grid-template-columns:1fr auto;min-height:57px}
+    nav a{min-height:56px;padding:0 7px}
+    .github-link{display:none}
+  }
 </style>

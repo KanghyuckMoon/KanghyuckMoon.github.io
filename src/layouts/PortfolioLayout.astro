@@ -10,12 +10,12 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#14171d" />
+    <meta name="theme-color" content="#0b1119" />
     <link rel="icon" href="/portfolio-mark.svg" type="image/svg+xml" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={[{ interior: Astro.url.pathname !== '/' }]}>
     <a class="skip" href="#main">본문으로 건너뛰기</a>
     <Header />
     <main id="main"><slot /></main>

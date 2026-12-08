@@ -13,7 +13,7 @@ const isApp = game.genre === '웹 앱';
   <article class="shell play-page">
     <a class="back" href="/#arcade">← 웹 아케이드</a>
     <header>
-      <div><h1>{game.title}</h1><p class="lede">{game.description}</p></div>
+      <div><p class="eyebrow">{game.genre}</p><h1>{game.title}</h1><p class="lede">{game.description}</p></div>
       {game.build && <a class="button" href={game.source}>{game.sourceLabel} ↗</a>}
     </header>
     <div class="player" data-player>
@@ -57,8 +57,8 @@ const isApp = game.genre === '웹 앱';
   .back{color:var(--accent);text-underline-offset:4px}
   header,.play-info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
   header{margin:.8rem 0 1.25rem}
-  h1{font-size:clamp(2rem,5.8vw,4rem);line-height:1.1;letter-spacing:-.06em;margin-bottom:.45rem}
-  .player{background:#070b10;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+  h1{font-size:clamp(2rem,6.2vw,4.6rem);line-height:1.1;letter-spacing:-.065em;margin:.2rem 0 .45rem}
+  .player{background:#070b10;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 15px 45px #0004}
   .player:fullscreen{border:0;border-radius:0}
   .launch{position:relative;display:grid;place-items:center;width:100%;height:100%;text-decoration:none}
   .launch img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.45}

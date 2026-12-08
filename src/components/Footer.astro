@@ -3,10 +3,11 @@ import { github } from '../data/portfolio';
 ---
 <footer class="site-footer">
   <span>문강혁 <span aria-hidden="true">/</span> Kanghyuck Moon</span>
-  <span><a href={github}>GitHub ↗</a> <a href="/rss.xml">RSS ↗</a></span>
+  <nav aria-label="하단 메뉴"><a href="/#arcade">웹 아케이드</a><a href={github}>GitHub ↗</a><a href="/rss.xml">RSS ↗</a></nav>
 </footer>
 <style>
-.site-footer{box-sizing:border-box;width:min(1120px,calc(100% - 48px));display:flex;justify-content:space-between;gap:1rem;margin:4rem auto 0;padding:1.35rem 0 1.6rem;border-top:1px solid var(--line,#273342);color:var(--muted,#47566a);font-size:.82rem}
-.site-footer a{color:inherit;text-underline-offset:4px;margin-left:.65rem}
-@media(max-width:540px){.site-footer{width:calc(100% - 32px);font-size:.74rem}}
+.site-footer{width:min(1120px,calc(100% - clamp(32px,9vw,100px)));display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem 1.5rem;margin:2.5rem auto 0;padding:1.15rem 0 1.5rem;border-top:1px solid var(--edge);color:var(--muted);font-size:.82rem}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.site-footer a{text-underline-offset:4px}
+.site-footer a:hover{color:var(--accent)}
 </style>

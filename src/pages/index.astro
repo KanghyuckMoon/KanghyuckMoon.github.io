@@ -1,38 +1,140 @@
 ---
+import { Image } from 'astro:assets';
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import CartridgeGallery from '../components/CartridgeGallery.astro';
 import Arcade from '../components/Arcade.astro';
+import galagaArtwork from '../assets/gameplay/galaga82.jpg';
+import bouncyArtwork from '../assets/gameplay/bouncy-gum.jpg';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { playPath, webGames } from '../data/web-games';
+import '../styles/home.css';
+
+const artwork = { galaga82: galagaArtwork, 'bouncy-gum': bouncyArtwork };
+const featuredGames = webGames.flatMap(game => {
+  const image = artwork[game.slug as keyof typeof artwork];
+  return image ? [{ ...game, image, link: playPath(game) }] : [];
+});
 ---
 <PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
-  <div class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <p class="eyebrow">KANGHYUCK MOON / GAME DEVELOPER</p>
-        <h1 id="hero-title">어떤 일이든,<br /><strong>최선을 다합니다.</strong></h1>
-        <p>안녕하세요, 게임 프로그래머 문강혁입니다. 제가 가장 존경하는 사람은 <strong>이와타 사토루</strong>입니다. 제게 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다한다는 뜻입니다.</p>
-        <div class="actions">
-          <a class="button primary" href="#arcade">게임 플레이 <span aria-hidden="true">▶</span></a>
-          <a class="button" href="#work">작품 보기 <span aria-hidden="true">↓</span></a>
+  <div class="portfolio-home" data-portfolio-home>
+    <div class="motion-stage" data-stage>
+      <div class="motion-backdrop" aria-hidden="true">
+        <div class="motion-grid"></div>
+        <div class="motion-glint"></div>
+        <div class="motion-reel">
+          <div class="ambient-panel ambient-game"><Image src={galagaArtwork} alt="" loading="eager" /><span>Galaga82</span></div>
+          <div class="ambient-panel ambient-gum"><Image src={bouncyArtwork} alt="" loading="eager" /><span>Bouncy Gum</span></div>
+        </div>
+        <div class="motion-shade"></div>
+      </div>
+
+      <section class="motion-home" id="home" aria-labelledby="hero-title">
+        <div class="motion-intro">
+          <p class="motion-role intro-role">게임 프로그래머 <span aria-hidden="true"></span> Unity &amp; C#</p>
+          <h1 id="hero-title" class="intro-name" tabindex="-1">문강혁<span>.</span></h1>
+          <p class="intro-description">게임을 만들며 조작과 규칙을 실험합니다.</p>
+          <div class="motion-actions intro-actions">
+            <a class="button primary" href="#work">작품 열기 <span aria-hidden="true">↗</span></a>
+            <a class="button" href="#intro">더 알아보기 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="motion-work" id="work" aria-labelledby="featured-title">
+        <header class="motion-screen-head">
+          <div><p class="motion-role">Unity &amp; C#</p><h2 id="featured-title" tabindex="-1">직접 만든 작품</h2></div>
+          <a class="button" href="#home">← 소개로</a>
+        </header>
+        <div class="motion-work-grid">
+          {featuredGames.map(game => (
+            <article class="motion-project">
+              <a href={game.link}>
+                <Image src={game.image} alt="" />
+                <span class="motion-project-info"><span><small>{game.genre}</small><strong>{game.title}</strong></span><b aria-hidden="true">↗</b></span>
+              </a>
+              <p>{game.description}</p>
+            </article>
+          ))}
+          <article class="motion-project">
+            <a href="/work/marker-maker/">
+              <span class="motion-marker" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="motion-project-info"><span><small>레벨 도구 · 팀 프로젝트</small><strong>마커메이커</strong></span><b aria-hidden="true">↗</b></span>
+            </a>
+            <p>마커로 길을 만드는 게임의 맵 시스템과 에디터.</p>
+          </article>
+        </div>
+        <div class="motion-work-links"><a href="#collection">전체 작품 ↓</a><a href="#arcade">웹 아케이드 ↓</a></div>
+      </section>
+    </div>
+
+    <section id="intro" class="motion-about" aria-labelledby="intro-title">
+      <div class="shell">
+        <div><p class="motion-role">Kanghyuck Moon</p><h2 id="intro-title">어떤 일이든,<br />최선을 다합니다.</h2></div>
+        <div>
+          <p>제가 가장 존경하는 개발자는 이와타 사토루입니다. 제게 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.</p>
+          <p>게임의 규칙을 바꿔 보고, 웹캠과 FPGA처럼 화면 밖의 입력도 소프트웨어에 연결해 봅니다.</p>
+          <a class="motion-more" href="/about/">개발자 소개 ↗</a>
         </div>
       </div>
-      <figure class="instrument switch-console">
-        <div class="console-body">
-          <div class="controller controller-left" aria-hidden="true"><span class="control-sign">−</span><span class="stick"></span><span class="direction"><i></i><i></i><i></i><i></i></span><span class="capture"></span></div>
-          <div class="console-screen">
-            <p class="screen-mark"><span></span> KANGHYUCK MOON <small>HOME</small></p>
-            <div class="screen-grid">
-              <a class="screen-tile focus-tile" href="#arcade"><b aria-hidden="true">▶</b><small>게임</small></a>
-              <a class="screen-tile" href="#work"><b aria-hidden="true">▦</b><small>작품</small></a>
-              <a class="screen-tile" href="/blog/#videos"><b aria-hidden="true">▷</b><small>영상</small></a>
-            </div>
-          </div>
-          <div class="controller controller-right" aria-hidden="true"><span class="control-sign">+</span><span class="direction"><i></i><i></i><i></i><i></i></span><span class="stick"></span><span class="capture"></span></div>
-        </div>
-      </figure>
     </section>
-    <Arcade />
-    <CartridgeGallery />
 
+    <div class="shell motion-library">
+      <CartridgeGallery />
+      <Arcade />
+    </div>
   </div>
 </PortfolioLayout>
+<script>
+  const home = document.querySelector<HTMLElement>('[data-portfolio-home]');
+  const stage = home?.querySelector<HTMLElement>('[data-stage]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const workAnchors = new Set(['#work', '#collection', '#arcade', '#reader-preview']);
+  const aboutAnchors = new Set(['#home', '#intro']);
+
+  if (home && stage) {
+    const page = home;
+    const backdrop = stage;
+    const nav = document.querySelector<HTMLElement>('.topbar nav');
+
+    function show(hash: string) {
+      const scene = workAnchors.has(hash) ? 'work' : 'home';
+      if (page.dataset.scene === scene) return;
+      page.dataset.scene = scene;
+      nav?.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      nav?.querySelector('[data-home-nav="' + scene + '"]')?.setAttribute('aria-current', 'location');
+    }
+
+    show(location.hash);
+    window.addEventListener('hashchange', () => show(location.hash));
+
+    document.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+      if (!link || link.origin !== location.origin || link.pathname !== location.pathname) return;
+      const { hash } = link;
+      if (!workAnchors.has(hash) && !aboutAnchors.has(hash)) return;
+      show(hash);
+      if (hash === '#work' || hash === '#home') {
+        document.getElementById(hash === '#work' ? 'featured-title' : 'hero-title')?.focus({ preventScroll: true });
+      }
+    });
+
+    page.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || page.dataset.scene !== 'work') return;
+      show('#home');
+      location.hash = 'home';
+      document.getElementById('hero-title')?.focus({ preventScroll: true });
+    });
+
+    backdrop.addEventListener('pointermove', event => {
+      if (motion.matches || event.pointerType !== 'mouse' || page.dataset.scene !== 'home') return;
+      const bounds = backdrop.getBoundingClientRect();
+      backdrop.style.setProperty('--mx', ((event.clientX - bounds.left) / bounds.width - .5).toFixed(3));
+      backdrop.style.setProperty('--my', ((event.clientY - bounds.top) / bounds.height - .5).toFixed(3));
+    });
+    backdrop.addEventListener('pointerleave', () => {
+      backdrop.style.removeProperty('--mx');
+      backdrop.style.removeProperty('--my');
+    });
+  }
+</script>

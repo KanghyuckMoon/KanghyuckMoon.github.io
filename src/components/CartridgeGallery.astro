@@ -2,11 +2,10 @@
 import { groups, projects, imageFor, repoFor, videoFor } from '../data/portfolio';
 const first = projects[0];
 const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
-const number = (index: number) => String(index + 1).padStart(2, '0');
 ---
-<section id="work" class="section cartridge-gallery" aria-labelledby="work-title" data-cartridge-gallery>
+<section id="collection" class="section cartridge-gallery" aria-labelledby="work-title" data-cartridge-gallery>
   <header class="section-head">
-    <div><p class="eyebrow">01 / CARTRIDGE COLLECTION</p><h2 id="work-title">작품 컬렉션</h2><p>게임 칩을 선택하면 작품과 제가 맡은 일을 미리 볼 수 있어요.</p></div>
+    <div><h2 id="work-title">작품 컬렉션</h2><p>작품을 선택해 제작 과정과 제가 맡은 일을 살펴보세요.</p></div>
     <div class="filters" role="group" aria-label="작품 분류" data-filters hidden>
       <button type="button" data-filter="all" aria-pressed="true">전체</button>
       {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
@@ -14,7 +13,6 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
   </header>
 
   <section id="reader-preview" class="reader" aria-labelledby="reader-title" data-reader data-theme={first.group}>
-    <div class="reader-topbar"><span><b></b> CARTRIDGE READER</span><span data-position>{number(0)} / {number(projects.length - 1)}</span></div>
     <div class="reader-content" data-swap>
       <div class="reader-media">
         <img data-preview-image src={imageFor(first)} alt={first.title + ' 플레이 영상 썸네일'} width="640" height="360" decoding="async" />
@@ -35,21 +33,19 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
     </div>
   </section>
 
-  <div class="rack-top"><span>SELECT A CARTRIDGE</span><span class="keyboard-hint">← → 키로 선택</span></div>
-  <div class="rack" data-rack role="group" aria-label="작품 게임 칩" hidden>
+  <div class="rack-top"><span>작품 선택</span><span class="keyboard-hint">방향키로 선택</span></div>
+  <div class="rack" data-rack role="group" aria-label="작품 미리보기" hidden>
     {projects.map((project, index) => (
       <button type="button" class="cartridge" aria-pressed={index === 0 ? 'true' : 'false'} aria-label={project.title + ' 미리보기'} aria-controls="reader-preview"
-        data-cartridge data-group={project.group} data-pos={number(index)}
+        data-cartridge data-group={project.group}
         data-title={project.title} data-kind={groups[project.group] + ' / ' + project.type} data-summary={project.summary}
         data-credit={project.role} data-stack={project.stack.join('|')} data-image={imageFor(project)}
         data-detail-url={pathFor(project)} data-repo-url={repoFor(project)} data-video-url={videoFor(project) ?? ''}>
-        <span class="chip-pin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span class="chip-label">
           <img src={imageFor(project)} alt="" width="320" height="180" loading="lazy" decoding="async" />
-          <span class="chip-meta"><b>{number(index)}</b>{groups[project.group]}</span>
+          <span class="chip-meta">{groups[project.group]}</span>
           <span class="chip-title">{project.title}</span>
         </span>
-        <span class="chip-edge" aria-hidden="true"></span>
       </button>
     ))}
   </div>
@@ -81,12 +77,11 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
 
     function select(card: HTMLButtonElement, fromClick = false) {
       if (card.hidden || card === active) { return; }
-      const { group, pos, title, kind, summary, credit, stack, image, detailUrl, repoUrl, videoUrl } = card.dataset;
+      const { group, title, kind, summary, credit, stack, image, detailUrl, repoUrl, videoUrl } = card.dataset;
       if (!title || !group || !detailUrl || !repoUrl || !image) { return; }
       active = card;
       cards.forEach(item => item.setAttribute('aria-pressed', String(item === card)));
       if (reader) { reader.dataset.theme = group; }
-      write('data-position', (pos ?? '') + ' / ' + String(cards.length).padStart(2, '0'));
       write('data-preview-kind', kind ?? '');
       write('data-preview-title', title);
       write('data-preview-summary', summary ?? '');
