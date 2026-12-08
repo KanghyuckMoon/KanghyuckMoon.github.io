@@ -8,7 +8,7 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 ---
 <PortfolioLayout title={title + ' | 문강혁'} description={description}>
   <article class="shell detail post">
-    <a class="back" href="/blog/">← 개발 블로그</a>
+    <a class="back" href="/blog/">← 게시글</a>
     <p class="eyebrow">DEV LOG</p><h1>{title}</h1>
     <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · 수정 <FormattedDate date={updatedDate} /></span>}</p>
     {heroImage && <Image class="hero-image" width={860} height={430} src={heroImage} alt="" />}

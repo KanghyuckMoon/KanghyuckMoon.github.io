@@ -1,11 +1,12 @@
 ---
-import { groups, projects, imageFor, repoFor, videoFor } from '../data/portfolio';
-const first = projects[0];
-const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
+import { groups } from '../data/portfolio';
+import { workEntries } from '../data/work';
+import FormattedDate from './FormattedDate.astro';
+const first = workEntries[0];
 ---
 <section id="collection" class="section cartridge-gallery" aria-labelledby="work-title" data-cartridge-gallery>
   <header class="section-head">
-    <div><h2 id="work-title">작품 컬렉션</h2><p>작품을 선택해 제작 과정과 제가 맡은 일을 살펴보세요.</p></div>
+    <div><h2 id="work-title">작품 컬렉션</h2><p>GitHub 등록일 기준 최신순</p></div>
     <div class="filters" role="group" aria-label="작품 분류" data-filters hidden>
       <button type="button" data-filter="all" aria-pressed="true">전체</button>
       {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
@@ -15,19 +16,18 @@ const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
   <section id="reader-preview" class="reader" aria-labelledby="reader-title" data-reader data-theme={first.group}>
     <div class="reader-content" data-swap>
       <div class="reader-media">
-        <img data-preview-image src={imageFor(first)} alt={first.title + ' 플레이 영상 썸네일'} width="640" height="360" decoding="async" />
-        <span class="caption" data-caption>플레이 영상 썸네일</span>
+        <img data-preview-image src={first.cover} alt="" width="640" height="360" decoding="async" />
       </div>
       <div class="reader-copy">
         <p class="eyebrow" data-preview-kind>{groups[first.group]} / {first.type}</p>
         <h3 id="reader-title" data-preview-title>{first.title}</h3>
         <p data-preview-summary>{first.summary}</p>
-        <p class="credit" data-preview-role>{first.role}</p>
+        <p class="credit" data-preview-role hidden={!first.role}>{first.role}</p>
         <ul class="tags preview-tags" aria-label="기술" data-preview-tags>{first.stack.map(tag => <li>{tag}</li>)}</ul>
         <div class="reader-actions">
-          <a class="button primary" data-detail href={pathFor(first)}>작품 상세 ↗</a>
-          <a class="button secondary" data-video href={videoFor(first) ?? undefined} hidden={!first.video}>플레이 영상 ↗</a>
-          <a class="button secondary" data-repo href={repoFor(first)}>GitHub ↗</a>
+          <a class="button primary" data-detail href={first.href}>작품 상세 ↗</a>
+          <a class="button secondary" data-video href={first.video} hidden={!first.video}>플레이 영상 ↗</a>
+          <a class="button secondary" data-repo href={first.repo} hidden={!first.repo}>GitHub ↗</a>
         </div>
       </div>
     </div>
@@ -35,22 +35,22 @@ const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
 
   <div class="rack-top"><span>작품 선택</span><span class="keyboard-hint">방향키로 선택</span></div>
   <div class="rack" data-rack role="group" aria-label="작품 미리보기" hidden>
-    {projects.map((project, index) => (
+    {workEntries.map((project, index) => (
       <button type="button" class="cartridge" aria-pressed={index === 0 ? 'true' : 'false'} aria-label={project.title + ' 미리보기'} aria-controls="reader-preview"
         data-cartridge data-group={project.group}
         data-title={project.title} data-kind={groups[project.group] + ' / ' + project.type} data-summary={project.summary}
-        data-credit={project.role} data-stack={project.stack.join('|')} data-image={imageFor(project)}
-        data-detail-url={pathFor(project)} data-repo-url={repoFor(project)} data-video-url={videoFor(project) ?? ''}>
+        data-credit={project.role} data-stack={project.stack.join('|')} data-image={project.cover}
+        data-detail-url={project.href} data-repo-url={project.repo} data-video-url={project.video}>
         <span class="chip-label">
-          <img src={imageFor(project)} alt="" width="320" height="180" loading="lazy" decoding="async" />
-          <span class="chip-meta">{groups[project.group]}</span>
+          <img src={project.cover} alt="" width="320" height="180" loading="lazy" decoding="async" />
+          <span class="chip-meta">{groups[project.group]} · <FormattedDate date={new Date(project.addedAt)} /></span>
           <span class="chip-title">{project.title}</span>
         </span>
       </button>
     ))}
   </div>
   <p class="sr" role="status" data-gallery-status></p>
-  <noscript><ul>{projects.map(project => <li><a href={pathFor(project)}>{project.title}</a></li>)}</ul></noscript>
+  <noscript><ul>{workEntries.map(project => <li><a href={project.href}>{project.title}</a></li>)}</ul></noscript>
 </section>
 <script>
   const gallery = document.querySelector<HTMLElement>('[data-cartridge-gallery]');
@@ -66,6 +66,7 @@ const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
     const detail = gallery.querySelector<HTMLAnchorElement>('[data-detail]');
     const repo = gallery.querySelector<HTMLAnchorElement>('[data-repo]');
     const video = gallery.querySelector<HTMLAnchorElement>('[data-video]');
+    const creditText = gallery.querySelector<HTMLElement>('[data-preview-role]');
     const tagList = gallery.querySelector<HTMLElement>('[data-preview-tags]');
     let active = cards[0];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -78,21 +79,24 @@ const pathFor = (project: typeof first) => '/work/' + project.slug + '/';
     function select(card: HTMLButtonElement, fromClick = false) {
       if (card.hidden || card === active) { return; }
       const { group, title, kind, summary, credit, stack, image, detailUrl, repoUrl, videoUrl } = card.dataset;
-      if (!title || !group || !detailUrl || !repoUrl || !image) { return; }
+      if (!title || !group || !detailUrl || !image) { return; }
       active = card;
       cards.forEach(item => item.setAttribute('aria-pressed', String(item === card)));
       if (reader) { reader.dataset.theme = group; }
       write('data-preview-kind', kind ?? '');
       write('data-preview-title', title);
       write('data-preview-summary', summary ?? '');
-      write('data-preview-role', credit ?? '');
-      write('data-caption', videoUrl ? '플레이 영상 썸네일' : '프로젝트 개념 표지');
-      if (thumb) {
-        thumb.src = image;
-        thumb.alt = title + (videoUrl ? ' 플레이 영상 썸네일' : ' 프로젝트 개념 표지');
+      if (creditText) {
+        creditText.textContent = credit ?? '';
+        creditText.hidden = !credit;
       }
+      if (thumb) { thumb.src = image; }
       if (detail) { detail.href = detailUrl; }
-      if (repo) { repo.href = repoUrl; }
+      if (repo) {
+        repo.hidden = !repoUrl;
+        if (repoUrl) { repo.href = repoUrl; }
+        else { repo.removeAttribute('href'); }
+      }
       if (video) {
         video.hidden = !videoUrl;
         if (videoUrl) { video.href = videoUrl; }

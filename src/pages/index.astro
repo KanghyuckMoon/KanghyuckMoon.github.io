@@ -6,14 +6,10 @@ import Arcade from '../components/Arcade.astro';
 import galagaArtwork from '../assets/gameplay/galaga82.jpg';
 import bouncyArtwork from '../assets/gameplay/bouncy-gum.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { playPath, webGames } from '../data/web-games';
+import { workEntries } from '../data/work';
+import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/home.css';
-
-const artwork = { galaga82: galagaArtwork, 'bouncy-gum': bouncyArtwork };
-const featuredGames = webGames.flatMap(game => {
-  const image = artwork[game.slug as keyof typeof artwork];
-  return image ? [{ ...game, image, link: playPath(game) }] : [];
-});
+const latestWork = workEntries.slice(0, 3);
 ---
 <PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
   <div class="portfolio-home" data-portfolio-home>
@@ -42,26 +38,19 @@ const featuredGames = webGames.flatMap(game => {
 
       <section class="motion-work" id="work" aria-labelledby="featured-title">
         <header class="motion-screen-head">
-          <div><p class="motion-role">Unity &amp; C#</p><h2 id="featured-title" tabindex="-1">직접 만든 작품</h2></div>
-          <a class="button" href="#home">← 소개로</a>
+          <h2 id="featured-title" tabindex="-1">최신 작품</h2>
+          <a class="button" href="#home">← 메인으로</a>
         </header>
         <div class="motion-work-grid">
-          {featuredGames.map(game => (
+          {latestWork.map(project => (
             <article class="motion-project">
-              <a href={game.link}>
-                <Image src={game.image} alt="" />
-                <span class="motion-project-info"><span><small>{game.genre}</small><strong>{game.title}</strong></span><b aria-hidden="true">↗</b></span>
+              <a href={project.href}>
+                <img src={project.cover} alt="" width="640" height="360" loading="lazy" decoding="async" />
+                <span class="motion-project-info"><span><small><FormattedDate date={new Date(project.addedAt)} /></small><strong>{project.title}</strong></span><b aria-hidden="true">↗</b></span>
               </a>
-              <p>{game.description}</p>
+              <p>{project.summary}</p>
             </article>
           ))}
-          <article class="motion-project">
-            <a href="/work/marker-maker/">
-              <span class="motion-marker" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="motion-project-info"><span><small>레벨 도구 · 팀 프로젝트</small><strong>마커메이커</strong></span><b aria-hidden="true">↗</b></span>
-            </a>
-            <p>마커로 길을 만드는 게임의 맵 시스템과 에디터.</p>
-          </article>
         </div>
         <div class="motion-work-links"><a href="#collection">전체 작품 ↓</a><a href="#arcade">웹 아케이드 ↓</a></div>
       </section>

@@ -3,6 +3,7 @@ const builds = '/web-builds/';
 
 type WebGame = {
   slug: string;
+  addedAt: string;
   title: string;
   genre: string;
   description: string;
@@ -17,6 +18,7 @@ type WebGame = {
 export const webGames: WebGame[] = [
   {
     slug: 'galaga82',
+    addedAt: '2021-06-24',
     title: 'Galaga82',
     genre: '2D 슈팅',
     description: '여러 대의 기체를 한꺼번에 조종하는 슈팅 게임.',
@@ -29,6 +31,7 @@ export const webGames: WebGame[] = [
   },
   {
     slug: 'diceportal',
+    addedAt: '2022-07-16',
     title: 'DicePortal',
     genre: '퍼즐',
     description: '주사위를 움직이고 돌려서 포털을 통과한 총알이 깃발에 닿도록 만드는 게임잼 퍼즐.',
@@ -40,6 +43,7 @@ export const webGames: WebGame[] = [
   },
   {
     slug: 'bouncy-gum',
+    addedAt: '2022-08-21',
     title: 'Bouncy Gum',
     genre: '플랫포머',
     description: '껌을 밟은 공을 움직여 마법의 얼음을 찾아가는 게임잼 플랫포머.',
@@ -51,6 +55,7 @@ export const webGames: WebGame[] = [
   },
   {
     slug: 'ggmrestaurant',
+    addedAt: '2021-12-15',
     title: '경기게임마이스터고 급식표',
     genre: '웹 앱',
     description: 'Unity에서 REST API를 사용해 학교 급식표를 조회하는 프로젝트.',

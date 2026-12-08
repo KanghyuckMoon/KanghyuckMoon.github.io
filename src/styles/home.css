@@ -69,14 +69,7 @@
 }
 .motion-project a:hover { border-color: var(--cyan); transform: translateY(-5px); }
 .motion-project:nth-child(2) a:hover { border-color: var(--red); }
-.motion-project img, .motion-marker { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
-.motion-marker {
-  display: flex; justify-content: center; align-items: center; gap: 8%; overflow: hidden;
-  background: linear-gradient(125deg,#16435d,#1f2842 55%,#612245);
-}
-.motion-marker i { height: 35%; width: 13%; border: 2px solid var(--cyan); transform: rotate(-21deg) skew(-8deg); border-radius: 3px; box-shadow: inset 0 0 15px #00d0e836; }
-.motion-marker i:nth-child(2) { transform: rotate(14deg); height: 47%; border-color: #d8eaf8; }
-.motion-marker i:nth-child(3) { transform: rotate(35deg); border-color: var(--red); }
+.motion-project img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; }
 .motion-project-info { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 10px 12px; }
 .motion-project-info small { display: block; color: var(--muted); font-size: .72rem; }
 .motion-project-info strong { display: block; font-weight: 820; font-size: clamp(15px,2.3vw,22px); letter-spacing: -.04em; }

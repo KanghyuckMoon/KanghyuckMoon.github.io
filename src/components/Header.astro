@@ -9,9 +9,9 @@ const home = path === '/';
       <span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>BX23</strong>
     </a>
     <nav aria-label="주 메뉴">
-      <a href={home ? '#home' : '/#home'} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>소개</a>
+      <a href={home ? '#home' : '/#home'} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>메인</a>
+      <a href="/blog/" aria-current={path.startsWith('/blog') ? 'location' : undefined}>게시글</a>
       <a href={home ? '#work' : '/#work'} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>작품</a>
-      <a href="/blog/" aria-current={path.startsWith('/blog') ? 'location' : undefined}>블로그</a>
     </nav>
     <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
   </div>

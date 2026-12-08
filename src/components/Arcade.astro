@@ -1,5 +1,7 @@
 ---
 import { playPath, webGames } from '../data/web-games';
+import { newestFirst } from '../data/work';
+const games = [...webGames].sort(newestFirst);
 ---
 <section id="arcade" class="section arcade" aria-labelledby="arcade-title">
   <header class="section-head">
@@ -7,7 +9,7 @@ import { playPath, webGames } from '../data/web-games';
     <a class="button" href="/blog/#videos">공략과 플레이 영상 <span aria-hidden="true">↗</span></a>
   </header>
   <div class="arcade-grid">
-    {webGames.map(game => (
+    {games.map(game => (
       <a class="arcade-card" href={playPath(game)}>
         <img src={game.cover} alt="" width="508" height="254" loading="lazy" decoding="async" />
         <div class="arcade-copy">
