@@ -1,0 +1,69 @@
+"""Fetch and stage the owner's published Unity builds for the arcade."""
+
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path, PurePosixPath
+from urllib.request import urlopen
+from zipfile import ZipFile
+
+
+BUILDS = {
+    "bouncy-gum": (
+        "BounceGum/28998563605c8540cb6b4a873cf201bba7c4f71a/exe/web5/web5.zip",
+        "d39af7dc43bb52be6a544c11d4644a63489f8dcc62e991f4643c63a3fbce3ba9",
+        1920, 1080,
+    ),
+    "galaga82": (
+        "Galaga82project/78646731de2529f8a53f5ee4cbe47845b748bd3c/Galaga/exe/webgl3/webgl3.zip",
+        "af6b9f5808c82a779df1ebfeef7f47c4e855db0977f78deb3c1a06580badf7a7",
+        1200, 600,
+    ),
+    "ggmrestaurant": (
+        "GGMrestaurant/69228de1d7c23c27baa34317a121c3f7e0c9e1b1/APItest/exe/exe.zip",
+        "6385986f43ceb71a0db056363a852b1dda1d8a835e2da03241cd62f9cb7144bb",
+        1920, 1080,
+    ),
+}
+BASE = "https://raw.githubusercontent.com/KanghyuckMoon/"
+OUTPUT = Path(__file__).resolve().parents[1] / "public" / "web-builds"
+
+
+def stage(slug, source, checksum, width, height):
+    output = OUTPUT / slug
+    ready = output / ".complete"
+    if ready.is_file() and ready.read_text() == checksum:
+        return
+
+    with urlopen(BASE + source, timeout=60) as response:
+        archive = response.read()
+    if sha256(archive).hexdigest() != checksum:
+        raise ValueError(f"Published archive checksum mismatch: {slug}")
+
+    with ZipFile(BytesIO(archive)) as package:
+        for entry in package.infolist():
+            path = PurePosixPath(entry.filename)
+            if path.is_absolute() or ".." in path.parts or "\\" in entry.filename or ":" in entry.filename:
+                raise ValueError(f"Invalid archive path: {entry.filename}")
+            if not entry.is_dir():
+                target = output.joinpath(*path.parts)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(package.read(entry))
+
+    index = output / "index.html"
+    html = index.read_text(encoding="utf-8-sig").replace("</head>", f"""
+      <style>
+        html, body {{ width: 100%; height: 100%; margin: 0; background: #070b10; overflow: hidden; }}
+        #unity-container {{ position: relative; top: auto; left: auto; transform: none; width: 100%; height: 100%; display: grid; place-items: center; }}
+        #unity-canvas {{ width: min(100vw, calc(100vh * {width} / {height})) !important;
+                        height: min(100vh, calc(100vw * {height} / {width})) !important; }}
+        #unity-footer {{ display: none; }}
+      </style>
+    </head>""")
+    index.write_text(html, encoding="utf-8")
+    ready.write_text(checksum)
+    print(f"Staged {slug}")
+
+
+if __name__ == "__main__":
+    for name, spec in BUILDS.items():
+        stage(name, *spec)

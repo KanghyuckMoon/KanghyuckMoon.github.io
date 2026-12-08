@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import GameVideos from '../../components/GameVideos.astro';
+import PrivateBlogLink from '../../components/PrivateBlogLink.astro';
 import { isTemplatePost } from '../../data/blog';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const examples = posts.filter(isTemplatePost);
@@ -12,6 +13,7 @@ const entries = posts.filter(post => !isTemplatePost(post));
   <article class="shell detail blog-index">
     <p class="eyebrow">DEV LOG</p><h1>개발 블로그</h1>
     <p class="lede">게임을 만들며 해결한 문제와, 그 과정에서 해본 실험을 기록하는 공간입니다.</p>
+    <div class="actions"><PrivateBlogLink /></div>
     <GameVideos />
     <section class="blog-section" aria-labelledby="posts">
       <h2 id="posts">개발 글</h2>
@@ -21,5 +23,5 @@ const entries = posts.filter(post => !isTemplatePost(post));
   </article>
 </PortfolioLayout>
 <style>
-.blog-section,.examples{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted)}.blog-section h2,.examples summary{color:var(--ink);margin-bottom:.45rem}.examples summary{cursor:pointer}.blog-index a{color:var(--accent);text-underline-offset:4px}.posts{list-style:none;margin:0;padding:0}.posts li{padding:.75rem 0;border-bottom:1px solid var(--line)}.posts time{margin-left:.8rem;font-size:.8rem}.posts li p{margin-top:.35rem}
+.actions:empty{display:none}.blog-section,.examples{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted)}.blog-section h2,.examples summary{color:var(--ink);margin-bottom:.45rem}.examples summary{cursor:pointer}.blog-index a{color:var(--accent);text-underline-offset:4px}.posts{list-style:none;margin:0;padding:0}.posts li{padding:.75rem 0;border-bottom:1px solid var(--line)}.posts time{margin-left:.8rem;font-size:.8rem}.posts li p{margin-top:.35rem}
 </style>

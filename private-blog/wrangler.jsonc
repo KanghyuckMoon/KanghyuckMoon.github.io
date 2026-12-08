@@ -1,0 +1,18 @@
+{
+  "name": "bx23-private-blog",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bx23-private-blog",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "230813", "simple": { "limit": 8, "period": 60 } }
+  ]
+}

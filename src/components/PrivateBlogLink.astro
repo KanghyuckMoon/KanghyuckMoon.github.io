@@ -1,0 +1,6 @@
+---
+const origin = import.meta.env.PRIVATE_BLOG_URL;
+const url = origin ? new URL('/', origin) : undefined;
+if (url && url.protocol !== 'https:') throw new Error('PRIVATE_BLOG_URL must use HTTPS');
+---
+{url && <a class="button" href={url.href}>초대받은 사람을 위한 비공개 글 ↗</a>}

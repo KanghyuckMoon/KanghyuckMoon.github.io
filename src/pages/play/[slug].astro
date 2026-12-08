@@ -1,0 +1,73 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import { webGames } from '../../data/web-games';
+
+export function getStaticPaths() {
+  return webGames.map(game => ({ params: { slug: game.slug }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const isApp = game.genre === '웹 앱';
+---
+<PortfolioLayout title={game.title + ' | 웹 아케이드'} description={game.description}>
+  <article class="shell play-page">
+    <a class="back" href="/#arcade">← 웹 아케이드</a>
+    <header>
+      <div><h1>{game.title}</h1><p class="lede">{game.description}</p></div>
+      {game.build && <a class="button" href={game.source}>{game.sourceLabel} ↗</a>}
+    </header>
+    <div class="player" data-player>
+      <a class="launch" href={game.build ?? game.source} data-launch={game.build ? true : undefined} data-src={game.build} data-title={game.title}>
+        <img src={game.cover} alt="" width="508" height="254" />
+        <span class="button primary"><span aria-hidden="true">▶</span> {!game.build ? game.sourceLabel : isApp ? '앱 실행' : '게임 시작'}</span>
+      </a>
+    </div>
+    <div class="play-info">
+      <p><strong>{isApp ? '사용 방법' : '조작법'}</strong> {game.controls}</p>
+      <button type="button" class="button" data-fullscreen hidden>전체 화면</button>
+      {game.video && <a class="button" href={game.video}>플레이 영상 ↗</a>}
+    </div>
+    {!isApp && <p class="device-note">키보드가 있는 PC에서 플레이할 수 있어요. 조작하려면 게임 화면을 클릭하세요.</p>}
+  </article>
+</PortfolioLayout>
+<script>
+  const stage = document.querySelector<HTMLElement>('[data-player]');
+  const launch = stage?.querySelector<HTMLAnchorElement>('[data-launch]');
+  const fullscreen = document.querySelector<HTMLButtonElement>('[data-fullscreen]');
+  launch?.addEventListener('click', event => {
+    if (!stage || !launch.dataset.src || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = launch.dataset.src;
+    frame.title = launch.dataset.title ?? '웹 게임';
+    frame.allow = 'autoplay; fullscreen; gamepad';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    launch.replaceWith(frame);
+    frame.focus();
+    if (fullscreen && document.fullscreenEnabled) fullscreen.hidden = false;
+  });
+  fullscreen?.addEventListener('click', async () => {
+    try { await stage?.requestFullscreen(); }
+    catch { fullscreen.textContent = '전체 화면을 열 수 없어요'; }
+  });
+</script>
+<style>
+  .play-page{padding-block:clamp(1.5rem,5vw,3rem)}
+  .back{color:var(--accent);text-underline-offset:4px}
+  header,.play-info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+  header{margin:.8rem 0 1.25rem}
+  h1{font-size:clamp(2rem,5.8vw,4rem);line-height:1.1;letter-spacing:-.06em;margin-bottom:.45rem}
+  .player{background:#070b10;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+  .player:fullscreen{border:0;border-radius:0}
+  .launch{position:relative;display:grid;place-items:center;width:100%;height:100%;text-decoration:none}
+  .launch img{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.45}
+  .launch span{position:relative}
+  .launch:focus-visible{outline-offset:-4px}
+  .player :global(iframe){display:block;width:100%;height:100%;border:0}
+  .play-info{margin:1rem 0 .4rem}
+  .play-info p{flex:1 0 min(25rem,100%);color:var(--muted)}
+  .play-info strong{color:var(--ink);margin-right:.4rem}
+  button{background:var(--panel);color:var(--ink);cursor:pointer}
+  .device-note{color:var(--muted);font-size:.9rem}
+</style>

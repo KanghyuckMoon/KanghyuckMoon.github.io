@@ -89,6 +89,8 @@ button{font:inherit}
 .console-screen{display:grid;align-content:center;gap:clamp(.38rem,1.4vw,1.1rem);margin:5.5% 4.5%;padding:7% 6%;border:1px solid #394450;border-radius:5%;background:linear-gradient(155deg,#222e3a,#131b24 82%)}
 .screen-mark,.screen-footer{color:#c7d4df!important;font:650 clamp(.43rem,1.1vw,.65rem)/1.2 var(--mono)!important;letter-spacing:.07em;white-space:nowrap}
 .screen-mark small{float:right;color:#f5a19a;font:inherit}.screen-mark span{display:inline-block;width:.48em;height:.48em;margin-right:.15rem;background:var(--accent);border-radius:50%}
+.switch-console .screen-tile{text-decoration:none}
+.switch-console .screen-tile:hover,.switch-console .screen-tile:focus-visible{color:var(--accent);border-color:var(--accent);background:#1b3845}
 .screen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%}
 .screen-tile{display:grid;text-align:center;place-content:center;gap:.2em;aspect-ratio:1;background:#263342;border:1px solid #435266;border-radius:4px;color:#e1eaf0}
 .screen-tile b{font:700 clamp(.8rem,2.8vw,1.75rem)/1.2 var(--mono)}.screen-tile small{font:700 clamp(.38rem,1.0vw,.55rem)/1.15 var(--mono)}

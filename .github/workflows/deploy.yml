@@ -23,8 +23,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Stage published WebGL builds
+        run: python scripts/fetch-web-builds.py
+
       - name: Install, build, and upload
         uses: withastro/action@v5
+        env:
+          PRIVATE_BLOG_URL: ${{ vars.PRIVATE_BLOG_URL }}
 
   deploy:
     needs: build

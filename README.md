@@ -3,8 +3,10 @@
 게임 개발과 임베디드·FPGA·AI 학습 기록을 모으는 개인 사이트의 소스입니다. 사이트는 Astro로 구성돼 있습니다.
 
 - [블로그 주소](https://kanghyuckmoon.github.io/)
-- [콘텐츠 폴더](src/content/blog/)
-- 로컬 미리보기: `npm ci` 후 `npm run dev`
+- [공개 블로그 콘텐츠](src/content/blog/)
+- [웹 아케이드 작품과 빌드 주소](src/data/web-games.ts)
+- [비공개 글 배포 및 관리](private-blog/README.md)
+- 로컬 미리보기: `npm ci` 후 웹게임 빌드를 포함하려면 `python scripts/fetch-web-builds.py`를 실행하고 `npm run dev -- --background`를 실행합니다.
 
 아래에는 초기 Astro 템플릿의 사용 안내를 남겼습니다.
 

@@ -1,11 +1,13 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import { projects, groups, imageFor, repoFor, videoFor } from '../../data/portfolio';
+import { playPath, webGames } from '../../data/web-games';
 export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
 const video = videoFor(project);
+const game = webGames.find(game => game.slug === project.slug && game.build);
 ---
 <PortfolioLayout title={project.title + ' | 문강혁'} description={project.summary}>
   <article class="shell detail">
@@ -14,7 +16,8 @@ const video = videoFor(project);
     <h1>{project.title}</h1>
     <p class="lede">{project.summary}</p>
     <div class="actions">
-      <a class="button primary" href={repoFor(project)}>GitHub 저장소 ↗</a>
+      {game && <a class="button primary" href={playPath(game)}>브라우저에서 플레이 ▶</a>}
+      <a class:list={['button', { primary: !game }]} href={repoFor(project)}>GitHub 저장소 ↗</a>
       {video && <a class="button" href={video}>플레이 영상 ↗</a>}
     </div>
     <figure class="cover">

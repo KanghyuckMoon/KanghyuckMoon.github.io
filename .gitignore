@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local private blog data and credentials
+.wrangler/
+.dev.vars*
+/public/web-builds/
