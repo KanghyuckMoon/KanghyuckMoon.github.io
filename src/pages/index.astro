@@ -6,10 +6,10 @@ import Arcade from '../components/Arcade.astro';
 import galagaArtwork from '../assets/gameplay/galaga82.jpg';
 import bouncyArtwork from '../assets/gameplay/bouncy-gum.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { workEntries } from '../data/work';
+import { getWorkEntries } from '../data/work';
 import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/home.css';
-const latestWork = workEntries.slice(0, 3);
+const latestWork = (await getWorkEntries()).slice(0, 3);
 ---
 <PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
   <div class="portfolio-home" data-portfolio-home>

@@ -5,17 +5,17 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import GameVideos from '../../components/GameVideos.astro';
 import PrivateBlogLink from '../../components/PrivateBlogLink.astro';
 import { isTemplatePost } from '../../data/blog';
-import { workEntries } from '../../data/work';
+import { getWorkEntries } from '../../data/work';
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const examples = posts.filter(isTemplatePost);
-const articles = posts.filter(post => !isTemplatePost(post)).map(post => ({
+const articles = posts.filter(post => !isTemplatePost(post) && !post.data.demo).map(post => ({
   category: '개발 글',
   title: post.data.title,
   date: post.data.pubDate,
   description: post.data.description,
   href: '/blog/' + post.id + '/',
 }));
-const feed = [...articles, ...workEntries.map(project => ({
+const feed = [...articles, ...(await getWorkEntries()).map(project => ({
   category: '작품',
   title: project.title,
   date: new Date(project.addedAt),

@@ -1,3 +1,4 @@
+import { getCollection } from 'astro:content';
 import { groups, imageFor, projects, repoFor, videoFor } from './portfolio';
 import { playPath, webGames } from './web-games';
 
@@ -47,4 +48,20 @@ const arcadeEntries: WorkEntry[] = webGames
   }));
 
 export const newestFirst = <T extends { addedAt: string }>(a: T, b: T) => b.addedAt.localeCompare(a.addedAt);
-export const workEntries = [...portfolioEntries, ...arcadeEntries].sort(newestFirst);
+
+export async function getWorkEntries() {
+  const posts = await getCollection('blog');
+  const demos: WorkEntry[] = posts.flatMap(({ id, data }) => data.demo ? [{
+    slug: id,
+    title: data.title,
+    group: 'system',
+    type: data.demo.category,
+    addedAt: data.pubDate.toISOString(),
+    summary: data.description,
+    stack: ['Unity', 'Spine', 'WebGL'],
+    cover: data.demo.poster.src,
+    href: '/blog/' + id + '/',
+  }] : []);
+
+  return [...portfolioEntries, ...arcadeEntries, ...demos].sort(newestFirst);
+}

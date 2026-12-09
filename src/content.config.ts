@@ -14,6 +14,12 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			demo: z.object({
+				build: z.string().regex(/^[a-z0-9-]+$/),
+				poster: image(),
+				category: z.string(),
+			}).optional(),
+			youtubeId: z.string().regex(/^[A-Za-z0-9_-]{11}$/).optional(),
 		}),
 });
 

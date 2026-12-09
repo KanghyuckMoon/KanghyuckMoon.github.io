@@ -1,12 +1,13 @@
 ---
 import { groups } from '../data/portfolio';
-import { workEntries } from '../data/work';
+import { getWorkEntries } from '../data/work';
 import FormattedDate from './FormattedDate.astro';
+const workEntries = await getWorkEntries();
 const first = workEntries[0];
 ---
 <section id="collection" class="section cartridge-gallery" aria-labelledby="work-title" data-cartridge-gallery>
   <header class="section-head">
-    <div><h2 id="work-title">작품 컬렉션</h2><p>GitHub 등록일 기준 최신순</p></div>
+    <div><h2 id="work-title">작품 컬렉션</h2><p>게시글 공개일과 저장소 등록일 기준 최신순</p></div>
     <div class="filters" role="group" aria-label="작품 분류" data-filters hidden>
       <button type="button" data-filter="all" aria-pressed="true">전체</button>
       {Object.entries(groups).map(([key, value]) => <button type="button" data-filter={key} aria-pressed="false">{value}</button>)}
