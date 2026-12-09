@@ -1,9 +1,8 @@
-"""Stage Unity archives for the arcade and portfolio posts."""
+"""Fetch and stage the owner's published Unity builds for the arcade."""
 
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path, PurePosixPath
-from subprocess import run
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -26,15 +25,7 @@ BUILDS = {
     ),
 }
 BASE = "https://raw.githubusercontent.com/KanghyuckMoon/"
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "public" / "web-builds"
-LOCAL_BUILDS = {
-    "epid-spine-graphics": (
-        ROOT / "build-archives" / "BuildPo1.zip",
-        "7085d152b10cf2eb563b8966a32f4ea9bb0da7267099c20a7a81a4cff368509c",
-        960, 600,
-    ),
-}
+OUTPUT = Path(__file__).resolve().parents[1] / "public" / "web-builds"
 
 
 def stage(slug, source, checksum, width, height):
@@ -43,15 +34,11 @@ def stage(slug, source, checksum, width, height):
     if ready.is_file() and ready.read_text() == checksum:
         return
 
-    if isinstance(source, Path):
-        archive = source.read_bytes()
-    else:
-        with urlopen(BASE + source, timeout=60) as response:
-            archive = response.read()
+    with urlopen(BASE + source, timeout=60) as response:
+        archive = response.read()
     if sha256(archive).hexdigest() != checksum:
         raise ValueError(f"Published archive checksum mismatch: {slug}")
 
-    uncompressed = {}
     with ZipFile(BytesIO(archive)) as package:
         for entry in package.infolist():
             path = PurePosixPath(entry.filename)
@@ -60,18 +47,7 @@ def stage(slug, source, checksum, width, height):
             if not entry.is_dir():
                 target = output.joinpath(*path.parts)
                 target.parent.mkdir(parents=True, exist_ok=True)
-                data = package.read(entry)
-                if path.suffix == ".br":
-                    # Pages does not set a Brotli header for Unity's .br URLs.
-                    data = run(
-                        ["node", "-e", "const fs = require('node:fs'); process.stdout.write(require('node:zlib').brotliDecompressSync(fs.readFileSync(0)));"],
-                        input=data,
-                        stdout=-1,
-                        check=True,
-                    ).stdout
-                    uncompressed[path.name] = path.stem
-                    target = target.with_suffix("")
-                target.write_bytes(data)
+                target.write_bytes(package.read(entry))
 
     index = output / "index.html"
     html = index.read_text(encoding="utf-8-sig").replace("</head>", f"""
@@ -83,13 +59,11 @@ def stage(slug, source, checksum, width, height):
         #unity-footer {{ display: none; }}
       </style>
     </head>""")
-    for compressed_name, unpacked_name in uncompressed.items():
-        html = html.replace(f'/{compressed_name}"', f'/{unpacked_name}"')
     index.write_text(html, encoding="utf-8")
     ready.write_text(checksum)
     print(f"Staged {slug}")
 
 
 if __name__ == "__main__":
-    for name, spec in {**BUILDS, **LOCAL_BUILDS}.items():
+    for name, spec in BUILDS.items():
         stage(name, *spec)

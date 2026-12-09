@@ -35,5 +35,12 @@ const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index
 .post-demo,.explanation-video{margin-top:1.7rem}
 .post-demo h2,.explanation-video h2{margin-bottom:.65rem;font-size:1.35rem}
 .explanation-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#070b10}
+.prose :global(figure){margin:1.35rem 0}
+.prose :global(figure img){width:100%;border-radius:9px}
+.prose :global(figcaption){margin-top:.5rem;font-size:.85rem}
+.prose :global(.post-portrait){max-width:360px;margin-inline:auto}
+.prose :global(.post-reference-pair){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.35rem 0}
+.prose :global(.post-reference-pair figure){margin:0}
+@media(max-width:560px){.prose :global(.post-reference-pair){grid-template-columns:1fr}}
 .hero-image{width:100%;height:auto;max-height:430px;object-fit:cover;border-radius:6px;margin:1.6rem 0}.prose{margin-top:1.6rem;color:var(--muted);overflow-wrap:anywhere}.prose :global(h1),.prose :global(h2),.prose :global(h3),.prose :global(h4){color:var(--ink);margin:1.5em 0 .55em}.prose :global(p),.prose :global(ul),.prose :global(ol),.prose :global(blockquote){margin:.85em 0}.prose :global(a){color:var(--accent)}.prose :global(pre){padding:.9rem;max-width:100%;overflow:auto}.prose :global(table){display:block;max-width:100%;overflow:auto}.prose :global(img){height:auto}
 </style>
