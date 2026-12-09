@@ -3,6 +3,7 @@ title: 'Spine 최적화 기술 데모'
 description: '에피드게임즈 지원 포트폴리오. Spine의 CPU 병목을 분석하고, 업데이트 관리와 메시 재사용을 통해 최적화하는 과정을 소개합니다.'
 pubDate: '2026-12-09'
 updatedDate: '2026-12-10'
+youtubeId: 'caHfSSD6IxU'
 portfolio:
   poster: '../../assets/gameplay/epid-spine-optimization.jpg'
   category: '에피드게임즈 지원 포트폴리오'
