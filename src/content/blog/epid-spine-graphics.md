@@ -68,6 +68,11 @@ OriginalPose는 사용자 조작에 의해 변형되지 않는 기준 포즈를 
 
 이번 『트릭컬 파티마』에서는 이러한 표현이 상대적으로 적어 보였습니다.
 
+<figure>
+  <img src="/media/epid-spine-graphics/trickcal-patima.png" alt="트릭컬 파티마 알파 빌드 티저의 조명과 캐릭터 외곽을 살펴볼 수 있는 전투 장면" width="2560" height="1080" loading="lazy" decoding="async">
+  <figcaption>『트릭컬 파티마』 림라이트 비교 장면 · <a href="https://www.youtube.com/watch?v=aAN8I7h4zWE&t=38s">ALPHA BUILD TEASER PV 0:38</a></figcaption>
+</figure>
+
 그 이유는 외부에서 알 수 없지만, 개인적으로 두 가지 가능성을 생각했습니다.
 
 첫 번째는 아트 제작 비용입니다.
@@ -128,9 +133,24 @@ Jump Flood Algorithm은 여러 픽셀이 주변의 경계 정보를 반복적으
 
 와우!
 
+<figure class="post-portrait" style="max-width:248px">
+  <img src="/media/epid-spine-graphics/trickcal-revive-shadow.png" alt="트릭컬 리바이브 캐릭터 발밑에 보이는 타원형 그림자" width="248" height="247" loading="lazy" decoding="async">
+  <figcaption>『트릭컬 리바이브』 캐릭터 발밑의 타원형 그림자</figcaption>
+</figure>
+
 <figure>
-  <img src="/media/epid-spine-graphics/trickcal-patima.png" alt="트릭컬 파티마 알파 빌드 티저의 전투 장면" width="2560" height="1080" loading="lazy" decoding="async">
-  <figcaption>『트릭컬 파티마』 <a href="https://www.youtube.com/watch?v=aAN8I7h4zWE&t=38s">ALPHA BUILD TEASER PV · 0:38</a></figcaption>
+  <img src="/media/epid-spine-graphics/trickcal-patima-shadow-037.png" alt="트릭컬 파티마 전투에서 보스의 실루엣이 바닥 오른쪽으로 길게 드리워진 장면" width="2560" height="1080" loading="lazy" decoding="async">
+  <figcaption>『트릭컬 파티마』 보스의 실루엣을 따라 바닥에 드리워진 그림자 · <a href="https://www.youtube.com/watch?v=aAN8I7h4zWE&t=37s">티저 0:37</a></figcaption>
+</figure>
+
+<figure>
+  <img src="/media/epid-spine-graphics/trickcal-patima-shadow-101-a.png" alt="트릭컬 파티마 동굴 전투에서 오른쪽 적의 발밑에서 바닥으로 뻗는 그림자" width="2560" height="1080" loading="lazy" decoding="async">
+  <figcaption>『트릭컬 파티마』 동굴 전투에서 오른쪽 적이 드리우는 그림자 · <a href="https://www.youtube.com/watch?v=aAN8I7h4zWE&t=61s">티저 1:01</a></figcaption>
+</figure>
+
+<figure>
+  <img src="/media/epid-spine-graphics/trickcal-patima-shadow-101-b.png" alt="트릭컬 파티마의 같은 동굴 전투를 다른 각도에서 본 화면과 오른쪽 적의 바닥 그림자" width="2560" height="1080" loading="lazy" decoding="async">
+  <figcaption>『트릭컬 파티마』 같은 동굴 전투를 다른 각도에서 본 장면 · <a href="https://www.youtube.com/watch?v=aAN8I7h4zWE&t=61s">티저 1:01</a></figcaption>
 </figure>
 
 이러한 그림자를 구현하는 방법은 여러 가지가 있겠지만, 저는 두 가지를 생각했습니다.
