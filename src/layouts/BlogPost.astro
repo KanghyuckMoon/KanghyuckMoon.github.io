@@ -13,6 +13,12 @@ const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index
     <a class="back" href="/blog/">← 게시글</a>
     <p class="eyebrow">{portfolio?.category ?? 'DEV LOG'}</p><h1>{title}</h1>
     <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · 수정 <FormattedDate date={updatedDate} /></span>}</p>
+    {youtubeId && (
+      <section id="explanation-video-title" class="demo-video" aria-labelledby="demo-video-title">
+        <h2 id="demo-video-title">데모 영상</h2>
+        <iframe src={'https://www.youtube-nocookie.com/embed/' + youtubeId} title={title + ' 영상'} allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </section>
+    )}
     {heroImage && <Image class="hero-image" width={860} height={430} src={heroImage} alt="" />}
     {portfolio && buildPath && (
       <section class="post-demo" aria-labelledby="demo-title">
@@ -23,18 +29,12 @@ const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index
       </section>
     )}
     <div class="prose"><slot /></div>
-    {youtubeId && (
-      <section class="explanation-video" aria-labelledby="explanation-video-title">
-        <h2 id="explanation-video-title">해설 영상</h2>
-        <iframe src={'https://www.youtube-nocookie.com/embed/' + youtubeId} title={title + ' 해설 영상'} allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      </section>
-    )}
   </article>
 </PortfolioLayout>
 <style>
-.post-demo,.explanation-video{margin-top:1.7rem}
-.post-demo h2,.explanation-video h2{margin-bottom:.65rem;font-size:1.35rem}
-.explanation-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#070b10}
+.post-demo,.demo-video{margin-top:1.7rem}
+.post-demo h2,.demo-video h2{margin-bottom:.65rem;font-size:1.35rem}
+.demo-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#070b10}
 .prose :global(figure){margin:1.35rem 0}
 .prose :global(figure img){width:100%;border-radius:9px}
 .prose :global(figcaption){margin-top:.5rem;font-size:.85rem}
