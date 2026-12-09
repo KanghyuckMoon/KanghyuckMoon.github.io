@@ -51,17 +51,17 @@ export const newestFirst = <T extends { addedAt: string }>(a: T, b: T) => b.adde
 
 export async function getWorkEntries() {
   const posts = await getCollection('blog');
-  const demos: WorkEntry[] = posts.flatMap(({ id, data }) => data.demo ? [{
+  const portfolioPosts: WorkEntry[] = posts.flatMap(({ id, data }) => data.portfolio ? [{
     slug: id,
     title: data.title,
     group: 'system',
-    type: data.demo.category,
+    type: data.portfolio.category,
     addedAt: data.pubDate.toISOString(),
     summary: data.description,
     stack: ['Unity', 'Spine', 'WebGL'],
-    cover: data.demo.poster.src,
+    cover: data.portfolio.poster.src,
     href: '/blog/' + id + '/',
   }] : []);
 
-  return [...portfolioEntries, ...arcadeEntries, ...demos].sort(newestFirst);
+  return [...portfolioEntries, ...arcadeEntries, ...portfolioPosts].sort(newestFirst);
 }

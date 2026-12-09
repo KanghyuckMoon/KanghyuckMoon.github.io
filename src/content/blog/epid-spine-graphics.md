@@ -2,7 +2,7 @@
 title: 'Spine 그래픽 처리'
 description: '에피드게임즈 지원 포트폴리오. Spine 캐릭터에 적용한 그림자, 노멀맵, 볼따구 표현을 Unity WebGL에서 확인할 수 있습니다.'
 pubDate: '2026-12-09'
-demo:
+portfolio:
   build: 'epid-spine-graphics'
   poster: '../../assets/gameplay/epid-spine-graphics.jpg'
   category: '에피드게임즈 지원 포트폴리오'

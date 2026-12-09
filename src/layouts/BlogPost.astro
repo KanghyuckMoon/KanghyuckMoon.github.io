@@ -5,19 +5,19 @@ import PortfolioLayout from './PortfolioLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import WebBuildPlayer from '../components/WebBuildPlayer.astro';
 type Props = CollectionEntry<'blog'>['data'];
-const { title, description, pubDate, updatedDate, heroImage, demo, youtubeId } = Astro.props;
-const buildPath = demo && '/web-builds/' + demo.build + '/index.html';
+const { title, description, pubDate, updatedDate, heroImage, portfolio, youtubeId } = Astro.props;
+const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index.html';
 ---
 <PortfolioLayout title={title + ' | 문강혁'} description={description}>
   <article class="shell detail post">
     <a class="back" href="/blog/">← 게시글</a>
-    <p class="eyebrow">{demo?.category ?? 'DEV LOG'}</p><h1>{title}</h1>
+    <p class="eyebrow">{portfolio?.category ?? 'DEV LOG'}</p><h1>{title}</h1>
     <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · 수정 <FormattedDate date={updatedDate} /></span>}</p>
     {heroImage && <Image class="hero-image" width={860} height={430} src={heroImage} alt="" />}
-    {demo && buildPath && (
+    {portfolio && buildPath && (
       <section class="post-demo" aria-labelledby="demo-title">
         <h2 id="demo-title">실행 데모</h2>
-        <WebBuildPlayer title={title} href={buildPath} build={buildPath} poster={demo.poster.src} label="웹 데모 실행" aspectRatio="16 / 10">
+        <WebBuildPlayer title={title} href={buildPath} build={buildPath} poster={portfolio.poster.src} label="웹 데모 실행" aspectRatio="16 / 10">
           <p slot="controls">Unity WebGL · PC 브라우저에서 실행할 수 있습니다.</p>
         </WebBuildPlayer>
       </section>

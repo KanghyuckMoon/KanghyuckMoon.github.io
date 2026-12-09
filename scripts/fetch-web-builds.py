@@ -29,11 +29,6 @@ BASE = "https://raw.githubusercontent.com/KanghyuckMoon/"
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public" / "web-builds"
 LOCAL_BUILDS = {
-    "epid-spine-optimization": (
-        ROOT / "build-archives" / "Build0.zip",
-        "8be97037f5b506432864aa4afddcf4e2af745a51dd7b6a99cdeaab945cd8fa54",
-        960, 600,
-    ),
     "epid-spine-graphics": (
         ROOT / "build-archives" / "BuildPo1.zip",
         "7085d152b10cf2eb563b8966a32f4ea9bb0da7267099c20a7a81a4cff368509c",

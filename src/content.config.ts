@@ -14,8 +14,8 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
-			demo: z.object({
-				build: z.string().regex(/^[a-z0-9-]+$/),
+			portfolio: z.object({
+				build: z.string().regex(/^[a-z0-9-]+$/).optional(),
 				poster: image(),
 				category: z.string(),
 			}).optional(),
