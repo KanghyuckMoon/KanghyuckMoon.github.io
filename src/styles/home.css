@@ -47,7 +47,10 @@
 .intro-name { margin: .05em 0 .08em; font-size: clamp(58px,12vw,124px); letter-spacing: -.097em; line-height: 1.11; font-weight: 900; text-shadow: 0 10px 32px #03080d66; }
 .intro-name span { color: var(--red); }
 .intro-description { color: #e0e7ee; font-size: clamp(14px,2vw,20px); font-weight: 530; }
-.motion-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.intro-actions { margin-top: 24px; }
+.recruiter-label { margin-bottom: 5px; color: #aef2fa; font-size: .84rem; font-weight: 740; }
+.portfolio-cta { gap: 18px; min-height: 48px; padding-inline: 20px; box-shadow: 0 0 24px #00d0e833; }
+.motion-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .motion-actions .button { gap: 12px; padding-inline: 16px; font-size: .88rem; }
 .motion-actions .button:not(.primary) { background: #101927ac; }
 .motion-more { display: inline-block; margin-top: .7rem; color: var(--accent); text-underline-offset: 4px; font-weight: 700; }
