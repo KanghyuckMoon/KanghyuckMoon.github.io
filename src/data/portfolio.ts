@@ -7,6 +7,7 @@ type Project = {
   commercial?: {
     artwork: string;
     contributions: string[];
+    trailer: string;
     steam: string;
     nintendo: string;
   };
@@ -27,6 +28,7 @@ export const projects: Project[] = [
         'Spine 갱신 빈도를 조절하고, 같은 메시를 반복 렌더링하는 데 GPU Instancing을 적용했습니다.',
         'Spine 애니메이션을 스프라이트로 대체할 수 있는 도구를 개발했습니다.',
       ],
+      trailer: 'https://www.youtube.com/watch?v=EiPUFDYuAqw',
       steam: 'https://store.steampowered.com/app/3948110/Hashire_HEBEREKE_EX/',
       nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hashire-HEBEREKE-EX-3173920.html',
     },
@@ -44,6 +46,7 @@ export const projects: Project[] = [
         '딜레이 넷코드와 리더보드를 구현했습니다.',
         '일부 보스 개발과 콘솔 포팅에 참여했습니다.',
       ],
+      trailer: 'https://www.youtube.com/watch?v=TMZ_m9mwj28',
       steam: 'https://store.steampowered.com/app/2340640/SNOW_BROS_2_SPECIAL/',
       nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SNOW-BROS-2-SPECIAL-2760881.html',
     },

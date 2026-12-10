@@ -13,7 +13,7 @@ const game = webGames.find(game => game.slug === project.slug && game.build);
 ---
 <PortfolioLayout title={project.title + ' | 문강혁'} description={project.summary}>
   <article class="shell detail">
-    <a class="back" href="/#work">← 작품 목록</a>
+    <a class="back" href={commercial ? '/portfolio/#commercial' : '/#work'}>{commercial ? '← 상용 포트폴리오' : '← 작품 목록'}</a>
     <p class="eyebrow">{groups[project.group]} / {project.type}</p>
     <h1>{project.title}</h1>
     <p class="lede">{project.summary}</p>
@@ -23,7 +23,8 @@ const game = webGames.find(game => game.slug === project.slug && game.build);
       {repo && <a class:list={['button', { primary: !game }]} href={repo}>GitHub 저장소 ↗</a>}
       {video && <a class="button" href={video}>플레이 영상 ↗</a>}
       {commercial && <>
-        <a class="button primary" href={commercial.steam}>Steam ↗</a>
+        <a class="button primary" href={commercial.trailer}>공식 트레일러 ▶</a>
+        <a class="button" href={commercial.steam}>Steam ↗</a>
         <a class="button" href={commercial.nintendo}>Nintendo Switch ↗</a>
       </>}
     </div>
@@ -39,6 +40,6 @@ const game = webGames.find(game => game.slug === project.slug && game.build);
       </section>
       <section aria-labelledby="idea"><h2 id="idea">{commercial ? '구현 사례' : '살펴볼 지점'}</h2><p>{project.note}</p></section>
     </div>
-    <div class="below"><ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul><a href="/#work">다른 작품 보기 ↗</a></div>
+    <div class="below"><ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul><a href={commercial ? '/portfolio/#commercial' : '/#work'}>다른 작품 보기 ↗</a></div>
   </article>
 </PortfolioLayout>

@@ -4,6 +4,7 @@ import { playPath, webGames } from './web-games';
 
 type WorkEntry = {
   slug: string;
+  category: 'commercial' | 'demo' | 'personal';
   title: string;
   group: keyof typeof groups;
   type: string;
@@ -19,6 +20,7 @@ type WorkEntry = {
 
 const portfolioEntries: WorkEntry[] = projects.map(project => ({
   slug: project.slug,
+  category: project.commercial ? 'commercial' : 'personal',
   title: project.title,
   group: project.group,
   type: project.type,
@@ -36,6 +38,7 @@ const arcadeEntries: WorkEntry[] = webGames
   .filter(game => !portfolioEntries.some(entry => entry.slug === game.slug))
   .map(game => ({
     slug: game.slug,
+    category: 'personal',
     title: game.title,
     group: game.genre === '웹 앱' ? 'system' : 'game',
     type: game.genre,
@@ -53,6 +56,7 @@ export async function getWorkEntries() {
   const posts = await getCollection('blog');
   const portfolioPosts: WorkEntry[] = posts.flatMap(({ id, data }) => data.portfolio ? [{
     slug: id,
+    category: 'demo',
     title: data.title,
     group: 'system',
     type: data.portfolio.category,

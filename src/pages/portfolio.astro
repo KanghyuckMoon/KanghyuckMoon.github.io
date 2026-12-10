@@ -1,0 +1,111 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { imageFor, projects } from '../data/portfolio';
+import { getWorkEntries, newestFirst } from '../data/work';
+
+const commercialProjects = projects.flatMap(project => project.commercial
+  ? [{ ...project, commercial: project.commercial }]
+  : []).sort(newestFirst);
+const work = await getWorkEntries();
+const sections = [
+  { id: 'demos', title: '기술데모', entries: work.filter(project => project.category === 'demo') },
+  { id: 'personal', title: '고교시절 및 개인 작품', entries: work.filter(project => project.category === 'personal') },
+];
+---
+<PortfolioLayout title="포트폴리오 | 문강혁" description="CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술데모, 고교시절 및 개인 작품을 소개합니다.">
+  <div class="shell portfolio-page">
+    <header class="portfolio-heading">
+      <h1>포트폴리오<span class="headline-dot">.</span></h1>
+      <nav aria-label="포트폴리오 분류">
+        <a href="#commercial">상용 포트폴리오</a>
+        {sections.map(section => <a href={'#' + section.id}>{section.title}</a>)}
+      </nav>
+    </header>
+
+    <section id="commercial" class="commercial" aria-labelledby="commercial-title">
+      <div class="section-head">
+        <h2 id="commercial-title">상용 포트폴리오</h2>
+        <p>CRT 게임즈 · 게임 프로그래머</p>
+      </div>
+      <div class="commercial-grid">
+        {commercialProjects.map(project => (
+          <article class="release-card">
+            <a class="release-art" href={'/work/' + project.slug + '/'} aria-label={project.title + ' 기여 내용 보기'}>
+              <img src={imageFor(project)} alt="" width="616" height="353" decoding="async" />
+            </a>
+            <div class="release-copy">
+              <p class="release-meta"><FormattedDate date={new Date(project.addedAt)} /> 출시 <span aria-hidden="true">·</span> Nintendo Switch / Steam</p>
+              <h3>{project.title}</h3>
+              <p class="release-role">{project.role}</p>
+              <div class="actions" role="group" aria-label={project.title + ' 관련 링크'}>
+                <a class="button primary" href={'/work/' + project.slug + '/'}>기여 내용 ↗</a>
+                <a class="button" href={project.commercial.trailer}>공식 트레일러 ▶</a>
+                <a class="button" href={project.commercial.steam}>Steam ↗</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {sections.map(section => (
+      <section id={section.id} class="section" aria-labelledby={section.id + '-title'}>
+        <div class="section-head"><h2 id={section.id + '-title'}>{section.title}</h2></div>
+        <ul class="project-grid">
+          {section.entries.map(project => (
+            <li>
+              <a href={project.href}>
+                <img src={project.cover} alt="" width="320" height="180" loading="lazy" decoding="async" />
+                <div class="project-copy">
+                  <p class="project-meta"><FormattedDate date={new Date(project.addedAt)} /> · {project.type}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</PortfolioLayout>
+
+<style>
+  .portfolio-page{padding-block:clamp(1.55rem,4vw,3.2rem) 2rem}
+  .portfolio-heading{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem 1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  h1{font-size:clamp(2.4rem,6vw,4.55rem);line-height:1.02;letter-spacing:-.075em}
+  .portfolio-heading nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+  .portfolio-heading nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:.86rem;text-underline-offset:4px}
+  .portfolio-heading nav a:hover,.portfolio-heading nav a:first-child{color:var(--accent)}
+  .commercial{position:relative;isolation:isolate;padding:clamp(.95rem,3vw,2rem);border:1px solid #508291;border-radius:16px;background:linear-gradient(125deg,#15333f,#141f2f 50%,#312332);scroll-margin-top:1rem}
+  .commercial::before{content:"";position:absolute;inset:0 1rem auto;height:2px;background:linear-gradient(90deg,var(--accent),transparent 48%,var(--warm));pointer-events:none}
+  .commercial .section-head{gap:.25rem 1rem;margin-bottom:1.12rem}
+  .commercial h2{font-size:clamp(1.65rem,4.25vw,3.15rem);line-height:1.12;letter-spacing:-.06em}
+  .commercial .section-head p{color:var(--muted);font-size:.88rem}
+  .commercial-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,2.5vw,1.45rem)}
+  .release-card{display:flex;flex-direction:column;min-width:0;background:#111b27;border:1px solid var(--line);border-radius:12px}
+  .release-art{display:block;overflow:hidden;border-radius:11px 11px 0 0}
+  .release-art img{width:100%;height:auto;aspect-ratio:616/353;object-fit:cover}
+  .release-art:hover img{filter:brightness(1.09)}
+  .release-copy{flex:1;display:flex;flex-direction:column;padding:clamp(.85rem,2.5vw,1.3rem)}
+  .release-meta,.project-meta{color:var(--muted);font-size:.79rem}
+  .release-copy h3{font-size:clamp(1.4rem,3vw,2.35rem);line-height:1.14;letter-spacing:-.06em;margin:.3rem 0 .55rem}
+  .release-role{flex:1;color:#dce8ef;font-weight:650}
+  .release-copy .actions{gap:.45rem;margin-top:.9rem}
+  .release-copy .button{font-size:.83rem;padding:.4rem .6rem}
+  .section{margin-top:clamp(2rem,5vw,3.55rem)}
+  .project-grid{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+  .project-grid a{display:flex;height:100%;gap:.75rem;align-items:center;padding:.65rem;border:1px solid var(--edge);border-radius:8px;background:var(--panel);text-decoration:none}
+  .project-grid a:hover{border-color:var(--accent)}
+  .project-grid img{flex-shrink:0;width:clamp(64px,7vw,94px);height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px;background:#101927}
+  .project-copy{min-width:0}
+  .project-copy h3{margin:.22rem 0;font-size:1.03rem;line-height:1.25;overflow-wrap:anywhere}
+  .project-copy p:last-child{font-size:.83rem;line-height:1.45}
+  @media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:665px){
+    .commercial-grid,.project-grid{grid-template-columns:1fr}
+    .release-copy .actions{gap:.3rem}
+    .release-copy .button{gap:.3rem;padding-inline:.48rem;font-size:.8rem}
+  }
+</style>

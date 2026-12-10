@@ -12,6 +12,7 @@ const home = path === '/';
       <a href={home ? '#home' : '/#home'} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>메인</a>
       <a href="/blog/" aria-current={path.startsWith('/blog') ? 'location' : undefined}>게시글</a>
       <a href={home ? '#work' : '/#work'} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>작품</a>
+      <a href="/portfolio/" aria-current={path.startsWith('/portfolio') ? 'page' : undefined}>포트폴리오</a>
     </nav>
     <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
   </div>
@@ -29,9 +30,13 @@ const home = path === '/';
   nav a:hover,nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
   .github-link{justify-self:end;color:var(--muted);font-size:.84rem;white-space:nowrap}
   .github-link:hover{color:var(--accent)}
-  @media(max-width:420px){
+  @media(max-width:520px){
     .topbar-inner{grid-template-columns:1fr auto;min-height:57px}
-    nav a{min-height:56px;padding:0 7px}
+    nav a{min-height:56px;padding:0 clamp(4px,1.6vw,7px)}
     .github-link{display:none}
+  }
+  @media(max-width:360px){
+    .topbar-inner{gap:5px}
+    nav a{padding:0 4px;font-size:.8rem}
   }
 </style>
