@@ -3,10 +3,51 @@ const images = 'https://raw.githubusercontent.com/KanghyuckMoon/KanghyuckMoon/39
 type Group = 'game' | 'system' | 'hardware';
 type Project = {
   slug: string; addedAt: string; title: string; group: Group; type: string; stack: string[];
-  summary: string; role: string; note: string; repo: string; cover?: string; video?: string;
+  summary: string; role: string; note: string; repo?: string; cover?: string; video?: string;
+  commercial?: {
+    artwork: string;
+    contributions: string[];
+    steam: string;
+    nintendo: string;
+  };
 };
 export const groups = { game: '게임', system: '시스템', hardware: '하드웨어' };
 export const projects: Project[] = [
+  {
+    slug: 'hashire-hebereke-ex', addedAt: '2026-09-03', title: '달려라 헤베레케 EX', group: 'game',
+    type: 'CRT 게임즈 · 상용 레이스 액션', stack: ['Unity', 'C#', 'Spine', 'Nintendo Switch'],
+    summary: '캐릭터마다 다른 기술을 사용하며 아이템과 장애물이 있는 코스를 달리는 레이스 액션 게임입니다.',
+    role: '클라이언트·네트워크 개발 전담 및 개발 리드',
+    note: 'Nintendo Switch에서 움직이는 Spine 잔디를 유지하기 위해, 같은 애니메이션을 재생하는 잔디에 대표 Spine 메시를 공유하고 GPU Instancing을 적용했습니다. 메시를 각각 갱신하는 CPU 비용과 드로우콜을 줄여, 실제 기기에서 아트팀이 의도한 움직임을 구현했습니다.',
+    commercial: {
+      artwork: '/media/crt-games/hashire-hebereke-ex.jpg',
+      contributions: [
+        '게임플레이 로직과 AI 상태 머신을 구현했습니다.',
+        '네트워크 플레이를 구현하고 Nintendo Switch 포팅을 맡았습니다.',
+        'Spine 갱신 빈도를 조절하고, 같은 메시를 반복 렌더링하는 데 GPU Instancing을 적용했습니다.',
+        'Spine 애니메이션을 스프라이트로 대체할 수 있는 도구를 개발했습니다.',
+      ],
+      steam: 'https://store.steampowered.com/app/3948110/Hashire_HEBEREKE_EX/',
+      nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hashire-HEBEREKE-EX-3173920.html',
+    },
+  },
+  {
+    slug: 'snow-bros-2-special', addedAt: '2025-04-10', title: '스노우 브라더스 2 스페셜', group: 'game',
+    type: 'CRT 게임즈 · 상용 아케이드 액션', stack: ['Unity', 'C#', 'GGPO', 'Nintendo Switch'],
+    summary: '1994년 아케이드 게임 SNOW BROS. 2를 현대적인 그래픽과 멀티플레이로 다시 만든 작품입니다.',
+    role: '넷코드·리더보드 개발 및 콘솔 포팅 참여',
+    note: 'GGPO 기반 롤백 넷코드를 C#으로 포팅하고 Nintendo Switch에서 동작하도록 수정했습니다. 별도로 딜레이 넷코드를 구현했습니다.',
+    commercial: {
+      artwork: '/media/crt-games/snow-bros-2-special.jpg',
+      contributions: [
+        'GGPO 기반 롤백 넷코드를 C#으로 포팅하고 Nintendo Switch 호환성을 확보했습니다.',
+        '딜레이 넷코드와 리더보드를 구현했습니다.',
+        '일부 보스 개발과 콘솔 포팅에 참여했습니다.',
+      ],
+      steam: 'https://store.steampowered.com/app/2340640/SNOW_BROS_2_SPECIAL/',
+      nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SNOW-BROS-2-SPECIAL-2760881.html',
+    },
+  },
   { slug:'ggmallstar', addedAt:'2022-11-03', title:'GGMALLSTAR', group:'game', type:'2인 팀 · 대전 격투', stack:['Unity','C#','Behavior Tree'], repo:'GGMALLSTAR', video:'Sk6NfcFM9gY',
     summary:'공격해서 별을 모으면 사용할 수 있는 기술이 늘어나는 대전 격투 게임.',
     role:'UI, 인벤토리, 맵, 캐릭터 AI를 맡았습니다.',
@@ -40,6 +81,6 @@ export const projects: Project[] = [
     role:'PWM 기반 서보 회전과 팀 모듈 사이의 핀 배정 조율을 맡았습니다.',
     note:'화면의 좌우 회전 토글이 실제 모터의 왕복 동작으로 이어지도록 구현한 임베디드 프로젝트입니다.' },
 ];
-export const imageFor = (project: Project) => project.video ? 'https://i.ytimg.com/vi/' + project.video + '/mqdefault.jpg' : images + '/' + project.cover + '.svg';
-export const repoFor = (project: Project) => github + '/' + project.repo;
+export const imageFor = (project: Project) => project.commercial?.artwork ?? (project.video ? 'https://i.ytimg.com/vi/' + project.video + '/mqdefault.jpg' : images + '/' + project.cover + '.svg');
+export const repoFor = (project: Project) => project.repo ? github + '/' + project.repo : undefined;
 export const videoFor = (project: Project) => project.video ? 'https://www.youtube.com/watch?v=' + project.video : null;

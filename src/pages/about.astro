@@ -1,6 +1,7 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import { github } from '../data/portfolio';
+import { github, projects } from '../data/portfolio';
+const commercialProjects = projects.filter(project => project.commercial);
 ---
 <PortfolioLayout title="소개 | 문강혁" description="Unity와 C#으로 게임을 만드는 문강혁의 개발 기록입니다.">
   <article class="shell detail">
@@ -8,6 +9,11 @@ import { github } from '../data/portfolio';
     <h1>문강혁<span class="headline-dot">.</span></h1>
     <p class="lede">Unity와 C#으로 게임을 만듭니다. 조작과 규칙을 바꿔 보면 플레이가 어떻게 달라지는지, 그 규칙을 여러 플레이어나 실제 장치에 연결하면 무엇이 달라지는지에 관심이 있습니다.</p>
     <div class="detail-copy">
+      <section id="experience">
+        <h2>CRT 게임즈 · 게임 프로그래머</h2>
+        <p>2024.01 – 2026.02</p>
+        <ul>{commercialProjects.map(project => <li><a href={'/work/' + project.slug + '/'}>{project.title} ↗</a> · {project.role}</li>)}</ul>
+      </section>
       <section><h2>가장 존경하는 개발자, 이와타 사토루</h2><p>제가 중요하게 생각하는 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.</p></section>
       <section><h2>게임과 규칙</h2><p>82대의 기체를 동시에 움직이거나, 마커를 그려 이동할 길을 만드는 식으로 게임의 기본 규칙을 바꿔 보곤 합니다.</p></section>
       <section><h2>화면 밖의 입력</h2><p>웹캠 탐지 결과를 Unity 게임의 판정에 연결하고, Arduino와 FPGA로 소리를 분석하는 등 실제 입력을 소프트웨어의 규칙으로 연결하는 작업도 합니다.</p></section>
