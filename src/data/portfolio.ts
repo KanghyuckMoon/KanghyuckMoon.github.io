@@ -87,3 +87,20 @@ export const projects: Project[] = [
 export const imageFor = (project: Project) => project.commercial?.artwork ?? (project.video ? 'https://i.ytimg.com/vi/' + project.video + '/mqdefault.jpg' : images + '/' + project.cover + '.svg');
 export const repoFor = (project: Project) => project.repo ? github + '/' + project.repo : undefined;
 export const videoFor = (project: Project) => project.video ? 'https://www.youtube.com/watch?v=' + project.video : null;
+import { projectCopy } from './project-translations';
+import type { Locale } from './locale';
+
+
+export function projectFor(project: Project, locale: Locale): Project {
+  const copy = projectCopy(project.slug, locale);
+  if (!copy) return project;
+  return {
+    ...project,
+    title: copy.title, type: copy.type, summary: copy.summary,
+    role: copy.role ?? project.role, note: copy.note ?? project.note,
+    commercial: project.commercial && {
+      ...project.commercial,
+      contributions: copy.contributions ?? project.commercial.contributions,
+    },
+  };
+}

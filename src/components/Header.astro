@@ -1,20 +1,32 @@
 ---
 import { github } from '../data/portfolio';
-const path = Astro.url.pathname;
+import { languages, localeFor, pagePath, strings, type Locale } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const path = pagePath(Astro.url.pathname, 'ko');
+const link = (href: string) => pagePath(href, locale);
 const home = path === '/';
 ---
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="/" aria-label="문강혁 포트폴리오 홈">
+    <a class="brand" href={link('/')} aria-label={t('문강혁 포트폴리오 홈', 'Kanghyuck Moon home', 'ムン・ガンヒョクのホーム', '文康赫的主页')}>
       <span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>BX23</strong>
     </a>
-    <nav aria-label="주 메뉴">
-      <a href={home ? '#home' : '/#home'} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>메인</a>
-      <a href="/blog/" aria-current={path.startsWith('/blog') ? 'location' : undefined}>게시글</a>
-      <a href={home ? '#work' : '/#work'} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>작품</a>
-      <a href="/portfolio/" aria-current={path.startsWith('/portfolio') ? 'page' : undefined}>포트폴리오</a>
+    <nav aria-label={t('주 메뉴', 'Main menu', 'メインメニュー', '主菜单')}>
+      <a href={home ? '#home' : link('/#home')} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>{t('메인', 'Home', 'ホーム', '首页')}</a>
+      <a href={link('/blog/')} aria-current={path.startsWith('/blog') ? 'location' : undefined}>{t('게시글', 'Blog', 'ブログ', '博客')}</a>
+      <a href={home ? '#work' : link('/#work')} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>{t('작품', 'Work', '作品', '作品')}</a>
+      <a href={link('/portfolio/')} aria-current={path.startsWith('/portfolio') ? 'page' : undefined}>{t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集')}</a>
     </nav>
-    <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
+    <div class="header-tools">
+      <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
+      <details class="language-picker">
+        <summary aria-label={t('언어 선택', 'Choose language', '言語を選択', '选择语言')}><span lang={languages[locale].tag}>{languages[locale].label}</span><span aria-hidden="true">▾</span></summary>
+        <ul>{Object.entries(languages).map(([code, language]) => (
+          <li><a href={pagePath(Astro.url.pathname, code as Locale)} lang={language.tag} hreflang={language.tag} aria-current={locale === code ? 'true' : undefined}>{language.label}</a></li>
+        ))}</ul>
+      </details>
+    </div>
   </div>
 </header>
 <style>
@@ -30,9 +42,17 @@ const home = path === '/';
   nav a:hover,nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--accent)}
   .github-link{justify-self:end;color:var(--muted);font-size:.84rem;white-space:nowrap}
   .github-link:hover{color:var(--accent)}
-  @media(max-width:520px){
-    .topbar-inner{grid-template-columns:1fr auto;min-height:57px}
-    nav a{min-height:56px;padding:0 clamp(4px,1.6vw,7px)}
+  .header-tools{display:flex;align-items:center;gap:.9rem;justify-self:end}
+  .language-picker{position:relative;font-size:.85rem;white-space:nowrap}
+  .language-picker summary{display:flex;align-items:center;gap:.4rem;min-height:44px;cursor:pointer;color:var(--ink);list-style:none}
+  .language-picker summary::-webkit-details-marker{display:none}
+  .language-picker ul{position:absolute;z-index:5;inset:100% 0 auto auto;min-width:8.25rem;margin:0;padding:.3rem;list-style:none;border:1px solid var(--line);border-radius:8px;background:var(--panel);box-shadow:0 .4rem 1rem #0006}
+  .language-picker a{display:flex;align-items:center;min-height:44px;padding:.3rem .55rem;border-radius:4px}
+  .language-picker a:hover,.language-picker a[aria-current]{background:var(--bg);color:var(--accent)}
+  @media(max-width:690px){
+    .topbar-inner{grid-template-columns:1fr auto;gap:0;min-height:57px}
+    nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:0}
+    nav a{min-height:44px;padding:0 clamp(4px,1.6vw,7px)}
     .github-link{display:none}
   }
   @media(max-width:360px){
@@ -40,3 +60,21 @@ const home = path === '/';
     nav a{padding:0 4px;font-size:.8rem}
   }
 </style>
+<script>
+  const picker = document.querySelector<HTMLDetailsElement>('.language-picker');
+  if (picker) {
+    picker.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>('a[hreflang]');
+      if (link && location.hash) link.hash = location.hash;
+    });
+    document.addEventListener('click', event => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        picker.open = false;
+        picker.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

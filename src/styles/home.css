@@ -46,6 +46,8 @@
 .motion-role span { display: inline-block; width: 5px; height: 5px; margin: 0 .5em .1em; border-radius: 50%; background: var(--cyan); }
 .intro-name { margin: .05em 0 .08em; font-size: clamp(58px,12vw,124px); letter-spacing: -.097em; line-height: 1.11; font-weight: 900; text-shadow: 0 10px 32px #03080d66; }
 .intro-name span { color: var(--red); }
+html:lang(en) .intro-name, html:lang(zh) .intro-name { font-size: clamp(37px,8vw,103px); letter-spacing: -.075em; }
+html:lang(ja) .intro-name { font-size: clamp(35px,7.8vw,95px); }
 .intro-description { color: #e0e7ee; font-size: clamp(14px,2vw,20px); font-weight: 530; }
 .intro-actions { margin-top: 24px; }
 .recruiter-label { margin-bottom: 5px; color: #aef2fa; font-size: .84rem; font-weight: 740; }

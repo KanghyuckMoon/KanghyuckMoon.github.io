@@ -1,26 +1,31 @@
 ---
-import { gameVideos, guidePlaylist } from '../data/game-videos';
+import { videosFor, guidePlaylist } from '../data/game-videos';
+import { localeFor, strings } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const gameVideos = videosFor(locale);
+const play = t('영상 재생', 'Play Video', '動画を再生', '播放视频');
 ---
 <section class="archive" id="videos" aria-labelledby="video-title">
   <div class="archive-head">
-    <div><h2 id="video-title">게임 영상</h2><p>직접 만든 게임의 플레이 영상과 BX23 채널의 게임 공략을 모았습니다.</p></div>
-    <a href="https://www.youtube.com/channel/UCShwBIXYUcIGtGz_tNENRrA">BX23 유튜브 ↗</a>
+    <div><h2 id="video-title">{t('게임 영상', 'Game Videos', 'ゲーム動画', '游戏视频')}</h2><p>{t('직접 만든 게임의 플레이 영상과 BX23 채널의 게임 공략을 모았습니다.', 'Gameplay from my projects and guides from the BX23 channel.', '自作ゲームのプレイ動画とBX23チャンネルの攻略です。', '我制作的游戏实况和 BX23 频道的游戏攻略。')}</p></div>
+    <a href="https://www.youtube.com/channel/UCShwBIXYUcIGtGz_tNENRrA">BX23 YouTube ↗</a>
   </div>
   {[
-    { title: '게임 플레이', guide: false },
-    { title: '게임 공략', guide: true },
+    { title: t('게임 플레이', 'Gameplay', 'プレイ動画', '游戏实况'), guide: false },
+    { title: t('게임 공략', 'Game Guides', 'ゲーム攻略', '游戏攻略'), guide: true },
   ].map(group => <section class="video-group">
-    <header class="group-head"><h3>{group.title}</h3>{group.guide && <a href={guidePlaylist}>공략 모음 ↗</a>}</header>
+    <header class="group-head"><h3>{group.title}</h3>{group.guide && <a href={guidePlaylist}>{t('공략 모음', 'Guide Playlist', '攻略プレイリスト', '攻略播放列表')} ↗</a>}</header>
     <div class="video-grid">
     {gameVideos.filter(video => Boolean(video.guide) === group.guide).map((video, i) => (
       <article class:list={['video', { highlight: !group.guide && i === 0 }]}>
         <div class="video-frame">
-          <a href={'https://www.youtube.com/watch?v=' + video.id} data-embed={video.id} data-title={video.title} aria-label={video.title + ' 영상 재생'}>
+          <a href={'https://www.youtube.com/watch?v=' + video.id} data-embed={video.id} aria-label={play + ' · ' + video.title}>
             <img src={'https://i.ytimg.com/vi/' + video.id + '/mqdefault.jpg'} alt="" width="320" height="180" loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
             <span class="play" aria-hidden="true">▶</span>
           </a>
         </div>
-        <div class="video-info"><span class="video-type">{video.category}</span><h4>{video.title}</h4><p>{video.channel}</p><a href={'https://www.youtube.com/watch?v=' + video.id}>YouTube 원본 ↗</a></div>
+        <div class="video-info"><span class="video-type">{video.category}</span><h4>{video.title}</h4><p lang={video.channel === 'BX23' ? undefined : 'ko'}>{video.channel}</p><a href={'https://www.youtube.com/watch?v=' + video.id}>{t('YouTube 원본', 'Watch on YouTube', 'YouTubeで見る', '在 YouTube 观看')} ↗</a></div>
       </article>
     ))}
     </div>
@@ -34,7 +39,7 @@ import { gameVideos, guidePlaylist } from '../data/game-videos';
       if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) { return; }
       event.preventDefault();
       const player = document.createElement('iframe');
-      player.title = (link.dataset.title ?? '게임') + ' 유튜브 영상';
+      player.title = link.getAttribute('aria-label') ?? 'YouTube';
       player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
       player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       player.allowFullscreen = true;

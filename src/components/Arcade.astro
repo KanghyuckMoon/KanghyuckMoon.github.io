@@ -1,21 +1,24 @@
 ---
-import { playPath, webGames } from '../data/web-games';
+import { gameFor, playPath, webGames } from '../data/web-games';
 import { newestFirst } from '../data/work';
-const games = [...webGames].sort(newestFirst);
+import { localeFor, pagePath, strings } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const games = [...webGames].sort(newestFirst).map(game => gameFor(game, locale));
 ---
 <section id="arcade" class="section arcade" aria-labelledby="arcade-title">
   <header class="section-head">
-    <div><h2 id="arcade-title">웹 아케이드</h2><p>게임을 고르고 브라우저에서 바로 플레이하세요.</p></div>
-    <a class="button" href="/blog/#videos">공략과 플레이 영상 <span aria-hidden="true">↗</span></a>
+    <div><h2 id="arcade-title">{t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅')}</h2><p>{t('게임을 고르고 브라우저에서 바로 플레이하세요.', 'Pick a game and play it in your browser.', 'ゲームを選んでブラウザーで遊べます。', '选择游戏，即可在浏览器中游玩。')}</p></div>
+    <a class="button" href={pagePath('/blog/#videos', locale)}>{t('공략과 플레이 영상', 'Guides and Gameplay', '攻略とプレイ動画', '攻略与实况')} <span aria-hidden="true">↗</span></a>
   </header>
   <div class="arcade-grid">
     {games.map(game => (
-      <a class="arcade-card" href={playPath(game)}>
+      <a class="arcade-card" href={pagePath(playPath(game), locale)}>
         <img src={game.cover} alt="" width="508" height="254" loading="lazy" decoding="async" />
         <div class="arcade-copy">
           <p class="genre">{game.genre}</p>
           <h3>{game.title}</h3>
-          <span class="arcade-action">{!game.build ? 'itch.io' : game.genre === '웹 앱' ? '실행' : '플레이'} <span aria-hidden="true">↗</span></span>
+          <span class="arcade-action">{!game.build ? 'itch.io' : game.slug === 'ggmrestaurant' ? t('실행', 'Launch', '起動', '启动') : t('플레이', 'Play', '遊ぶ', '游玩')} <span aria-hidden="true">↗</span></span>
         </div>
       </a>
     ))}

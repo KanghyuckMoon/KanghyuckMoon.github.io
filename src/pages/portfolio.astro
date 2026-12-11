@@ -1,46 +1,52 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import { imageFor, projects } from '../data/portfolio';
+import { imageFor, projectFor, projects } from '../data/portfolio';
 import { getWorkEntries, newestFirst } from '../data/work';
+import { localeFor, pagePath, strings } from '../data/locale';
 
-const commercialProjects = projects.flatMap(project => project.commercial
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const commercialTitle = t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品');
+const contributionLabel = t('기여 내용', 'My Contributions', '担当内容', '我的贡献');
+const commercialProjects = projects.map(project => projectFor(project, locale)).flatMap(project => project.commercial
   ? [{ ...project, commercial: project.commercial }]
   : []).sort(newestFirst);
-const work = await getWorkEntries();
+const work = await getWorkEntries(locale);
 const sections = [
-  { id: 'demos', title: '기술데모', entries: work.filter(project => project.category === 'demo') },
-  { id: 'personal', title: '고교시절 및 개인 작품', entries: work.filter(project => project.category === 'personal') },
+  { id: 'demos', title: t('기술데모', 'Technical Demos', '技術デモ', '技术演示'), entries: work.filter(project => project.category === 'demo') },
+  { id: 'personal', title: t('고교시절 및 개인 작품', 'School & Personal Projects', '高校・個人制作', '高中及个人作品'), entries: work.filter(project => project.category === 'personal') },
 ];
+const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集');
 ---
-<PortfolioLayout title="포트폴리오 | 문강혁" description="CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술데모, 고교시절 및 개인 작품을 소개합니다.">
+<PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={t('CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술데모, 고교시절 및 개인 작품을 소개합니다.', 'My contributions to CRT Games releases, Spine demos, and school and personal projects.', 'CRT Gamesでの担当内容、Spine技術デモ、高校・個人制作の作品を紹介します。', '介绍我在 CRT Games 商业项目中的贡献、Spine 技术演示及高中和个人作品。')}>
   <div class="shell portfolio-page">
     <header class="portfolio-heading">
-      <h1>포트폴리오<span class="headline-dot">.</span></h1>
-      <nav aria-label="포트폴리오 분류">
-        <a href="#commercial">상용 포트폴리오</a>
+      <h1>{title}<span class="headline-dot">.</span></h1>
+      <nav aria-label={t('포트폴리오 분류', 'Portfolio sections', '作品の分類', '作品集分类')}>
+        <a href="#commercial">{commercialTitle}</a>
         {sections.map(section => <a href={'#' + section.id}>{section.title}</a>)}
       </nav>
     </header>
 
     <section id="commercial" class="commercial" aria-labelledby="commercial-title">
       <div class="section-head">
-        <h2 id="commercial-title">상용 포트폴리오</h2>
-        <p>CRT 게임즈 · 게임 프로그래머</p>
+        <h2 id="commercial-title">{commercialTitle}</h2>
+        <p>{t('CRT 게임즈 · 게임 프로그래머', 'CRT Games · Game Programmer', 'CRT Games · ゲームプログラマー', 'CRT Games · 游戏程序员')}</p>
       </div>
       <div class="commercial-grid">
         {commercialProjects.map(project => (
           <article class="release-card">
-            <a class="release-art" href={'/work/' + project.slug + '/'} aria-label={project.title + ' 기여 내용 보기'}>
+            <a class="release-art" href={pagePath('/work/' + project.slug + '/', locale)} aria-label={project.title + ' · ' + contributionLabel}>
               <img src={imageFor(project)} alt="" width="616" height="353" decoding="async" />
             </a>
             <div class="release-copy">
-              <p class="release-meta"><FormattedDate date={new Date(project.addedAt)} /> 출시 <span aria-hidden="true">·</span> Nintendo Switch / Steam</p>
+              <p class="release-meta"><FormattedDate date={new Date(project.addedAt)} /> {t('출시', 'release', '発売', '发售')} <span aria-hidden="true">·</span> Nintendo Switch / Steam</p>
               <h3>{project.title}</h3>
               <p class="release-role">{project.role}</p>
-              <div class="actions" role="group" aria-label={project.title + ' 관련 링크'}>
-                <a class="button primary" href={'/work/' + project.slug + '/'}>기여 내용 ↗</a>
-                <a class="button" href={project.commercial.trailer}>공식 트레일러 ▶</a>
+              <div class="actions" role="group" aria-label={project.title + ' · ' + t('관련 링크', 'Links', '関連リンク', '相关链接')}>
+                <a class="button primary" href={pagePath('/work/' + project.slug + '/', locale)}>{contributionLabel} ↗</a>
+                <a class="button" href={project.commercial.trailer}>{t('공식 트레일러', 'Official Trailer', '公式トレーラー', '官方预告片')} ▶</a>
                 <a class="button" href={project.commercial.steam}>Steam ↗</a>
               </div>
             </div>

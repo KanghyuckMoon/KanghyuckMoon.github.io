@@ -7,11 +7,15 @@ import galagaArtwork from '../assets/gameplay/galaga82.jpg';
 import bouncyArtwork from '../assets/gameplay/bouncy-gum.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getWorkEntries } from '../data/work';
+import { localeFor, pagePath, strings } from '../data/locale';
 import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/home.css';
-const latestWork = (await getWorkEntries()).slice(0, 3);
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const link = (href: string) => pagePath(href, locale);
+const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 ---
-<PortfolioLayout title={SITE_TITLE + ' | 개발 포트폴리오'} description={SITE_DESCRIPTION}>
+<PortfolioLayout title={t(SITE_TITLE + ' | 개발 포트폴리오', 'Kanghyuck Moon | Portfolio & Blog', 'ムン・ガンヒョク | ポートフォリオとブログ', 'Kanghyuck Moon | 作品集与博客')} description={t(SITE_DESCRIPTION, 'Game programming portfolio and personal blog by Kanghyuck Moon.', 'ゲームプログラマー、ムン・ガンヒョクのポートフォリオと個人ブログ。', '游戏程序员 Kanghyuck Moon 的作品集和个人博客。')}>
   <div class="portfolio-home" data-portfolio-home>
     <div class="motion-stage" data-stage>
       <div class="motion-backdrop" aria-hidden="true">
@@ -26,15 +30,15 @@ const latestWork = (await getWorkEntries()).slice(0, 3);
 
       <section class="motion-home" id="home" aria-labelledby="hero-title">
         <div class="motion-intro">
-          <p class="motion-role intro-role">게임 프로그래머 <span aria-hidden="true"></span> Unity &amp; C#</p>
-          <h1 id="hero-title" class="intro-name" tabindex="-1">문강혁<span>.</span></h1>
-          <p class="intro-description">게임을 만들며 조작과 규칙을 실험합니다.</p>
+          <p class="motion-role intro-role">{t('게임 프로그래머', 'Game Programmer', 'ゲームプログラマー', '游戏程序员')} <span aria-hidden="true"></span> Unity &amp; C#</p>
+          <h1 id="hero-title" class="intro-name" tabindex="-1">{t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')}<span>.</span></h1>
+          <p class="intro-description">{t('게임을 만들며 조작과 규칙을 실험합니다.', 'I make games and experiment with controls and rules.', 'ゲームを作りながら、操作やルールを試しています。', '我制作游戏，探索不同的操作方式与玩法规则。')}</p>
           <div class="intro-actions">
-            <p class="recruiter-label" id="recruiter-label">채용 담당자분께</p>
-            <a class="button primary portfolio-cta" href="/portfolio/" aria-describedby="recruiter-label">포트폴리오 바로 보기 <span aria-hidden="true">↗</span></a>
+            <p class="recruiter-label" id="recruiter-label">{t('채용 담당자분께', 'For hiring teams', '採用ご担当者の方へ', '招聘负责人请看这里')}</p>
+            <a class="button primary portfolio-cta" href={link('/portfolio/')} aria-describedby="recruiter-label">{t('포트폴리오 바로 보기', 'View Portfolio', 'ポートフォリオを見る', '查看作品集')} <span aria-hidden="true">↗</span></a>
             <div class="motion-actions">
-              <a class="button" href="#work">작품 열기 <span aria-hidden="true">↗</span></a>
-              <a class="button" href="#intro">더 알아보기 <span aria-hidden="true">↓</span></a>
+              <a class="button" href="#work">{t('작품 열기', 'Explore Work', '作品を見る', '浏览作品')} <span aria-hidden="true">↗</span></a>
+              <a class="button" href="#intro">{t('더 알아보기', 'Learn More', '詳しく見る', '了解更多')} <span aria-hidden="true">↓</span></a>
             </div>
           </div>
         </div>
@@ -42,8 +46,8 @@ const latestWork = (await getWorkEntries()).slice(0, 3);
 
       <section class="motion-work" id="work" aria-labelledby="featured-title">
         <header class="motion-screen-head">
-          <h2 id="featured-title" tabindex="-1">최신 작품</h2>
-          <a class="button" href="#home">← 메인으로</a>
+          <h2 id="featured-title" tabindex="-1">{t('최신 작품', 'Recent Work', '最近の作品', '最新作品')}</h2>
+          <a class="button" href="#home">← {t('메인으로', 'Home', 'ホームへ', '返回首页')}</a>
         </header>
         <div class="motion-work-grid">
           {latestWork.map(project => (
@@ -56,17 +60,17 @@ const latestWork = (await getWorkEntries()).slice(0, 3);
             </article>
           ))}
         </div>
-        <div class="motion-work-links"><a href="#collection">전체 작품 ↓</a><a href="/portfolio/#commercial">상용 포트폴리오 ↗</a><a href="#arcade">웹 아케이드 ↓</a></div>
+        <div class="motion-work-links"><a href="#collection">{t('전체 작품', 'All Work', '全作品', '全部作品')} ↓</a><a href={link('/portfolio/#commercial')}>{t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品')} ↗</a><a href="#arcade">{t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅')} ↓</a></div>
       </section>
     </div>
 
     <section id="intro" class="motion-about" aria-labelledby="intro-title">
       <div class="shell">
-        <div><p class="motion-role">Kanghyuck Moon</p><h2 id="intro-title">어떤 일이든,<br />최선을 다합니다.</h2></div>
+        <div><p class="motion-role">Kanghyuck Moon</p><h2 id="intro-title">{locale === 'ko' ? <>어떤 일이든,<br />최선을 다합니다.</> : t('', 'I give every task my best.', 'どんな仕事にも全力で取り組みます。', '每一项工作都全力以赴。')}</h2></div>
         <div>
-          <p>제가 가장 존경하는 개발자는 이와타 사토루입니다. 제게 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.</p>
-          <p>게임의 규칙을 바꿔 보고, 웹캠과 FPGA처럼 화면 밖의 입력도 소프트웨어에 연결해 봅니다.</p>
-          <a class="motion-more" href="/about/">개발자 소개 ↗</a>
+          <p>{t('제가 가장 존경하는 개발자는 이와타 사토루입니다. 제게 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.', 'Satoru Iwata is the developer I admire most. His example inspires me to take a hands-on approach and give each task my best.', '最も尊敬する開発者は岩田聡さんです。自分で手を動かし、どんな仕事にも全力で取り組む姿勢を大切にしています。', '我最敬佩的开发者是岩田聪。他让我重视亲自动手，认真对待每一项工作。')}</p>
+          <p>{t('게임의 규칙을 바꿔 보고, 웹캠과 FPGA처럼 화면 밖의 입력도 소프트웨어에 연결해 봅니다.', 'I experiment with game rules and connect inputs from webcams and FPGA boards to software.', 'ゲームのルールを変えてみたり、ウェブカメラやFPGAの入力をソフトウェアにつないだりしています。', '我尝试改变游戏规则，也将摄像头和 FPGA 等外部设备的输入接入软件。')}</p>
+          <a class="motion-more" href={link('/about/')}>{t('개발자 소개', 'About Me', '自己紹介', '关于我')} ↗</a>
         </div>
       </div>
     </section>

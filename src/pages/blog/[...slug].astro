@@ -1,6 +1,9 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import { localeFor, strings } from '../../data/locale';
+import { demoCopy } from '../../data/demo-translations';
+import { isTemplatePost } from '../../data/blog';
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
@@ -12,9 +15,60 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'blog'>;
 
 const post = Astro.props;
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const demo = demoCopy(post.id, locale);
+const graphic = post.id === 'epid-spine-graphics';
+const referenceImages = [
+	[],
+	[
+		['chaos-zero-nightmare', 'Chaos Zero Nightmare'],
+		['unicorn-overlord', 'Unicorn Overlord'],
+		['trickcal-patima', 'Trickcal Patima'],
+	],
+	[
+		['trickcal-revive-shadow', 'Trickcal Revive'],
+		['trickcal-patima-shadow-037', 'Trickcal Patima · 0:37'],
+		['trickcal-patima-shadow-101-a', 'Trickcal Patima · 1:01'],
+		['trickcal-patima-shadow-101-b', 'Trickcal Patima · 1:01'],
+	],
+];
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
-	<Content />
+<BlogPost {...post.data} title={demo?.title ?? post.data.title} description={demo?.description ?? post.data.description}>
+	{demo ? (
+		<>
+			<p>{t('기술 요약', 'Technical overview', '技術概要', '技术概览')} · {demo.description}</p>
+			{demo.sections.map(([title, body], index) => (
+				<section>
+					<h2>{title}</h2>
+					<p>{body}</p>
+					{graphic && index === 0 && (
+						<figure class="post-portrait">
+							<picture>
+								<source media="(prefers-reduced-motion: reduce)" srcset="/media/epid-spine-graphics/cheek-stretch-still.png" />
+								<img src="/media/epid-spine-graphics/cheek-stretch.gif" alt={title} loading="lazy" />
+							</picture>
+						</figure>
+					)}
+					{graphic && referenceImages[index].length > 0 && (
+						<div class="post-reference-pair">
+							{referenceImages[index].map(([file, caption]) => (
+								<figure>
+									<img src={'/media/epid-spine-graphics/' + file + '.png'} alt="" loading="lazy" />
+									<figcaption>{caption}</figcaption>
+								</figure>
+							))}
+						</div>
+					)}
+				</section>
+			))}
+			<p><a href={'/blog/' + post.id + '/'} hreflang="ko">{t('한국어 원문', 'Full article in Korean', '韓国語の全文を読む', '阅读韩语原文')} ↗</a></p>
+		</>
+	) : (
+		<div lang={locale === 'ko' && !isTemplatePost(post) ? undefined : isTemplatePost(post) ? 'en' : 'ko'}>
+			<Content />
+		</div>
+	)}
 </BlogPost>

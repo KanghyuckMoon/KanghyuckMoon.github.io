@@ -1,14 +1,16 @@
 ---
+import { languages, localeFor } from '../data/locale';
 interface Props {
 	date: Date;
 }
 
 const { date } = Astro.props;
+const locale = localeFor(Astro.url.pathname);
 ---
 
 <time datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString('ko-KR', {
+		date.toLocaleDateString(languages[locale].tag, {
 			timeZone: 'Asia/Seoul',
 			year: 'numeric',
 			month: 'numeric',

@@ -1,11 +1,14 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { languages, localeFor, pagePath, strings } from '../data/locale';
 import '../styles/portfolio.css';
 const { title, description } = Astro.props;
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
 ---
 <!doctype html>
-<html lang="ko">
+<html lang={languages[locale].tag}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -13,10 +16,14 @@ const { title, description } = Astro.props;
     <meta name="theme-color" content="#0b1119" />
     <link rel="icon" href="/portfolio-mark.svg" type="image/svg+xml" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {Object.entries(languages).map(([code, language]) => (
+      <link rel="alternate" hreflang={language.tag} href={new URL(pagePath(Astro.url.pathname, code as keyof typeof languages), Astro.site)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={new URL(pagePath(Astro.url.pathname, 'ko'), Astro.site)} />
     <title>{title}</title>
   </head>
-  <body class:list={[{ interior: Astro.url.pathname !== '/' }]}>
-    <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <body class:list={[{ interior: pagePath(Astro.url.pathname, 'ko') !== '/' }]}>
+    <a class="skip" href="#main">{t('본문으로 건너뛰기', 'Skip to content', '本文へ移動', '跳转到正文')}</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />

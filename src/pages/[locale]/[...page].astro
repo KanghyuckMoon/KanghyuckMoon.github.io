@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Home from '../index.astro';
+import Portfolio from '../portfolio.astro';
+import About from '../about.astro';
+import Blog from '../blog/index.astro';
+import Post from '../blog/[...slug].astro';
+import Work from '../work/[slug].astro';
+import Play from '../play/[slug].astro';
+import { otherLocales } from '../../data/locale';
+import { projects } from '../../data/portfolio';
+import { webGames } from '../../data/web-games';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  const pages = [
+    { page: undefined, View: Home, data: {} },
+    { page: 'portfolio', View: Portfolio, data: {} },
+    { page: 'about', View: About, data: {} },
+    { page: 'blog', View: Blog, data: {} },
+    ...posts.map(post => ({ page: 'blog/' + post.id, View: Post, data: post })),
+    ...projects.map(project => ({ page: 'work/' + project.slug, View: Work, data: { project } })),
+    ...webGames.map(game => ({ page: 'play/' + game.slug, View: Play, data: { game } })),
+  ];
+  return otherLocales.flatMap(locale => pages.map(({ page, View, data }) => ({
+    params: { locale, page }, props: { View, data },
+  })));
+}
+
+const { View, data } = Astro.props;
+---
+
+<View {...data} />

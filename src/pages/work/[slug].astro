@@ -1,45 +1,56 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
-import { projects, groups, imageFor, repoFor, videoFor } from '../../data/portfolio';
+import { projects, projectFor, imageFor, repoFor, videoFor } from '../../data/portfolio';
 import { playPath, webGames } from '../../data/web-games';
+import { localeFor, pagePath, strings } from '../../data/locale';
+import { groupsFor } from '../../data/work';
+import FormattedDate from '../../components/FormattedDate.astro';
 export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
-const { project } = Astro.props;
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const project = projectFor(Astro.props.project, locale);
+const groups = groupsFor(locale);
 const { commercial } = project;
 const repo = repoFor(project);
 const video = videoFor(project);
 const game = webGames.find(game => game.slug === project.slug && game.build);
+const workLink = pagePath(commercial ? '/portfolio/#commercial' : '/#work', locale);
+const trailer = t('공식 트레일러', 'Official Trailer', '公式トレーラー', '官方预告片');
+const coverLabel = commercial ? t('공식 Steam 스토어 이미지', 'Official Steam artwork', 'Steam公式ストア画像', 'Steam 官方商店图片')
+  : video ? t('기존 플레이 영상의 썸네일', 'Gameplay video thumbnail', 'プレイ動画のサムネイル', '游戏实况视频缩略图')
+  : t('프로젝트 개념 표지 · 실제 실행 화면 아님', 'Project concept artwork', 'プロジェクトのイメージ画像', '项目概念图');
 ---
-<PortfolioLayout title={project.title + ' | 문강혁'} description={project.summary}>
+<PortfolioLayout title={project.title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={project.summary}>
   <article class="shell detail">
-    <a class="back" href={commercial ? '/portfolio/#commercial' : '/#work'}>{commercial ? '← 상용 포트폴리오' : '← 작품 목록'}</a>
+    <a class="back" href={workLink}>← {commercial ? t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品') : t('작품 목록', 'Work', '作品一覧', '作品列表')}</a>
     <p class="eyebrow">{groups[project.group]} / {project.type}</p>
     <h1>{project.title}</h1>
     <p class="lede">{project.summary}</p>
-    {commercial && <p>출시 <time datetime={project.addedAt}>{project.addedAt.replaceAll('-', '.')}</time></p>}
+    {commercial && <p>{t('출시', 'Released', '発売', '发售')} <FormattedDate date={new Date(project.addedAt)} /></p>}
     <div class="actions">
-      {game && <a class="button primary" href={playPath(game)}>브라우저에서 플레이 ▶</a>}
-      {repo && <a class:list={['button', { primary: !game }]} href={repo}>GitHub 저장소 ↗</a>}
-      {video && <a class="button" href={video}>플레이 영상 ↗</a>}
+      {game && <a class="button primary" href={pagePath(playPath(game), locale)}>{t('브라우저에서 플레이', 'Play in Browser', 'ブラウザーで遊ぶ', '在浏览器中游玩')} ▶</a>}
+      {repo && <a class:list={['button', { primary: !game }]} href={repo}>{t('GitHub 저장소', 'GitHub Repository', 'GitHubリポジトリ', 'GitHub 仓库')} ↗</a>}
+      {video && <a class="button" href={video}>{t('플레이 영상', 'Gameplay Video', 'プレイ動画', '实况视频')} ↗</a>}
       {commercial && <>
-        <a class="button primary" href={commercial.trailer}>공식 트레일러 ▶</a>
+        <a class="button primary" href={commercial.trailer}>{trailer} ▶</a>
         <a class="button" href={commercial.steam}>Steam ↗</a>
         <a class="button" href={commercial.nintendo}>Nintendo Switch ↗</a>
       </>}
     </div>
     <figure class="cover">
-      <img src={imageFor(project)} width="640" height="360" alt={project.title + (video ? ' 플레이 영상 썸네일' : ' 프로젝트 표지')} />
-      <figcaption>{commercial ? '공식 Steam 스토어 이미지' : video ? '기존 플레이 영상의 썸네일' : '프로젝트 개념 표지 · 실제 실행 화면 아님'}</figcaption>
+      <img src={imageFor(project)} width="640" height="360" alt="" />
+      <figcaption>{coverLabel}</figcaption>
     </figure>
     <div class="detail-copy">
       <section aria-labelledby="role">
-        <h2 id="role">{commercial ? '담당 업무와 기여' : '제작 노트'}</h2>
+        <h2 id="role">{commercial ? t('담당 업무와 기여', 'Role and Contributions', '担当業務と貢献', '职责与贡献') : t('제작 노트', 'Development Notes', '制作ノート', '开发笔记')}</h2>
         <p>{project.role}</p>
         {commercial && <ul>{commercial.contributions.map(item => <li>{item}</li>)}</ul>}
       </section>
-      <section aria-labelledby="idea"><h2 id="idea">{commercial ? '구현 사례' : '살펴볼 지점'}</h2><p>{project.note}</p></section>
+      <section aria-labelledby="idea"><h2 id="idea">{commercial ? t('구현 사례', 'Implementation Example', '実装事例', '实现案例') : t('살펴볼 지점', 'Project Highlights', '見どころ', '项目亮点')}</h2><p>{project.note}</p></section>
     </div>
-    <div class="below"><ul class="tags" aria-label="기술">{project.stack.map(item => <li>{item}</li>)}</ul><a href={commercial ? '/portfolio/#commercial' : '/#work'}>다른 작품 보기 ↗</a></div>
+    <div class="below"><ul class="tags" aria-label={t('기술', 'Technologies', '使用技術', '使用技术')}>{project.stack.map(item => <li>{item}</li>)}</ul><a href={workLink}>{t('다른 작품 보기', 'More Work', 'ほかの作品を見る', '查看更多作品')} ↗</a></div>
   </article>
 </PortfolioLayout>

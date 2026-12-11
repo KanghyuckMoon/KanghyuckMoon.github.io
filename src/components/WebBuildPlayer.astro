@@ -1,4 +1,6 @@
 ---
+import { localeFor, strings } from '../data/locale';
+const t = strings(localeFor(Astro.url.pathname));
 interface Props {
   title: string;
   href: string;
@@ -19,7 +21,7 @@ const { title, href, build, poster, label, aspectRatio = '16 / 9' } = Astro.prop
   </div>
   <div class="player-bar">
     {Astro.slots.has('controls') && <div class="controls"><slot name="controls" /></div>}
-    {build && <button type="button" class="button" data-fullscreen hidden>전체 화면</button>}
+    {build && <button type="button" class="button" data-fullscreen data-error={t('전체 화면을 열 수 없어요', 'Could not enter fullscreen', '全画面表示にできませんでした', '无法进入全屏')} hidden>{t('전체 화면', 'Fullscreen', '全画面', '全屏')}</button>}
     <slot name="links" />
   </div>
 </div>
@@ -45,7 +47,7 @@ const { title, href, build, poster, label, aspectRatio = '16 / 9' } = Astro.prop
     });
     fullscreen?.addEventListener('click', async () => {
       try { await stage.requestFullscreen(); }
-      catch { fullscreen.textContent = '전체 화면을 열 수 없어요'; }
+      catch { fullscreen.textContent = fullscreen.dataset.error ?? fullscreen.textContent; }
     });
   }
 </script>

@@ -1,23 +1,28 @@
 ---
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
-import { github, projects } from '../data/portfolio';
-const commercialProjects = projects.filter(project => project.commercial);
+import { github, projectFor, projects } from '../data/portfolio';
+import { localeFor, pagePath, strings } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const name = t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon');
+const commercialProjects = projects.filter(project => project.commercial).map(project => projectFor(project, locale));
+const intro = t('Unity와 C#으로 게임을 만듭니다. 조작과 규칙을 바꿔 보면 플레이가 어떻게 달라지는지, 그 규칙을 여러 플레이어나 실제 장치에 연결하면 무엇이 달라지는지에 관심이 있습니다.', 'I build games with Unity and C#. I explore how controls and rules shape play, and what changes when those rules connect multiple players or physical devices.', 'UnityとC#でゲームを制作しています。操作やルールがプレイに与える影響や、それらを複数のプレイヤーや実機につないだときの変化に関心があります。', '我用 Unity 和 C# 制作游戏，关注操作与规则如何影响玩法，以及它们连接不同玩家或实体设备后会发生什么变化。');
 ---
-<PortfolioLayout title="소개 | 문강혁" description="Unity와 C#으로 게임을 만드는 문강혁의 개발 기록입니다.">
+<PortfolioLayout title={t('소개', 'About', '自己紹介', '关于我') + ' | ' + name} description={intro}>
   <article class="shell detail">
-    <p class="eyebrow">Kanghyuck Moon · 게임 프로그래머</p>
-    <h1>문강혁<span class="headline-dot">.</span></h1>
-    <p class="lede">Unity와 C#으로 게임을 만듭니다. 조작과 규칙을 바꿔 보면 플레이가 어떻게 달라지는지, 그 규칙을 여러 플레이어나 실제 장치에 연결하면 무엇이 달라지는지에 관심이 있습니다.</p>
+    <p class="eyebrow">Kanghyuck Moon · {t('게임 프로그래머', 'Game Programmer', 'ゲームプログラマー', '游戏程序员')}</p>
+    <h1>{name}<span class="headline-dot">.</span></h1>
+    <p class="lede">{intro}</p>
     <div class="detail-copy">
       <section id="experience">
-        <h2>CRT 게임즈 · 게임 프로그래머</h2>
+        <h2>{t('CRT 게임즈 · 게임 프로그래머', 'CRT Games · Game Programmer', 'CRT Games · ゲームプログラマー', 'CRT Games · 游戏程序员')}</h2>
         <p>2024.01 – 2026.02</p>
-        <ul>{commercialProjects.map(project => <li><a href={'/work/' + project.slug + '/'}>{project.title} ↗</a> · {project.role}</li>)}</ul>
+        <ul>{commercialProjects.map(project => <li><a href={pagePath('/work/' + project.slug + '/', locale)}>{project.title} ↗</a> · {project.role}</li>)}</ul>
       </section>
-      <section><h2>가장 존경하는 개발자, 이와타 사토루</h2><p>제가 중요하게 생각하는 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.</p></section>
-      <section><h2>게임과 규칙</h2><p>82대의 기체를 동시에 움직이거나, 마커를 그려 이동할 길을 만드는 식으로 게임의 기본 규칙을 바꿔 보곤 합니다.</p></section>
-      <section><h2>화면 밖의 입력</h2><p>웹캠 탐지 결과를 Unity 게임의 판정에 연결하고, Arduino와 FPGA로 소리를 분석하는 등 실제 입력을 소프트웨어의 규칙으로 연결하는 작업도 합니다.</p></section>
+      <section><h2>{t('가장 존경하는 개발자, 이와타 사토루', 'My Inspiration: Satoru Iwata', '尊敬する開発者、岩田聡さん', '我敬佩的开发者：岩田聪')}</h2><p>{t('제가 중요하게 생각하는 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.', 'I value hands-on work and give each task my full attention.', '自分で手を動かし、どんな仕事にも全力を尽くす姿勢を大切にしています。', '我重视亲自动手，认真对待每一项工作。')}</p></section>
+      <section><h2>{t('게임과 규칙', 'Games and Rules', 'ゲームとルール', '游戏与规则')}</h2><p>{t('82대의 기체를 동시에 움직이거나, 마커를 그려 이동할 길을 만드는 식으로 게임의 기본 규칙을 바꿔 보곤 합니다.', 'I try changing basic game rules, such as letting players control 82 ships at once or draw a path with markers.', '82機を同時に操作したり、マーカーで通り道を描いたりして、ゲームの基本ルールを変えてみます。', '我尝试改变基本玩法，例如同时操控 82 架飞船，或通过绘制标记来开路。')}</p></section>
+      <section><h2>{t('화면 밖의 입력', 'Inputs Beyond the Screen', '画面の外からの入力', '屏幕之外的输入')}</h2><p>{t('웹캠 탐지 결과를 Unity 게임의 판정에 연결하고, Arduino와 FPGA로 소리를 분석하는 등 실제 입력을 소프트웨어의 규칙으로 연결하는 작업도 합니다.', 'I use webcam detections to judge answers in Unity and use Arduino and FPGA boards to analyze sound.', 'ウェブカメラの物体検出をUnityの判定に使ったり、ArduinoとFPGAで音を分析したりしています。', '我将摄像头的检测结果接入 Unity 游戏判定，也用 Arduino 和 FPGA 分析声音。')}</p></section>
     </div>
-    <div class="actions"><a class="button primary" href="/#work">작품 둘러보기 ↗</a><a class="button" href={github}>GitHub ↗</a></div>
+    <div class="actions"><a class="button primary" href={pagePath('/#work', locale)}>{t('작품 둘러보기', 'Explore Work', '作品を見る', '浏览作品')} ↗</a><a class="button" href={github}>GitHub ↗</a></div>
   </article>
 </PortfolioLayout>

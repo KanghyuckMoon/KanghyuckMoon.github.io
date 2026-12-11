@@ -68,3 +68,18 @@ export const webGames: WebGame[] = [
 ];
 
 export const playPath = (game: typeof webGames[number]) => '/play/' + game.slug + '/';
+import { strings, type Locale } from './locale';
+import { projectCopy } from './project-translations';
+
+
+export function gameFor(game: WebGame, locale: Locale) {
+  const copy = projectCopy(game.slug, locale);
+  if (!copy) return game;
+  const t = strings(locale);
+  return {
+    ...game, title: copy.title, description: copy.summary, controls: copy.controls ?? game.controls,
+    genre: copy.type.replace(/^[^·]+ · /, ''),
+    sourceLabel: game.slug === 'galaga82' ? t('GitHub에서 열기', 'Open on GitHub', 'GitHubで開く', '在 GitHub 上打开')
+      : t('itch.io에서 열기', 'Open on itch.io', 'itch.ioで開く', '在 itch.io 上打开'),
+  };
+}

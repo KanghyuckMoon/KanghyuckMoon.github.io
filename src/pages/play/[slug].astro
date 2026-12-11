@@ -1,18 +1,22 @@
 ---
 import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import WebBuildPlayer from '../../components/WebBuildPlayer.astro';
-import { webGames } from '../../data/web-games';
+import { gameFor, webGames } from '../../data/web-games';
+import { localeFor, pagePath, strings } from '../../data/locale';
 
 export function getStaticPaths() {
   return webGames.map(game => ({ params: { slug: game.slug }, props: { game } }));
 }
 
-const { game } = Astro.props;
-const isApp = game.genre === '웹 앱';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const game = gameFor(Astro.props.game, locale);
+const arcade = t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅');
+const isApp = game.slug === 'ggmrestaurant';
 ---
-<PortfolioLayout title={game.title + ' | 웹 아케이드'} description={game.description}>
+<PortfolioLayout title={game.title + ' | ' + arcade} description={game.description}>
   <article class="shell play-page">
-    <a class="back" href="/#arcade">← 웹 아케이드</a>
+    <a class="back" href={pagePath('/#arcade', locale)}>← {arcade}</a>
     <header>
       <div><p class="eyebrow">{game.genre}</p><h1>{game.title}</h1><p class="lede">{game.description}</p></div>
       {game.build && <a class="button" href={game.source}>{game.sourceLabel} ↗</a>}
@@ -22,12 +26,12 @@ const isApp = game.genre === '웹 앱';
       href={game.build ?? game.source}
       build={game.build}
       poster={game.cover}
-      label={!game.build ? game.sourceLabel : isApp ? '앱 실행' : '게임 시작'}
+      label={!game.build ? game.sourceLabel : isApp ? t('앱 실행', 'Launch App', 'アプリを起動', '启动应用') : t('게임 시작', 'Start Game', 'ゲームを開始', '开始游戏')}
     >
-      <p slot="controls"><strong>{isApp ? '사용 방법' : '조작법'}</strong> {game.controls}</p>
-      {game.video && <a slot="links" class="button" href={game.video}>플레이 영상 ↗</a>}
+      <p slot="controls"><strong>{isApp ? t('사용 방법', 'How to Use', '使い方', '使用方法') : t('조작법', 'Controls', '操作方法', '操作方式')}</strong> {game.controls}</p>
+      {game.video && <a slot="links" class="button" href={game.video}>{t('플레이 영상', 'Gameplay Video', 'プレイ動画', '实况视频')} ↗</a>}
     </WebBuildPlayer>
-    {!isApp && <p class="device-note">키보드가 있는 PC에서 플레이할 수 있어요. 조작하려면 게임 화면을 클릭하세요.</p>}
+    {!isApp && <p class="device-note">{t('키보드가 있는 PC에서 플레이할 수 있어요. 조작하려면 게임 화면을 클릭하세요.', 'Play on a computer with a keyboard. Click the game to focus it.', 'キーボード付きのPCでプレイできます。操作するにはゲーム画面をクリックしてください。', '请在带键盘的电脑上游玩，点击游戏区域后即可操作。')}</p>}
   </article>
 </PortfolioLayout>
 <style>

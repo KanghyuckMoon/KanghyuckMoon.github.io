@@ -1,9 +1,12 @@
 ---
 import { github } from '../data/portfolio';
+import { localeFor, pagePath, strings } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
 ---
 <footer class="site-footer">
-  <span>문강혁 <span aria-hidden="true">/</span> Kanghyuck Moon</span>
-  <nav aria-label="하단 메뉴"><a href="/#arcade">웹 아케이드</a><a href={github}>GitHub ↗</a><a href="/rss.xml">RSS ↗</a></nav>
+  <span>{t('문강혁 / Kanghyuck Moon', 'Kanghyuck Moon', 'ムン・ガンヒョク / Kanghyuck Moon', 'Kanghyuck Moon')}</span>
+  <nav aria-label={t('하단 메뉴', 'Footer links', 'フッターリンク', '页脚链接')}><a href={pagePath('/#arcade', locale)}>{t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅')}</a><a href={github}>GitHub ↗</a><a href="/rss.xml">RSS ↗</a></nav>
 </footer>
 <style>
 .site-footer{width:min(1120px,calc(100% - clamp(32px,9vw,100px)));display:flex;flex-wrap:wrap;justify-content:space-between;gap:.65rem 1.5rem;margin:2.5rem auto 0;padding:1.15rem 0 1.5rem;border-top:1px solid var(--edge);color:var(--muted);font-size:.82rem}

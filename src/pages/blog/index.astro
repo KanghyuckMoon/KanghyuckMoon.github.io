@@ -6,30 +6,36 @@ import GameVideos from '../../components/GameVideos.astro';
 import PrivateBlogLink from '../../components/PrivateBlogLink.astro';
 import { isTemplatePost } from '../../data/blog';
 import { getWorkEntries } from '../../data/work';
+import { localeFor, pagePath, strings } from '../../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const blogTitle = t('게시글', 'Blog', 'ブログ', '博客');
+const videoTitle = t('게임 영상', 'Game Videos', 'ゲーム動画', '游戏视频');
+const description = t('개발 블로그와 작품 소개, 게임 영상과 공략을 모았습니다.', 'Development notes, projects, gameplay videos, and guides.', '開発の記録、作品紹介、プレイ動画や攻略をまとめています。', '开发笔记、作品介绍、游戏实况和攻略。');
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const examples = posts.filter(isTemplatePost);
 const articles = posts.filter(post => !isTemplatePost(post) && !post.data.portfolio).map(post => ({
-  category: '개발 글',
+  category: t('개발 글', 'Dev Log', '開発記録', '开发笔记'),
   title: post.data.title,
   date: post.data.pubDate,
   description: post.data.description,
-  href: '/blog/' + post.id + '/',
+  href: pagePath('/blog/' + post.id + '/', locale),
 }));
-const feed = [...articles, ...(await getWorkEntries()).map(project => ({
-  category: '작품',
+const feed = [...articles, ...(await getWorkEntries(locale)).map(project => ({
+  category: t('작품', 'Project', '作品', '作品'),
   title: project.title,
   date: new Date(project.addedAt),
   description: project.summary,
   href: project.href,
 }))].sort((a, b) => b.date.valueOf() - a.date.valueOf());
 ---
-<PortfolioLayout title="게시글 | 문강혁" description="문강혁의 개발 글과 작품 소개, 게임 플레이 및 공략 영상을 모았습니다.">
+<PortfolioLayout title={blogTitle + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={description}>
   <article class="shell detail blog-index">
-    <h1>게시글<span class="headline-dot">.</span></h1>
-    <p class="lede">개발 블로그와 작품 소개, 게임 영상과 공략을 모았습니다.</p>
+    <h1>{blogTitle}<span class="headline-dot">.</span></h1>
+    <p class="lede">{description}</p>
     <div class="actions"><PrivateBlogLink /></div>
     <section class="blog-section" aria-labelledby="posts">
-      <div class="feed-head"><h2 id="posts">전체 게시글</h2><a href="#videos">게임 영상 ↓</a></div>
+      <div class="feed-head"><h2 id="posts">{t('전체 게시글', 'All Posts', 'すべての記事', '全部文章')}</h2><a href="#videos">{videoTitle} ↓</a></div>
       <ul class="posts">
         {feed.map(post => (
           <li>
@@ -44,7 +50,7 @@ const feed = [...articles, ...(await getWorkEntries()).map(project => ({
       </ul>
     </section>
     <GameVideos />
-    {examples.length > 0 && <details class="examples"><summary>기존 Astro 예제 글</summary><ul>{examples.map(post => <li><a href={'/blog/' + post.id + '/'}>{post.data.title}</a></li>)}</ul></details>}
+    {examples.length > 0 && <details class="examples"><summary>{t('기존 Astro 예제 글', 'Astro Sample Posts', 'Astroのサンプル記事', 'Astro 示例文章')}</summary><ul>{examples.map(post => <li><a href={pagePath('/blog/' + post.id + '/', locale)}>{post.data.title}</a></li>)}</ul></details>}
   </article>
 </PortfolioLayout>
 <style>

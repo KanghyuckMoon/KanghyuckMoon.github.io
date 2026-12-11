@@ -4,27 +4,31 @@ import type { CollectionEntry } from 'astro:content';
 import PortfolioLayout from './PortfolioLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import WebBuildPlayer from '../components/WebBuildPlayer.astro';
+import { localeFor, pagePath, strings } from '../data/locale';
 type Props = CollectionEntry<'blog'>['data'];
 const { title, description, pubDate, updatedDate, heroImage, portfolio, youtubeId } = Astro.props;
 const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index.html';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const videoLabel = t('데모 영상', 'Demo Video', 'デモ動画', '演示视频');
 ---
-<PortfolioLayout title={title + ' | 문강혁'} description={description}>
+<PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={description}>
   <article class="shell detail post">
-    <a class="back" href="/blog/">← 게시글</a>
-    <p class="eyebrow">{portfolio?.category ?? 'DEV LOG'}</p><h1>{title}</h1>
-    <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · 수정 <FormattedDate date={updatedDate} /></span>}</p>
+    <a class="back" href={pagePath('/blog/', locale)}>← {t('게시글', 'Blog', 'ブログ', '博客')}</a>
+    <p class="eyebrow">{portfolio ? t(portfolio.category, 'EPID Games portfolio', 'EPID Games向けポートフォリオ', 'EPID Games 作品集') : t('DEV LOG', 'DEV LOG', '開発記録', '开发笔记')}</p><h1>{title}</h1>
+    <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · {t('수정', 'Updated', '更新', '更新')} <FormattedDate date={updatedDate} /></span>}</p>
     {youtubeId && (
       <section id="explanation-video-title" class="demo-video" aria-labelledby="demo-video-title">
-        <h2 id="demo-video-title">데모 영상</h2>
-        <iframe src={'https://www.youtube-nocookie.com/embed/' + youtubeId} title={title + ' 영상'} allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <h2 id="demo-video-title">{videoLabel}</h2>
+        <iframe src={'https://www.youtube-nocookie.com/embed/' + youtubeId} title={title + ' · ' + videoLabel} allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
       </section>
     )}
     {heroImage && <Image class="hero-image" width={860} height={430} src={heroImage} alt="" />}
     {portfolio && buildPath && (
       <section class="post-demo" aria-labelledby="demo-title">
-        <h2 id="demo-title">실행 데모</h2>
-        <WebBuildPlayer title={title} href={buildPath} build={buildPath} poster={portfolio.poster.src} label="웹 데모 실행" aspectRatio="16 / 10">
-          <p slot="controls">Unity WebGL · PC 브라우저에서 실행할 수 있습니다.</p>
+        <h2 id="demo-title">{t('실행 데모', 'Playable Demo', 'プレイ可能なデモ', '可试玩的演示')}</h2>
+        <WebBuildPlayer title={title} href={buildPath} build={buildPath} poster={portfolio.poster.src} label={t('웹 데모 실행', 'Launch Web Demo', 'ウェブデモを起動', '启动网页演示')} aspectRatio="16 / 10">
+          <p slot="controls">{t('Unity WebGL · PC 브라우저에서 실행할 수 있습니다.', 'Unity WebGL · Runs in a desktop browser.', 'Unity WebGL · PCのブラウザーで実行できます。', 'Unity WebGL · 可在电脑浏览器中运行。')}</p>
         </WebBuildPlayer>
       </section>
     )}
