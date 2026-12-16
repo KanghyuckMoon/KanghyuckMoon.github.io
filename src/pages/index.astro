@@ -6,6 +6,7 @@ import Arcade from '../components/Arcade.astro';
 import galagaArtwork from '../assets/gameplay/galaga82.jpg';
 import bouncyArtwork from '../assets/gameplay/bouncy-gum.jpg';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { getFeed } from '../data/feed';
 import { getWorkEntries } from '../data/work';
 import { localeFor, pagePath, strings } from '../data/locale';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -13,6 +14,7 @@ import '../styles/home.css';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const link = (href: string) => pagePath(href, locale);
+const recent = (await getFeed(locale)).slice(0, 5);
 const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 ---
 <PortfolioLayout title={t(SITE_TITLE + ' | 개발 포트폴리오', 'Kanghyuck Moon | Portfolio & Blog', 'ムン・ガンヒョク | ポートフォリオとブログ', 'Kanghyuck Moon | 作品集与博客')} description={t(SITE_DESCRIPTION, 'Game programming portfolio and personal blog by Kanghyuck Moon.', 'ゲームプログラマー、ムン・ガンヒョクのポートフォリオと個人ブログ。', '游戏程序员 Kanghyuck Moon 的作品集和个人博客。')}>
@@ -42,6 +44,15 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
             </div>
           </div>
         </div>
+        <aside class="recent-feed">
+          <header><h2>{t('최신 게시글','Latest Posts','最新記事','最新文章')}</h2>
+            <a href={link('/blog/')}>{t('전체 보기','View all','一覧へ','查看全部')} →</a>
+          </header>
+          {recent.map(post => <a href={post.href}>
+            <img src={post.cover || '/portfolio-mark.svg'} width="56" height="40" alt="" />
+            <span><strong>{post.title}</strong><FormattedDate date={post.date} /></span>
+          </a>)}
+        </aside>
       </section>
 
       <section class="motion-work" id="work" aria-labelledby="featured-title">

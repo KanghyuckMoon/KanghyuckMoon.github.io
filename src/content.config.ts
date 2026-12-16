@@ -12,7 +12,7 @@ const blog = defineCollection({
 			return files.load({
 				...context,
 				async parseData(entry) {
-					const match = /^(dev|guide|journal)-(\d{13})$/.exec(entry.id);
+					const match = /^(design|engineering|dev|guide|journal)-(\d{13})$/.exec(entry.id);
 					if (!match || !entry.filePath || entry.data.title) return context.parseData(entry);
 					const source = (await readFile(entry.filePath, 'utf8')).trim();
 					const [heading, ...lines] = source.split(/\r?\n/);
@@ -30,7 +30,7 @@ const blog = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			category: z.enum(['dev', 'guide', 'journal']).optional(),
+			category: z.enum(['design', 'engineering', 'dev', 'guide', 'journal']).optional(),
 			quickPost: z.boolean().optional(),
 			description: z.string(),
 			// Transform string to Date object

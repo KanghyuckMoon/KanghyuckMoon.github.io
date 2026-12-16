@@ -5,16 +5,18 @@ import FormattedDate from '../../components/FormattedDate.astro';
 import GameVideos from '../../components/GameVideos.astro';
 import PrivateBlogLink from '../../components/PrivateBlogLink.astro';
 import { isTemplatePost } from '../../data/blog';
-import { getWorkEntries } from '../../data/work';
+import { getFeed } from '../../data/feed';
 import { localeFor, pagePath, strings } from '../../data/locale';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const blogTitle = t('게시글', 'Blog', 'ブログ', '博客');
-const videoTitle = t('게임 영상', 'Game Videos', 'ゲーム動画', '游戏视频');
+
 const description = t('개발 블로그와 작품 소개, 게임 영상과 공략을 모았습니다.', 'Development notes, projects, gameplay videos, and guides.', '開発の記録、作品紹介、プレイ動画や攻略をまとめています。', '开发笔记、作品介绍、游戏实况和攻略。');
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const examples = posts.filter(isTemplatePost);
 const categories = {
+  design: t('기획고찰', 'Game Design Reflections', '企画考察', '策划思考'),
+  engineering: t('개발고찰', 'Development Reflections', '開発考察', '开发思考'),
   dev: t('개발 글', 'Dev Log', '開発記録', '开发笔记'),
   guide: t('게임 공략', 'Guides', 'ゲーム攻略', '游戏攻略'),
   journal: t('일상', 'Journal', '日記', '日常'),
@@ -22,24 +24,11 @@ const categories = {
   demo: t('기술 데모', 'Technical Demos', '技術デモ', '技术演示'),
   personal: t('개인·학교 작품', 'Personal & School Projects', '個人・学校作品', '个人与学校作品'),
 };
-const articles = posts.filter(post => !isTemplatePost(post) && !post.data.portfolio).map(post => ({
-  category: post.data.category ?? 'dev',
-  title: post.data.title,
-  date: post.data.pubDate,
-  description: post.data.description,
-  href: pagePath('/blog/' + post.id + '/', locale),
-}));
-const feed = [...articles, ...(await getWorkEntries(locale)).map(project => ({
-  category: project.category,
-  title: project.title,
-  date: new Date(project.addedAt),
-  description: project.summary,
-  href: project.href,
-}))].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+const feed = await getFeed(locale, posts);
 const sections = [
-  { id: 'posts', title: t('전체 게시글', 'All Posts', 'すべての記事', '全部文章'), items: feed },
+  { id: 'posts', title: t('전체 게시글', 'All Posts', 'すべての記事', '全部文章'), items: feed.slice(0, 5) },
   ...Object.entries(categories).map(([id, title]) => ({ id, title, items: feed.filter(post => post.category === id) })),
-].filter(section => section.items.length);
+];
 ---
 <PortfolioLayout title={blogTitle + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={description}>
   <article class="shell detail blog-index">
@@ -49,66 +38,118 @@ const sections = [
       <button class="button primary" type="button" data-write>{t('글 쓰기', 'Write a post', '記事を書く', '写文章')} ＋</button>
       <PrivateBlogLink />
     </div>
-    <dialog aria-labelledby="write-title">
-      <form method="dialog">
-        <h2 id="write-title">{t('공개 글 쓰기', 'Write a public post', '公開記事を書く', '撰写公开文章')}</h2>
-        <p>{t('GitHub에서 로그인하고 저장소 쓰기 권한을 확인합니다. 첫 줄에 # 제목을 쓰고 한 줄을 비운 뒤 본문을 작성하세요. 파일 이름을 유지하고 main에 커밋하면 자동으로 공개됩니다.', 'Sign in to GitHub with repository write access. Start with # Title, a blank line, then your post. Keep the filename and commit to main to publish.', 'GitHubで書き込み権限のあるアカウントにログインします。先頭に「# タイトル」、空行、本文の順に書き、ファイル名を変えずにmainにコミットすると公開されます。', '使用有仓库写入权限的账户登录 GitHub。第一行写 # 标题，空一行后写正文。保留文件名，提交到 main 后自动公开。')}</p>
-        <label>{t('카테고리', 'Category', 'カテゴリー', '分类')}
+    <dialog aria-labelledby="write-title"
+      data-check={t('GitHub 계정 확인 중…','Checking GitHub account…','GitHub アカウントを確認中…','正在验证 GitHub 账户…')}
+      data-error={t('이 PC에서 발행 도우미를 실행하고 GitHub 소유자 계정으로 로그인하세요. 브라우저에서 로컬 네트워크 접근을 허용한 뒤 다시 시도하세요.','Start the publishing helper on this PC and sign in as the GitHub owner. Allow local network access and try again.','このPCで投稿ヘルパーを起動し、GitHub 所有者としてログインし、ローカルネットワークへのアクセスを許可してください。','请在本机启动发布助手并登录 GitHub 所有者账户，并允许访问本地网络。')}
+      data-busy={t('발행 중…','Publishing…','公開中…','正在发布…')}
+      data-failed={t('발행을 확인할 수 없습니다. 저장소를 확인해 주세요.','Could not confirm publication. Check the repository.','公開を確認できません。リポジトリをご確認ください。','无法确认发布，请检查仓库。')}
+      data-done={t('저장했습니다. 사이트 배포가 끝나면 공개됩니다.','Saved. The post will appear after deployment.','保存しました。デプロイ後に公開されます。','已保存，部署后将显示。')}>
+      <h2 id="write-title">{t('공개 글 쓰기','Write a public post','公開記事を書く','撰写公开文章')}</h2>
+      <p role="status"></p>
+      <form hidden>
+        <label>{t('카테고리','Category','カテゴリー','分类')}
           <select name="category">
-            <option value="dev">{categories.dev}</option>
-            <option value="guide">{categories.guide}</option>
-            <option value="journal">{categories.journal}</option>
+            {(['design','engineering','dev','guide','journal'] as const).map(key => <option value={key}>{categories[key]}</option>)}
           </select>
         </label>
-        <div class="actions">
-          <button class="button primary" value="write">{t('GitHub에서 작성', 'Write on GitHub', 'GitHubで書く', '在 GitHub 上撰写')} ↗</button>
-          <button class="button" value="cancel">{t('취소', 'Cancel', 'キャンセル', '取消')}</button>
-        </div>
+        <label>{t('제목','Title','タイトル','标题')}<input name="title" required maxlength="150" /></label>
+        <label>{t('본문','Body','本文','正文')} · Markdown<textarea name="body" rows="10" required maxlength="100000"></textarea></label>
+        <button class="button primary">{t('공개 발행','Publish','公開する','公开发布')}</button>
       </form>
+      <button class="button" type="button" data-close>{t('닫기','Close','閉じる','关闭')}</button>
     </dialog>
-    <nav class="category-links">
-      {sections.map(section => <a href={'#' + section.id}>{section.title}</a>)}
-      <a href="#videos">{videoTitle}</a>
-    </nav>
+    <div class="feeds">
     {sections.map(section => <section class="blog-section" aria-labelledby={section.id}>
       <div class="feed-head"><h2 id={section.id}>{section.title}</h2><span>{section.items.length}</span></div>
-      <ul class="posts" tabindex="0" aria-labelledby={section.id}>
+      {!section.items.length && <p class="empty">{t('아직 게시글이 없습니다.', 'No posts yet.', 'まだ記事がありません。', '暂无文章。')}</p>}
+      <ul class="posts"  tabindex="0" aria-labelledby={section.id}>
         {section.items.map(post => (
           <li>
             <a href={post.href}>
+              <img src={post.cover || "/portfolio-mark.svg"} alt="" width="76" height="52" loading="lazy" />
               <span class="feed-meta"><span>{categories[post.category]}</span><FormattedDate date={post.date} /></span>
               <strong>{post.title}</strong>
-              <span class="feed-summary">{post.description}</span>
+              {section.id === 'posts' && <span class="feed-summary">{post.description}</span>}
               <span class="feed-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
         ))}
       </ul>
     </section>)}
+    </div>
     <GameVideos />
     {examples.length > 0 && <details class="examples"><summary>{t('기존 Astro 예제 글', 'Astro Sample Posts', 'Astroのサンプル記事', 'Astro 示例文章')}</summary><ul>{examples.map(post => <li><a href={pagePath('/blog/' + post.id + '/', locale)}>{post.data.title}</a></li>)}</ul></details>}
   </article>
 </PortfolioLayout>
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('.blog-index dialog')!;
-  document.querySelector('[data-write]')?.addEventListener('click', () => dialog.showModal());
-  dialog.querySelector('form')?.addEventListener('submit', event => {
-    if (!(event.submitter instanceof HTMLButtonElement) || event.submitter.value !== 'write') return;
-    const category = dialog.querySelector('select')!.value;
-    const editor = new URL('https://github.com/KanghyuckMoon/KanghyuckMoon.github.io/new/main/src/content/blog');
-    editor.searchParams.set('filename', category + '-' + Date.now() + '.md');
-    location.assign(editor.href);
+  const form = dialog.querySelector('form')!;
+  const status = dialog.querySelector('p')!;
+  const msg = dialog.dataset;
+  let busy = false;
+  async function helper(path: string, data = {}) {
+    const response = await fetch('http://127.0.0.1:49327/' + path, {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data),
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok) throw Error();
+  }
+  document.querySelector('[data-write]')?.addEventListener('click', async () => {
+    dialog.showModal();
+    if (busy) return;
+    form.hidden = true;
+    status.textContent = msg.check!;
+    try {
+      await helper('session');
+      status.textContent = 'GitHub · KanghyuckMoon';
+      form.hidden = false;
+    } catch { status.textContent = msg.error!; }
+  });
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy || form.hidden) return;
+    const data = Object.fromEntries(new FormData(form));
+    if (Object.values(data).some(value => !String(value).trim())) return;
+    busy = true;
+    status.textContent = msg.busy!;
+    for (const control of form.elements) control.setAttribute('disabled','');
+    try {
+      await helper('publish', data);
+      form.reset();
+      form.hidden = true;
+      status.textContent = msg.done!;
+    } catch { status.textContent = msg.failed!; }
+    finally {
+      busy = false;
+      for (const control of form.elements) control.removeAttribute('disabled');
+    }
+  });
+  document.querySelectorAll<HTMLImageElement>('.posts img').forEach(img => {
+    const fallback = () => { img.src = '/portfolio-mark.svg'; };
+    if (img.complete && !img.naturalWidth) fallback();
+    else img.addEventListener('error', fallback, { once: true });
   });
 </script>
 <style>
   button,select{font:inherit;cursor:pointer;color:inherit;background:var(--panel)}
-  dialog{width:min(92vw,30rem);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
+  dialog{width:min(92vw,46rem);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:1.5rem}
   dialog::backdrop{background:#030911bb}
   dialog p{margin:1rem 0;color:var(--muted)}
   select{display:block;width:100%;padding:.65rem;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-  .category-links{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
-  .category-links a{padding:.35rem .7rem;border:1px solid var(--line);border-radius:2rem;text-decoration:none;font-size:.85rem}
-  .category-links a:hover,.feed-head span{color:var(--accent)}
+  dialog label{display:block;margin-bottom:.85rem}
+  input,textarea{display:block;width:100%;padding:.7rem;background:var(--bg);color:inherit;font:inherit;border:1px solid var(--line);border-radius:6px}
+  [data-close]{margin-top:.75rem}
+  .blog-index{max-width:1120px}
+  .feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+  .blog-section:first-child{grid-column:1/-1}
+  .blog-section:first-child .posts{max-height:none}
+  .empty{color:var(--muted);font-size:.9rem}
+  .feed-head span{color:var(--accent)}
+  .posts img{grid-column:1;grid-row:1/4;align-self:center;width:76px;height:52px;object-fit:cover;border-radius:7px;background:#18212b}
+  .posts img[src="/portfolio-mark.svg"]{object-fit:contain}
+  .feed-summary{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  @media(max-width:740px){.feeds{grid-template-columns:minmax(0,1fr)}}
   .feed-head h2{scroll-margin-top:1rem}
   .posts{max-height:min(25rem,60vh);overflow-y:auto;scrollbar-color:var(--accent) var(--panel);padding-right:.7rem}
   .actions:empty{display:none}
@@ -118,13 +159,13 @@ const sections = [
   .feed-head a,.examples a{color:var(--accent);text-underline-offset:4px}
   .posts{list-style:none;margin:0;padding:0}
   .posts li{border-bottom:1px solid var(--edge)}
-  .posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .65rem;padding:.65rem .3rem;text-decoration:none;border-radius:5px}
+  .posts a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.15rem .65rem;padding:.65rem .3rem;text-decoration:none;border-radius:5px}
   .posts a:hover{background:var(--panel)}
   .posts a:hover strong{color:var(--accent)}
-  .posts :is(.feed-meta,.feed-summary){grid-column:1;color:var(--muted);font-size:.83rem}
-  .feed-meta{display:flex;gap:.55rem}
+  .posts :is(.feed-meta,.feed-summary){grid-column:2;color:var(--muted);font-size:.83rem}
+  .feed-meta{display:flex;flex-wrap:wrap;gap:.55rem}
   .feed-meta span{color:var(--accent)}
-  .posts strong{grid-column:1;font-size:clamp(1.05rem,2.7vw,1.3rem)}
-  .feed-arrow{grid-column:2;grid-row:2;color:var(--accent)}
+  .posts strong{grid-column:2;font-size:1.03rem}
+  .feed-arrow{grid-column:3;grid-row:2;color:var(--accent)}
   .examples summary{cursor:pointer}
 </style>

@@ -126,3 +126,22 @@ html:lang(ja) .intro-name { font-size: clamp(35px,7.8vw,95px); }
 .motion-library { margin-block: 2.5rem 0; }
 .motion-library .arcade { margin-top: 3.25rem; margin-bottom: 0; }
 @media (max-width: 650px) { .motion-about > .shell { grid-template-columns: 1fr; } }
+
+.motion-home { width: min(100%, 1180px); margin-inline: auto; gap: 2rem; grid-template-columns: minmax(0,1fr); }
+.recent-feed { position: relative; width: min(100%, 430px); text-align: left; background: #101b26ed; border: 1px solid #ffffff24; border-radius: 18px; padding: 1.15rem 1.3rem .65rem; }
+.recent-feed header, .recent-feed > a { display:flex; align-items:center; gap:.85rem; }
+.recent-feed header { justify-content:space-between; margin-bottom:.65rem; }
+.recent-feed h2 { font-size:1.25rem; margin:0; }
+.recent-feed a { text-decoration:none; }
+.recent-feed header a, .recent-feed > a:hover { color:var(--accent); }
+.recent-feed header a { font-size:.85rem; }
+.recent-feed > a { border-top:1px solid #ffffff18; padding:.65rem 0; }
+.recent-feed img { object-fit:cover; border-radius:6px; flex:none; }
+.recent-feed img[src="/portfolio-mark.svg"] { object-fit:contain; }
+.recent-feed span { min-width:0; }
+.recent-feed strong { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.94rem; }
+.recent-feed time { font-size:.78rem; color:var(--muted); }
+@media (min-width: 880px) {
+  .motion-home { grid-template-columns:minmax(0, 1fr) 38%; }
+  html:not(:lang(ko)) .motion-home .intro-name { font-size:clamp(40px,5.4vw,65px); }
+}

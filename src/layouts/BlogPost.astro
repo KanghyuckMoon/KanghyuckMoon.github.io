@@ -12,6 +12,8 @@ const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const videoLabel = t('데모 영상', 'Demo Video', 'デモ動画', '演示视频');
 const postLabels = {
+  design: t('기획고찰', 'Game Design Reflections', '企画考察', '策划思考'),
+  engineering: t('개발고찰', 'Development Reflections', '開発考察', '开发思考'),
   dev: t('개발 글', 'Dev Log', '開発記録', '开发笔记'),
   journal: t('일상', 'Journal', '日記', '日常'),
   guide: t('게임 공략', 'Guides', 'ゲーム攻略', '游戏攻略'),
