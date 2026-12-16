@@ -16,7 +16,7 @@ const play = t('영상 재생', 'Play Video', '動画を再生', '播放视频')
     { title: t('게임 공략', 'Game Guides', 'ゲーム攻略', '游戏攻略'), guide: true },
   ].map(group => <section class="video-group">
     <header class="group-head"><h3>{group.title}</h3>{group.guide && <a href={guidePlaylist}>{t('공략 모음', 'Guide Playlist', '攻略プレイリスト', '攻略播放列表')} ↗</a>}</header>
-    <div class="video-grid">
+    <div class="video-grid" tabindex="0" role="region" aria-label={group.title}>
     {gameVideos.filter(video => Boolean(video.guide) === group.guide).map((video, i) => (
       <article class:list={['video', { highlight: !group.guide && i === 0 }]}>
         <div class="video-frame">
@@ -50,6 +50,7 @@ const play = t('영상 재생', 'Play Video', '動画を再生', '播放视频')
   });
 </script>
 <style>
+.video-grid{max-height:min(34rem,70vh);overflow-y:auto;scrollbar-color:var(--accent) var(--panel);padding-right:.7rem}
 .archive{margin-top:2.25rem;padding-top:1.25rem;border-top:1px solid var(--line);scroll-margin-top:.8rem}
 .archive-head{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin-bottom:1rem}
 .archive-head h2{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.04em}

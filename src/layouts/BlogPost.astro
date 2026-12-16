@@ -11,11 +11,16 @@ const buildPath = portfolio?.build && '/web-builds/' + portfolio.build + '/index
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const videoLabel = t('데모 영상', 'Demo Video', 'デモ動画', '演示视频');
+const postLabels = {
+  dev: t('개발 글', 'Dev Log', '開発記録', '开发笔记'),
+  journal: t('일상', 'Journal', '日記', '日常'),
+  guide: t('게임 공략', 'Guides', 'ゲーム攻略', '游戏攻略'),
+};
 ---
 <PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={description}>
   <article class="shell detail post">
     <a class="back" href={pagePath('/blog/', locale)}>← {t('게시글', 'Blog', 'ブログ', '博客')}</a>
-    <p class="eyebrow">{portfolio ? t(portfolio.category, 'EPID Games portfolio', 'EPID Games向けポートフォリオ', 'EPID Games 作品集') : t('DEV LOG', 'DEV LOG', '開発記録', '开发笔记')}</p><h1>{title}</h1>
+    <p class="eyebrow">{portfolio ? t(portfolio.category, 'EPID Games portfolio', 'EPID Games向けポートフォリオ', 'EPID Games 作品集') : postLabels[Astro.props.category ?? 'dev']}</p><h1>{title}</h1>
     <p class="lede"><FormattedDate date={pubDate} />{updatedDate && <span> · {t('수정', 'Updated', '更新', '更新')} <FormattedDate date={updatedDate} /></span>}</p>
     {youtubeId && (
       <section id="explanation-video-title" class="demo-video" aria-labelledby="demo-video-title">
@@ -32,10 +37,11 @@ const videoLabel = t('데모 영상', 'Demo Video', 'デモ動画', '演示视�
         </WebBuildPlayer>
       </section>
     )}
-    <div class="prose"><slot /></div>
+    <div class="prose" class:list={{ 'quick-post': Astro.props.quickPost }}><slot /></div>
   </article>
 </PortfolioLayout>
 <style>
+.quick-post :global(> div > h1:first-child){display:none}
 .post-demo,.demo-video{margin-top:1.7rem}
 .post-demo h2,.demo-video h2{margin-bottom:.65rem;font-size:1.35rem}
 .demo-video iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#070b10}
