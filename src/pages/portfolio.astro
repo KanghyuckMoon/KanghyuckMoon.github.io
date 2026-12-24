@@ -21,7 +21,7 @@ const rest = [
   { id: 'school', title: t('학교·개인 게임', 'School & Personal Games', '学校・個人制作のゲーム', '学校与个人游戏'), entries: personal.filter(project => !isLab(project)) },
   { id: 'lab', title: t('하드웨어·AI 실습', 'Hardware & AI Projects', 'ハードウェア・AIの制作', '硬件与 AI 项目'), entries: personal.filter(isLab) },
 ];
-const nav = [demos, { id: 'making', title: t('지금 만드는 것', 'In Progress', '制作中', '正在制作') }, ...rest];
+const nav = [demos, ...rest, { id: 'making', title: t('지금 만드는 것', 'In Progress', '制作中', '正在制作') }];
 const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集');
 ---
 <PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={t('CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술 데모, 학교·개인 작품을 소개합니다.', 'My contributions to CRT Games releases, Spine demos, and school and personal projects.', 'CRT Gamesでの担当内容、Spine技術デモ、高校・個人制作の作品を紹介します。', '介绍我在 CRT Games 商业项目中的贡献、Spine 技术演示及高中和个人作品。')}>
@@ -85,8 +85,6 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
       </section>
     ))}
 
-    <Making />
-
     {rest.map(section => (
       <section id={section.id} class="section" aria-labelledby={section.id + '-title'}>
         <div class="section-head"><h2 id={section.id + '-title'}>{section.title}</h2></div>
@@ -103,6 +101,8 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
               </a>
             </li>
           ))}
+
+    <Making />
         </ul>
       </section>
     ))}
