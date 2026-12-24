@@ -1,11 +1,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { isTemplatePost } from './blog';
 import { getWorkEntries } from './work';
 import { pagePath, type Locale } from './locale';
 
 export async function getFeed(locale: Locale, posts?: CollectionEntry<'blog'>[]) {
   posts ??= await getCollection('blog');
-  const articles = posts.filter(post => !isTemplatePost(post) && !post.data.portfolio).map(post => ({
+  const articles = posts.filter(post => !post.data.portfolio).map(post => ({
     category: post.data.category ?? 'dev',
     title: post.data.title,
     cover: post.data.heroImage?.src,

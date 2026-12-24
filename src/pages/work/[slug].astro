@@ -16,7 +16,8 @@ const { commercial } = project;
 const repo = repoFor(project);
 const video = videoFor(project);
 const game = webGames.find(game => game.slug === project.slug && game.build);
-const workLink = pagePath(commercial ? '/portfolio/#commercial' : '/#work', locale);
+const workLink = pagePath(commercial ? '/portfolio/#commercial' : '/portfolio/#school', locale);
+const related = commercial?.related;
 const trailer = t('공식 트레일러', 'Official Trailer', '公式トレーラー', '官方预告片');
 const coverLabel = commercial ? t('공식 Steam 스토어 이미지', 'Official Steam artwork', 'Steam公式ストア画像', 'Steam 官方商店图片')
   : video ? t('기존 플레이 영상의 썸네일', 'Gameplay video thumbnail', 'プレイ動画のサムネイル', '游戏实况视频缩略图')
@@ -24,7 +25,7 @@ const coverLabel = commercial ? t('공식 Steam 스토어 이미지', 'Official 
 ---
 <PortfolioLayout title={project.title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={project.summary}>
   <article class="shell detail">
-    <a class="back" href={workLink}>← {commercial ? t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品') : t('작품 목록', 'Work', '作品一覧', '作品列表')}</a>
+    <a class="back" href={workLink}>← {commercial ? t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品') : t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集')}</a>
     <p class="eyebrow">{groups[project.group]} / {project.type}</p>
     <h1>{project.title}</h1>
     <p class="lede">{project.summary}</p>
@@ -49,8 +50,26 @@ const coverLabel = commercial ? t('공식 Steam 스토어 이미지', 'Official 
         <p>{project.role}</p>
         {commercial && <ul>{commercial.contributions.map(item => <li>{item}</li>)}</ul>}
       </section>
-      <section aria-labelledby="idea"><h2 id="idea">{commercial ? t('구현 사례', 'Implementation Example', '実装事例', '实现案例') : t('살펴볼 지점', 'Project Highlights', '見どころ', '项目亮点')}</h2><p>{project.note}</p></section>
+      {commercial ? (
+        <section aria-labelledby="idea">
+          <h2 id="idea">{t('구현 사례', 'Implementation Example', '実装事例', '实现案例')}</h2>
+          <dl class="story">
+            <dt>{t('문제', 'Problem', '課題', '问题')}</dt><dd>{commercial.story.problem}</dd>
+            <dt>{t('해결', 'Approach', '解決', '方案')}</dt><dd>{commercial.story.approach}</dd>
+            <dt>{t('결과', 'Result', '結果', '结果')}</dt><dd>{commercial.story.result}</dd>
+          </dl>
+          {related && <p><a href={pagePath('/blog/' + related + '/', locale)}>{t('같은 주제의 Spine 최적화 데모', 'Spine optimization demo on the same topic', '同じテーマのSpine最適化デモ', '同主题的 Spine 优化演示')} →</a></p>}
+        </section>
+      ) : (
+        <section aria-labelledby="idea"><h2 id="idea">{t('살펴볼 지점', 'Project Highlights', '見どころ', '项目亮点')}</h2><p>{project.note}</p></section>
+      )}
     </div>
-    <div class="below"><ul class="tags" aria-label={t('기술', 'Technologies', '使用技術', '使用技术')}>{project.stack.map(item => <li>{item}</li>)}</ul><a href={workLink}>{t('다른 작품 보기', 'More Work', 'ほかの作品を見る', '查看更多作品')} ↗</a></div>
+    <div class="below"><ul class="tags" aria-label={t('기술', 'Technologies', '使用技術', '使用技术')}>{project.stack.map(item => <li>{item}</li>)}</ul><a href={workLink}>{t('다른 작품 보기', 'More Work', 'ほかの作品を見る', '查看更多作品')} →</a></div>
   </article>
 </PortfolioLayout>
+<style>
+  .story{margin:0}
+  .story dt{color:var(--accent);font-weight:760;font-size:.88rem}
+  .story dd{margin:0 0 .8rem;color:var(--muted)}
+  .detail-copy a{color:var(--accent);text-underline-offset:4px}
+</style>

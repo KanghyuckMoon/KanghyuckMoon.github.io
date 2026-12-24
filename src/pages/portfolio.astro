@@ -3,6 +3,7 @@ import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { imageFor, projectFor, projects } from '../data/portfolio';
 import { getWorkEntries, newestFirst } from '../data/work';
+import Making from '../components/Making.astro';
 import { localeFor, pagePath, strings } from '../data/locale';
 
 const locale = localeFor(Astro.url.pathname);
@@ -13,21 +14,29 @@ const commercialProjects = projects.map(project => projectFor(project, locale)).
   ? [{ ...project, commercial: project.commercial }]
   : []).sort(newestFirst);
 const work = await getWorkEntries(locale);
-const sections = [
-  { id: 'demos', title: t('기술데모', 'Technical Demos', '技術デモ', '技术演示'), entries: work.filter(project => project.category === 'demo') },
-  { id: 'personal', title: t('고교시절 및 개인 작품', 'School & Personal Projects', '高校・個人制作', '高中及个人作品'), entries: work.filter(project => project.category === 'personal') },
+const isLab = (project: typeof work[number]) => project.group === 'hardware' || project.slug === 'vision-game';
+const personal = work.filter(project => project.category === 'personal');
+const demos = { id: 'demos', title: t('기술 데모', 'Technical Demos', '技術デモ', '技术演示'), entries: work.filter(project => project.category === 'demo') };
+const rest = [
+  { id: 'school', title: t('학교·개인 게임', 'School & Personal Games', '学校・個人制作のゲーム', '学校与个人游戏'), entries: personal.filter(project => !isLab(project)) },
+  { id: 'lab', title: t('하드웨어·AI 실습', 'Hardware & AI Projects', 'ハードウェア・AIの制作', '硬件与 AI 项目'), entries: personal.filter(isLab) },
 ];
+const nav = [demos, { id: 'making', title: t('지금 만드는 것', 'In Progress', '制作中', '正在制作') }, ...rest];
 const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集');
 ---
-<PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={t('CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술데모, 고교시절 및 개인 작품을 소개합니다.', 'My contributions to CRT Games releases, Spine demos, and school and personal projects.', 'CRT Gamesでの担当内容、Spine技術デモ、高校・個人制作の作品を紹介します。', '介绍我在 CRT Games 商业项目中的贡献、Spine 技术演示及高中和个人作品。')}>
+<PortfolioLayout title={title + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={t('CRT 게임즈 상용 프로젝트와 문강혁의 기여, Spine 기술 데모, 학교·개인 작품을 소개합니다.', 'My contributions to CRT Games releases, Spine demos, and school and personal projects.', 'CRT Gamesでの担当内容、Spine技術デモ、高校・個人制作の作品を紹介します。', '介绍我在 CRT Games 商业项目中的贡献、Spine 技术演示及高中和个人作品。')}>
   <div class="shell portfolio-page">
     <header class="portfolio-heading">
       <h1>{title}<span class="headline-dot">.</span></h1>
       <nav aria-label={t('포트폴리오 분류', 'Portfolio sections', '作品の分類', '作品集分类')}>
         <a href="#commercial">{commercialTitle}</a>
-        {sections.map(section => <a href={'#' + section.id}>{section.title}</a>)}
+        {nav.map(section => <a href={'#' + section.id}>{section.title}</a>)}
       </nav>
     </header>
+    <p class="portfolio-lede">{t('Unity 클라이언트 프로그래머입니다. CRT 게임즈에서 2024년 1월부터 2026년 2월까지 일하며 Steam과 Nintendo Switch 출시작 2종의 넷코드, 콘솔 포팅, Spine 최적화를 맡았습니다.',
+      'I’m a Unity client programmer. At CRT Games from January 2024 to February 2026, I worked on netcode, console porting, and Spine optimization for two games released on Steam and Nintendo Switch.',
+      'Unityのクライアントプログラマーです。CRT Gamesで2024年1月から2026年2月まで、SteamとNintendo Switchで発売された2作品のネットコード、移植、Spine最適化を担当しました。',
+      '我是 Unity 客户端程序员。2024 年 1 月至 2026 年 2 月在 CRT Games，负责两款 Steam 与 Nintendo Switch 发行作品的网络代码、主机移植和 Spine 优化。')}</p>
 
     <section id="commercial" class="commercial" aria-labelledby="commercial-title">
       <div class="section-head">
@@ -44,8 +53,9 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
               <p class="release-meta"><FormattedDate date={new Date(project.addedAt)} /> {t('출시', 'release', '発売', '发售')} <span aria-hidden="true">·</span> Nintendo Switch / Steam</p>
               <h3>{project.title}</h3>
               <p class="release-role">{project.role}</p>
+              <ul class="release-points">{project.commercial.contributions.slice(0, 3).map(item => <li>{item}</li>)}</ul>
               <div class="actions" role="group" aria-label={project.title + ' · ' + t('관련 링크', 'Links', '関連リンク', '相关链接')}>
-                <a class="button primary" href={pagePath('/work/' + project.slug + '/', locale)}>{contributionLabel} ↗</a>
+                <a class="button primary" href={pagePath('/work/' + project.slug + '/', locale)}>{contributionLabel} →</a>
                 <a class="button" href={project.commercial.trailer}>{t('공식 트레일러', 'Official Trailer', '公式トレーラー', '官方预告片')} ▶</a>
                 <a class="button" href={project.commercial.steam}>Steam ↗</a>
               </div>
@@ -55,7 +65,29 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
       </div>
     </section>
 
-    {sections.map(section => (
+    {[demos].map(section => (
+      <section id={section.id} class="section demos" aria-labelledby={section.id + '-title'}>
+        <div class="section-head"><h2 id={section.id + '-title'}>{section.title}</h2></div>
+        <ul class="project-grid">
+          {section.entries.map(project => (
+            <li>
+              <a href={project.href}>
+                <img src={project.cover} alt="" width="320" height="180" loading="lazy" decoding="async" />
+                <div class="project-copy">
+                  <p class="project-meta"><FormattedDate date={new Date(project.addedAt)} /> · {project.type}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.summary}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <Making />
+
+    {rest.map(section => (
       <section id={section.id} class="section" aria-labelledby={section.id + '-title'}>
         <div class="section-head"><h2 id={section.id + '-title'}>{section.title}</h2></div>
         <ul class="project-grid">
@@ -84,6 +116,15 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
   .portfolio-heading nav{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
   .portfolio-heading nav a{min-height:44px;display:inline-flex;align-items:center;color:var(--muted);font-size:.86rem;text-underline-offset:4px}
   .portfolio-heading nav a:hover,.portfolio-heading nav a:first-child{color:var(--accent)}
+  .portfolio-lede{max-width:46rem;margin:-.6rem 0 1.5rem;color:var(--muted);font-size:1.05rem}
+  .release-points{flex:1;margin:.6rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.9rem}
+  .release-points li+li{margin-top:.25rem}
+  .demos .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .demos .project-grid a{flex-direction:column;align-items:stretch;gap:.6rem;padding:0 0 .9rem;overflow:hidden;border-radius:12px}
+  .demos .project-grid img{width:100%;border-radius:0;aspect-ratio:2}
+  .demos .project-copy{padding-inline:1rem}
+  .demos .project-copy h3{font-size:1.35rem}
+  .demos .project-copy p:last-child{font-size:.93rem}
   .commercial{position:relative;isolation:isolate;padding:clamp(.95rem,3vw,2rem);border:1px solid #508291;border-radius:16px;background:linear-gradient(125deg,#15333f,#141f2f 50%,#312332);scroll-margin-top:1rem}
   .commercial::before{content:"";position:absolute;inset:0 1rem auto;height:2px;background:linear-gradient(90deg,var(--accent),transparent 48%,var(--warm));pointer-events:none}
   .commercial .section-head{gap:.25rem 1rem;margin-bottom:1.12rem}
@@ -97,7 +138,7 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
   .release-copy{flex:1;display:flex;flex-direction:column;padding:clamp(.85rem,2.5vw,1.3rem)}
   .release-meta,.project-meta{color:var(--muted);font-size:.79rem}
   .release-copy h3{font-size:clamp(1.4rem,3vw,2.35rem);line-height:1.14;letter-spacing:-.06em;margin:.3rem 0 .55rem}
-  .release-role{flex:1;color:#dce8ef;font-weight:650}
+  .release-role{color:#dce8ef;font-weight:650}
   .release-copy .actions{gap:.45rem;margin-top:.9rem}
   .release-copy .button{font-size:.83rem;padding:.4rem .6rem}
   .section{margin-top:clamp(2rem,5vw,3.55rem)}
@@ -110,7 +151,7 @@ const title = t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品
   .project-copy p:last-child{font-size:.83rem;line-height:1.45}
   @media(max-width:1000px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:665px){
-    .commercial-grid,.project-grid{grid-template-columns:1fr}
+    .commercial-grid,.project-grid,.demos .project-grid{grid-template-columns:1fr}
     .release-copy .actions{gap:.3rem}
     .release-copy .button{gap:.3rem;padding-inline:.48rem;font-size:.8rem}
   }

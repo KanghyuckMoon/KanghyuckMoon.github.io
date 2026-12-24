@@ -1,4 +1,4 @@
-export const github = 'https://github.com/KanghyuckMoon';
+import { github } from './links';
 const images = 'https://raw.githubusercontent.com/KanghyuckMoon/KanghyuckMoon/39b50ee997d2eea53953b0a298035afcf4bf6611/assets/cards';
 type Group = 'game' | 'system' | 'hardware';
 type Project = {
@@ -7,6 +7,8 @@ type Project = {
   commercial?: {
     artwork: string;
     contributions: string[];
+    story: { problem: string; approach: string; result: string };
+    related?: string;
     trailer: string;
     steam: string;
     nintendo: string;
@@ -19,7 +21,7 @@ export const projects: Project[] = [
     type: 'CRT 게임즈 · 상용 레이스 액션', stack: ['Unity', 'C#', 'Spine', 'Nintendo Switch'],
     summary: '캐릭터마다 다른 기술을 사용하며 아이템과 장애물이 있는 코스를 달리는 레이스 액션 게임입니다.',
     role: '클라이언트·네트워크 개발 전담 및 개발 리드',
-    note: 'Nintendo Switch에서 움직이는 Spine 잔디를 유지하기 위해, 같은 애니메이션을 재생하는 잔디에 대표 Spine 메시를 공유하고 GPU Instancing을 적용했습니다. 메시를 각각 갱신하는 CPU 비용과 드로우콜을 줄여, 실제 기기에서 아트팀이 의도한 움직임을 구현했습니다.',
+    note: '',
     commercial: {
       artwork: '/media/crt-games/hashire-hebereke-ex.jpg',
       contributions: [
@@ -28,6 +30,12 @@ export const projects: Project[] = [
         'Spine 갱신 빈도를 조절하고, 같은 메시를 반복 렌더링하는 데 GPU Instancing을 적용했습니다.',
         'Spine 애니메이션을 스프라이트로 대체할 수 있는 도구를 개발했습니다.',
       ],
+      story: {
+        problem: '코스 곳곳의 잔디가 Spine 애니메이션이라, 메시를 각각 갱신하는 CPU 비용과 드로우콜이 Nintendo Switch에서 부담이 됐습니다.',
+        approach: '같은 애니메이션을 재생하는 잔디끼리 대표 Spine 메시 하나를 공유하고, GPU Instancing으로 한꺼번에 그렸습니다.',
+        result: '잔디를 줄이거나 멈추지 않고, 아트팀이 의도한 움직임을 실제 기기에서 유지했습니다.',
+      },
+      related: 'epid-spine-optimization',
       trailer: 'https://www.youtube.com/watch?v=EiPUFDYuAqw',
       steam: 'https://store.steampowered.com/app/3948110/Hashire_HEBEREKE_EX/',
       nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-download-software/Hashire-HEBEREKE-EX-3173920.html',
@@ -38,7 +46,7 @@ export const projects: Project[] = [
     type: 'CRT 게임즈 · 상용 아케이드 액션', stack: ['Unity', 'C#', 'GGPO', 'Nintendo Switch'],
     summary: '1994년 아케이드 게임 SNOW BROS. 2를 현대적인 그래픽과 멀티플레이로 다시 만든 작품입니다.',
     role: '넷코드·리더보드 개발 및 콘솔 포팅 참여',
-    note: 'GGPO 기반 롤백 넷코드를 C#으로 포팅하고 Nintendo Switch에서 동작하도록 수정했습니다. 별도로 딜레이 넷코드를 구현했습니다.',
+    note: '',
     commercial: {
       artwork: '/media/crt-games/snow-bros-2-special.jpg',
       contributions: [
@@ -46,6 +54,11 @@ export const projects: Project[] = [
         '딜레이 넷코드와 리더보드를 구현했습니다.',
         '일부 보스 개발과 콘솔 포팅에 참여했습니다.',
       ],
+      story: {
+        problem: '공개된 GGPO는 Windows용 C++ 라이브러리라, Unity C# 프로젝트와 Nintendo Switch에서 그대로 쓸 수 없었습니다.',
+        approach: 'GGPO의 롤백 구조를 C#으로 포팅하고 Nintendo Switch에서 동작하도록 수정했습니다. 딜레이 방식 넷코드도 따로 구현했습니다.',
+        result: 'Nintendo Switch에서도 롤백 넷코드가 동작하게 됐습니다.',
+      },
       trailer: 'https://www.youtube.com/watch?v=TMZ_m9mwj28',
       steam: 'https://store.steampowered.com/app/2340640/SNOW_BROS_2_SPECIAL/',
       nintendo: 'https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/SNOW-BROS-2-SPECIAL-2760881.html',
@@ -101,6 +114,7 @@ export function projectFor(project: Project, locale: Locale): Project {
     commercial: project.commercial && {
       ...project.commercial,
       contributions: copy.contributions ?? project.commercial.contributions,
+      story: copy.story ?? project.commercial.story,
     },
   };
 }

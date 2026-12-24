@@ -9,12 +9,21 @@ import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getFeed } from '../data/feed';
 import { getWorkEntries } from '../data/work';
 import { localeFor, pagePath, strings } from '../data/locale';
+import Making from '../components/Making.astro';
+import { email, x, xHandle } from '../data/links';
+import { imageFor, projectFor, projects } from '../data/portfolio';
 import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/home.css';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const link = (href: string) => pagePath(href, locale);
-const recent = (await getFeed(locale)).slice(0, 5);
+const recent = (await getFeed(locale)).slice(0, 4);
+const releases = projects.filter(project => project.commercial).map(project => projectFor(project, locale));
+const strengths = [
+  { title: t('네트워크', 'Networking', 'ネットワーク', '网络'), text: t('GGPO 기반 롤백 넷코드를 C#으로 포팅해 Nintendo Switch에서 동작하게 하고, 딜레이 넷코드와 리더보드를 구현했습니다.', 'Ported GGPO-based rollback netcode to C# and got it running on Nintendo Switch, and built delay-based netcode and leaderboards.', 'GGPOベースのロールバックネットコードをC#に移植してNintendo Switchで動作させ、ディレイ方式とランキングも実装しました。', '将基于 GGPO 的回滚网络代码移植到 C# 并在 Nintendo Switch 上运行，还实现了延迟式网络代码和排行榜。'), href: '/work/snow-bros-2-special/', label: t('스노우 브라더스 2 스페셜', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL') },
+  { title: t('최적화', 'Optimization', '最適化', '优化'), text: t('Spine 갱신 빈도를 조절하고 대표 메시를 GPU Instancing으로 그려, Switch 실기기에서도 움직이는 잔디를 유지했습니다.', 'Kept animated grass running on Switch hardware by tuning Spine update rates and drawing shared meshes with GPU instancing.', 'Spineの更新頻度を調整し、代表メッシュをGPUインスタンシングで描画して、Switch実機でも動く草を保ちました。', '调整 Spine 更新频率，并用 GPU 实例化绘制共享网格，在 Switch 实机上保留了会动的草丛。'), href: '/work/hashire-hebereke-ex/', label: t('달려라 헤베레케 EX', 'Hashire HEBEREKE: EX', 'はしれへべれけEX', 'Hashire HEBEREKE: EX') },
+  { title: t('렌더링', 'Rendering', 'レンダリング', '渲染'), text: t('Compute Shader로 만든 거리장(SDF)으로 2D 림라이트를, URP Renderer Feature로 겹쳐도 짙어지지 않는 그림자를 구현했습니다.', 'Built 2D rim lighting from a compute-shader SDF, and shadows that stay even where parts overlap with a URP Renderer Feature.', 'Compute Shaderで作った距離場（SDF）による2Dリムライトと、URPのRenderer Featureによる重なっても濃くならない影を実装しました。', '用 Compute Shader 生成的距离场（SDF）实现 2D 轮廓光，并用 URP Renderer Feature 实现重叠处不变深的阴影。'), href: '/blog/epid-spine-graphics/', label: t('Spine 그래픽 처리 기술 데모', 'Spine Graphics Demo', 'Spineグラフィックス 技術デモ', 'Spine 图形技术演示') },
+];
 const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 ---
 <PortfolioLayout title={t(SITE_TITLE + ' | 개발 포트폴리오', 'Kanghyuck Moon | Portfolio & Blog', 'ムン・ガンヒョク | ポートフォリオとブログ', 'Kanghyuck Moon | 作品集与博客')} description={t(SITE_DESCRIPTION, 'Game programming portfolio and personal blog by Kanghyuck Moon.', 'ゲームプログラマー、ムン・ガンヒョクのポートフォリオと個人ブログ。', '游戏程序员 Kanghyuck Moon 的作品集和个人博客。')}>
@@ -32,27 +41,22 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 
       <section class="motion-home" id="home" aria-labelledby="hero-title">
         <div class="motion-intro">
-          <p class="motion-role intro-role">{t('게임 프로그래머', 'Game Programmer', 'ゲームプログラマー', '游戏程序员')} <span aria-hidden="true"></span> Unity &amp; C#</p>
+          <p class="motion-role intro-role">{t('게임 클라이언트 프로그래머', 'Game Client Programmer', 'ゲームクライアントプログラマー', '游戏客户端程序员')} <span aria-hidden="true"></span> Unity &amp; C#</p>
           <h1 id="hero-title" class="intro-name" tabindex="-1">{t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')}<span>.</span></h1>
-          <p class="intro-description">{t('게임을 만들며 조작과 규칙을 실험합니다.', 'I make games and experiment with controls and rules.', 'ゲームを作りながら、操作やルールを試しています。', '我制作游戏，探索不同的操作方式与玩法规则。')}</p>
+          <p class="intro-description">{t('Steam과 Nintendo Switch 출시작 2종에서 롤백 넷코드, 콘솔 포팅, Spine 최적화를 맡았습니다.', 'I worked on rollback netcode, console porting, and Spine optimization for two games released on Steam and Nintendo Switch.', 'SteamとNintendo Switchで発売された2作品で、ロールバックネットコード、移植、Spine最適化を担当しました。', '在两款 Steam 与 Nintendo Switch 发行作品中，负责回滚网络代码、主机移植和 Spine 优化。')}</p>
+          <p class="intro-career"><b>{t('CRT 게임즈', 'CRT Games', 'CRT Games', 'CRT Games')}</b> 2024.01 – 2026.02</p>
           <div class="intro-actions">
-            <p class="recruiter-label" id="recruiter-label">{t('채용 담당자분께', 'For hiring teams', '採用ご担当者の方へ', '招聘负责人请看这里')}</p>
-            <a class="button primary portfolio-cta" href={link('/portfolio/')} aria-describedby="recruiter-label">{t('포트폴리오 바로 보기', 'View Portfolio', 'ポートフォリオを見る', '查看作品集')} <span aria-hidden="true">↗</span></a>
-            <div class="motion-actions">
-              <a class="button" href="#work">{t('작품 열기', 'Explore Work', '作品を見る', '浏览作品')} <span aria-hidden="true">↗</span></a>
-              <a class="button" href="#intro">{t('더 알아보기', 'Learn More', '詳しく見る', '了解更多')} <span aria-hidden="true">↓</span></a>
-            </div>
+            <a class="button primary portfolio-cta" href={link('/portfolio/')}>{t('포트폴리오 보기', 'View Portfolio', 'ポートフォリオを見る', '查看作品集')} <span aria-hidden="true">→</span></a>
+            {email && <a class="button" href={'mailto:' + email}>{t('이메일 보내기', 'Email Me', 'メールを送る', '发送邮件')}</a>}
+            <a class="button" href={x} rel="me">X {xHandle} <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <aside class="recent-feed">
-          <header><h2>{t('최신 게시글','Latest Posts','最新記事','最新文章')}</h2>
-            <a href={link('/blog/')}>{t('전체 보기','View all','一覧へ','查看全部')} →</a>
-          </header>
-          {recent.map(post => <a href={post.href}>
-            <img src={post.cover || '/portfolio-mark.svg'} width="56" height="40" alt="" />
-            <span><strong>{post.title}</strong><FormattedDate date={post.date} /></span>
-          </a>)}
-        </aside>
+        <ul class="hero-releases" aria-label={t('출시작', 'Released games', '発売作品', '已发售作品')}>
+          {releases.map(project => <li><a href={link('/work/' + project.slug + '/')}>
+            <img src={imageFor(project)} width="616" height="353" alt="" />
+            <span><small>{t('출시', 'Released', '発売', '发售')} {project.addedAt.slice(0, 7).replace('-', '.')} · Steam / Nintendo Switch</small><strong>{project.title}</strong><em>{project.role}</em></span>
+          </a></li>)}
+        </ul>
       </section>
 
       <section class="motion-work" id="work" aria-labelledby="featured-title">
@@ -71,20 +75,32 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
             </article>
           ))}
         </div>
-        <div class="motion-work-links"><a href="#collection">{t('전체 작품', 'All Work', '全作品', '全部作品')} ↓</a><a href={link('/portfolio/#commercial')}>{t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品')} ↗</a><a href="#arcade">{t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅')} ↓</a></div>
+        <div class="motion-work-links"><a href="#collection">{t('전체 작품', 'All Work', '全作品', '全部作品')} ↓</a><a href={link('/portfolio/#commercial')}>{t('상용 포트폴리오', 'Commercial Portfolio', '商業作品', '商业游戏作品')} →</a><a href="#arcade">{t('웹 아케이드', 'Web Arcade', 'ウェブアーケード', '网页游戏厅')} ↓</a></div>
       </section>
     </div>
 
     <section id="intro" class="motion-about" aria-labelledby="intro-title">
-      <div class="shell">
-        <div><p class="motion-role">Kanghyuck Moon</p><h2 id="intro-title">{locale === 'ko' ? <>어떤 일이든,<br />최선을 다합니다.</> : t('', 'I give every task my best.', 'どんな仕事にも全力で取り組みます。', '每一项工作都全力以赴。')}</h2></div>
-        <div>
-          <p>{t('제가 가장 존경하는 개발자는 이와타 사토루입니다. 제게 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.', 'Satoru Iwata is the developer I admire most. His example inspires me to take a hands-on approach and give each task my best.', '最も尊敬する開発者は岩田聡さんです。自分で手を動かし、どんな仕事にも全力で取り組む姿勢を大切にしています。', '我最敬佩的开发者是岩田聪。他让我重视亲自动手，认真对待每一项工作。')}</p>
-          <p>{t('게임의 규칙을 바꿔 보고, 웹캠과 FPGA처럼 화면 밖의 입력도 소프트웨어에 연결해 봅니다.', 'I experiment with game rules and connect inputs from webcams and FPGA boards to software.', 'ゲームのルールを変えてみたり、ウェブカメラやFPGAの入力をソフトウェアにつないだりしています。', '我尝试改变游戏规则，也将摄像头和 FPGA 等外部设备的输入接入软件。')}</p>
-          <a class="motion-more" href={link('/about/')}>{t('개발자 소개', 'About Me', '自己紹介', '关于我')} ↗</a>
-        </div>
+      <div class="shell strengths">
+        <h2 id="intro-title">{t('맡아 온 일', 'What I Do', '担当してきたこと', '负责过的工作')}</h2>
+        <ul>
+          {strengths.map(item => <li><h3>{item.title}</h3><p>{item.text}</p><a href={link(item.href)}>{item.label} →</a></li>)}
+        </ul>
       </div>
     </section>
+
+    <div class="shell home-more">
+      <Making />
+      <aside class="recent-feed">
+          <header><h2>{t('최근 기록','Latest Posts','最新記事','最新文章')}</h2>
+            <a href={link('/blog/')}>{t('전체 보기','View all','一覧へ','查看全部')} →</a>
+          </header><div class="recent-list">
+          {recent.map(post => <a href={post.href}>
+            <img src={post.cover || '/portfolio-mark.svg'} width="56" height="40" alt="" />
+            <span><strong>{post.title}</strong><FormattedDate date={post.date} /></span>
+          </a>)}
+          </div>
+      </aside>
+    </div>
 
     <div class="shell motion-library">
       <CartridgeGallery />

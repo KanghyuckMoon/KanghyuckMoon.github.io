@@ -1,5 +1,5 @@
 ---
-import { github } from '../data/portfolio';
+import { github, x } from '../data/links';
 import { languages, localeFor, pagePath, strings, type Locale } from '../data/locale';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
@@ -13,13 +13,14 @@ const home = path === '/';
       <span class="brand-mark" aria-hidden="true"><i></i><i></i></span><strong>BX23</strong>
     </a>
     <nav aria-label={t('주 메뉴', 'Main menu', 'メインメニュー', '主菜单')}>
-      <a href={home ? '#home' : link('/#home')} data-home-nav="home" aria-current={home ? 'location' : path.startsWith('/about/') ? 'page' : undefined}>{t('메인', 'Home', 'ホーム', '首页')}</a>
-      <a href={link('/blog/')} aria-current={path.startsWith('/blog') ? 'location' : undefined}>{t('게시글', 'Blog', 'ブログ', '博客')}</a>
-      <a href={home ? '#work' : link('/#work')} data-home-nav="work" aria-current={path.startsWith('/work/') || path.startsWith('/play/') ? 'location' : undefined}>{t('작품', 'Work', '作品', '作品')}</a>
-      <a href={link('/portfolio/')} aria-current={path.startsWith('/portfolio') ? 'page' : undefined}>{t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集')}</a>
+      <a href={link('/portfolio/')} aria-current={path.startsWith('/portfolio') || path.startsWith('/work/') ? 'page' : undefined}>{t('포트폴리오', 'Portfolio', 'ポートフォリオ', '作品集')}</a>
+      <a href={home ? '#arcade' : link('/#arcade')} data-home-nav="work" aria-current={path.startsWith('/play/') ? 'location' : undefined}>{t('플레이', 'Play', '遊ぶ', '试玩')}</a>
+      <a href={link('/blog/')} aria-current={path.startsWith('/blog') ? 'location' : undefined}>{t('블로그', 'Blog', 'ブログ', '博客')}</a>
+      <a href={link('/about/')} aria-current={path.startsWith('/about/') ? 'page' : undefined}>{t('소개', 'About', '自己紹介', '关于')}</a>
     </nav>
     <div class="header-tools">
-      <a class="github-link" href={github}>GitHub <span aria-hidden="true">↗</span></a>
+      <a class="github-link" href={github} rel="me">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="github-link" href={x} rel="me">X <span aria-hidden="true">↗</span></a>
       <details class="language-picker">
         <summary aria-label={t('언어 선택', 'Choose language', '言語を選択', '选择语言')}><span lang={languages[locale].tag}>{languages[locale].label}</span><span aria-hidden="true">▾</span></summary>
         <ul>{Object.entries(languages).map(([code, language]) => (

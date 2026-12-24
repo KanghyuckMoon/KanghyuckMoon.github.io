@@ -17,6 +17,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-ap
 html:lang(ja) body,html:lang(zh) body{word-break:normal}
 .detail,.play-page{overflow-wrap:anywhere}
 h1,h2,h3,p{margin:0}
+html:lang(ko) :is(h1,h2,h3){word-spacing:.12em}
 a{color:inherit}
 img{display:block;max-width:100%}
 button{font:inherit}
@@ -41,10 +42,10 @@ button{font:inherit}
 .tags{display:flex;gap:.36rem;flex-wrap:wrap;padding:0;margin:0 0 .85rem;list-style:none}
 .tags li{border:1px solid #445967;padding:.16rem .4rem;border-radius:3px;color:#cfdee5;font:600 .66rem/1.45 var(--mono)}
 .detail{max-width:910px;padding-top:clamp(2.2rem,7vw,4.3rem)}
-.detail h1{font-size:clamp(2.75rem,7.4vw,5.4rem);letter-spacing:-.075em;line-height:1.02;margin:.6rem 0 .95rem}
+.detail h1{font-size:clamp(2.4rem,6.2vw,4.3rem);letter-spacing:-.075em;line-height:1.02;margin:.6rem 0 .95rem}
 .detail .back{color:var(--accent);text-underline-offset:4px;display:inline-block;margin-bottom:1.4rem}
 .detail .cover{margin-top:2rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
-.detail .cover img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.detail .cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .detail .cover figcaption{color:var(--muted);font-size:.83rem;padding:.55rem .8rem}
 .detail-copy{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-top:1.8rem}
 .detail-copy section{border-top:2px solid var(--line);padding-top:.85rem}
