@@ -10,19 +10,19 @@ import { getFeed } from '../data/feed';
 import { getWorkEntries } from '../data/work';
 import { localeFor, pagePath, strings } from '../data/locale';
 import Making from '../components/Making.astro';
-import { email, x, xHandle } from '../data/links';
+import { email, github } from '../data/links';
 import { imageFor, projectFor, projects } from '../data/portfolio';
 import FormattedDate from '../components/FormattedDate.astro';
 import '../styles/home.css';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const link = (href: string) => pagePath(href, locale);
-const recent = (await getFeed(locale)).slice(0, 4);
+const demos = (await getFeed(locale)).filter(post => post.category === 'demo');
 const releases = projects.filter(project => project.commercial).map(project => projectFor(project, locale));
 const strengths = [
   { title: t('네트워크', 'Networking', 'ネットワーク', '网络'), text: t('GGPO 기반 롤백 넷코드를 C#으로 포팅해 Nintendo Switch에서 동작하게 하고, 딜레이 넷코드와 리더보드를 구현했습니다.', 'Ported GGPO-based rollback netcode to C# and got it running on Nintendo Switch, and built delay-based netcode and leaderboards.', 'GGPOベースのロールバックネットコードをC#に移植してNintendo Switchで動作させ、ディレイ方式とランキングも実装しました。', '将基于 GGPO 的回滚网络代码移植到 C# 并在 Nintendo Switch 上运行，还实现了延迟式网络代码和排行榜。'), href: '/work/snow-bros-2-special/', label: t('스노우 브라더스 2 스페셜', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL') },
   { title: t('최적화', 'Optimization', '最適化', '优化'), text: t('Spine 갱신 빈도를 조절하고 대표 메시를 GPU Instancing으로 그려, Switch 실기기에서도 움직이는 잔디를 유지했습니다.', 'Kept animated grass running on Switch hardware by tuning Spine update rates and drawing shared meshes with GPU instancing.', 'Spineの更新頻度を調整し、代表メッシュをGPUインスタンシングで描画して、Switch実機でも動く草を保ちました。', '调整 Spine 更新频率，并用 GPU 实例化绘制共享网格，在 Switch 实机上保留了会动的草丛。'), href: '/work/hashire-hebereke-ex/', label: t('달려라 헤베레케 EX', 'Hashire HEBEREKE: EX', 'はしれへべれけEX', 'Hashire HEBEREKE: EX') },
-  { title: t('렌더링', 'Rendering', 'レンダリング', '渲染'), text: t('Compute Shader로 만든 거리장(SDF)으로 2D 림라이트를, URP Renderer Feature로 겹쳐도 짙어지지 않는 그림자를 구현했습니다.', 'Built 2D rim lighting from a compute-shader SDF, and shadows that stay even where parts overlap with a URP Renderer Feature.', 'Compute Shaderで作った距離場（SDF）による2Dリムライトと、URPのRenderer Featureによる重なっても濃くならない影を実装しました。', '用 Compute Shader 生成的距离场（SDF）实现 2D 轮廓光，并用 URP Renderer Feature 实现重叠处不变深的阴影。'), href: '/blog/epid-spine-graphics/', label: t('Spine 그래픽 처리 기술 데모', 'Spine Graphics Demo', 'Spineグラフィックス 技術デモ', 'Spine 图形技术演示') },
+  { title: t('렌더링', 'Rendering', 'レンダリング', '渲染'), text: t('개인 데모에서 Compute Shader로 만든 거리장(SDF)으로 2D 림라이트를, URP Renderer Feature로 겹쳐도 짙어지지 않는 그림자를 구현했습니다.', 'In a personal demo, built 2D rim lighting from a compute-shader SDF, and shadows that stay even where parts overlap with a URP Renderer Feature.', '個人デモで、Compute Shaderで作った距離場（SDF）による2Dリムライトと、URPのRenderer Featureによる重なっても濃くならない影を実装しました。', '在个人演示中，用 Compute Shader 生成的距离场（SDF）实现 2D 轮廓光，并用 URP Renderer Feature 实现重叠处不变深的阴影。'), href: '/blog/epid-spine-graphics/', label: t('Spine 그래픽 처리 기술 데모', 'Spine Graphics Demo', 'Spineグラフィックス 技術デモ', 'Spine 图形技术演示') },
 ];
 const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 ---
@@ -48,13 +48,13 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
           <div class="intro-actions">
             <a class="button primary portfolio-cta" href={link('/portfolio/')}>{t('포트폴리오 보기', 'View Portfolio', 'ポートフォリオを見る', '查看作品集')} <span aria-hidden="true">→</span></a>
             {email && <a class="button" href={'mailto:' + email}>{t('이메일 보내기', 'Email Me', 'メールを送る', '发送邮件')}</a>}
-            <a class="button" href={x} rel="me">X {xHandle} <span aria-hidden="true">↗</span></a>
+            <a class="button" href={github} rel="me">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <ul class="hero-releases" aria-label={t('출시작', 'Released games', '発売作品', '已发售作品')}>
           {releases.map(project => <li><a href={link('/work/' + project.slug + '/')}>
             <img src={imageFor(project)} width="616" height="353" alt="" />
-            <span><small>{t('출시', 'Released', '発売', '发售')} {project.addedAt.slice(0, 7).replace('-', '.')} · Steam / Nintendo Switch</small><strong>{project.title}</strong><em>{project.role}</em></span>
+            <span><small>{t('출시', 'Released', '発売', '发售')} {project.addedAt.slice(0, 7).replace('-', '.')} · Steam · Switch</small><strong>{project.title}</strong><em>{project.role}</em></span>
           </a></li>)}
         </ul>
       </section>
@@ -81,7 +81,7 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
 
     <section id="intro" class="motion-about" aria-labelledby="intro-title">
       <div class="shell strengths">
-        <h2 id="intro-title">{t('맡아 온 일', 'What I Do', '担当してきたこと', '负责过的工作')}</h2>
+        <h2 id="intro-title">{t('할 수 있는 일', 'What I Do', 'できること', '我能做的事')}</h2>
         <ul>
           {strengths.map(item => <li><h3>{item.title}</h3><p>{item.text}</p><a href={link(item.href)}>{item.label} →</a></li>)}
         </ul>
@@ -89,17 +89,16 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
     </section>
 
     <div class="shell home-more">
+      <section class="home-demos" aria-labelledby="demos-title">
+        <header><h2 id="demos-title">{t('기술 데모','Technical Demos','技術デモ','技术演示')}</h2><a href={link('/blog/')}>{t('블로그','Blog','ブログ','博客')} →</a></header>
+        <ul>
+          {demos.map(post => <li><a href={post.href}>
+            <img src={post.cover} width="640" height="360" alt="" loading="lazy" decoding="async" />
+            <span><strong>{post.title}</strong><small>{post.description}</small></span>
+          </a></li>)}
+        </ul>
+      </section>
       <Making />
-      <aside class="recent-feed">
-          <header><h2>{t('최근 기록','Latest Posts','最新記事','最新文章')}</h2>
-            <a href={link('/blog/')}>{t('전체 보기','View all','一覧へ','查看全部')} →</a>
-          </header><div class="recent-list">
-          {recent.map(post => <a href={post.href}>
-            <img src={post.cover || '/portfolio-mark.svg'} width="56" height="40" alt="" />
-            <span><strong>{post.title}</strong><FormattedDate date={post.date} /></span>
-          </a>)}
-          </div>
-      </aside>
     </div>
 
     <div class="shell motion-library">

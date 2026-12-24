@@ -2,7 +2,6 @@
 import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import { projectFor, projects } from '../data/portfolio';
 import { email, github, resume, x, xHandle, youtube } from '../data/links';
-import Making from '../components/Making.astro';
 import { localeFor, pagePath, strings } from '../data/locale';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
@@ -21,11 +20,10 @@ const intro = t('Unity와 C#으로 게임을 만듭니다. 조작과 규칙을 �
         <p>2024.01 – 2026.02</p>
         <ul>{commercialProjects.map(project => <li><a href={pagePath('/work/' + project.slug + '/', locale)}>{project.title}</a> · {project.role} · {project.addedAt.slice(0, 7).replace('-', '.')} {t('출시', 'released', '発売', '发售')}</li>)}</ul>
       </section>
-      <section><h2>{t('가장 존경하는 개발자, 이와타 사토루', 'My Inspiration: Satoru Iwata', '尊敬する開発者、岩田聡さん', '我敬佩的开发者：岩田聪')}</h2><p>{t('제가 중요하게 생각하는 ‘무엇이든 직접’은 어떤 일을 맡든 최선을 다하는 태도입니다.', 'I value hands-on work and give each task my full attention.', '自分で手を動かし、どんな仕事にも全力を尽くす姿勢を大切にしています。', '我重视亲自动手，认真对待每一项工作。')}</p></section>
+      <section><h2>{t('가장 존경하는 개발자, 이와타 사토루', 'My Inspiration: Satoru Iwata', '尊敬する開発者、岩田聡さん', '我敬佩的开发者：岩田聪')}</h2><p>{t('무엇이든 직접 해 보고, 어떤 일을 맡든 최선을 다하는 태도를 중요하게 생각합니다.', 'I value hands-on work and give each task my full attention.', '自分で手を動かし、どんな仕事にも全力を尽くす姿勢を大切にしています。', '我重视亲自动手，认真对待每一项工作。')}</p></section>
       <section><h2>{t('게임과 규칙', 'Games and Rules', 'ゲームとルール', '游戏与规则')}</h2><p>{t('82대의 기체를 동시에 움직이거나, 마커를 그려 이동할 길을 만드는 식으로 게임의 기본 규칙을 바꿔 보곤 합니다.', 'I try changing basic game rules, such as letting players control 82 ships at once or draw a path with markers.', '82機を同時に操作したり、マーカーで通り道を描いたりして、ゲームの基本ルールを変えてみます。', '我尝试改变基本玩法，例如同时操控 82 架飞船，或通过绘制标记来开路。')}</p></section>
       <section><h2>{t('화면 밖의 입력', 'Inputs Beyond the Screen', '画面の外からの入力', '屏幕之外的输入')}</h2><p>{t('웹캠 탐지 결과를 Unity 게임의 판정에 연결하고, Arduino와 FPGA로 소리를 분석하는 등 실제 입력을 소프트웨어의 규칙으로 연결하는 작업도 합니다.', 'I use webcam detections to judge answers in Unity and use Arduino and FPGA boards to analyze sound.', 'ウェブカメラの物体検出をUnityの判定に使ったり、ArduinoとFPGAで音を分析したりしています。', '我将摄像头的检测结果接入 Unity 游戏判定，也用 Arduino 和 FPGA 分析声音。')}</p></section>
     </div>
-    <Making />
     <div class="actions"><a class="button primary" href={pagePath('/portfolio/', locale)}>{t('포트폴리오 보기', 'View Portfolio', 'ポートフォリオを見る', '查看作品集')} →</a>{resume && <a class="button" href={resume}>{t('이력서', 'Résumé', '履歴書', '简历')} ↗</a>}{email && <a class="button" href={'mailto:' + email}>{email}</a>}<a class="button" href={github} rel="me">GitHub ↗</a><a class="button" href={x} rel="me">X {xHandle} ↗</a><a class="button" href={youtube} rel="me">YouTube ↗</a></div>
   </article>
 </PortfolioLayout>

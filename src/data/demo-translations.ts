@@ -7,8 +7,8 @@ const demos: Record<Exclude<Locale, 'ko'>, Record<string, Demo>> = {
       title: 'Spine Optimization Demo',
       description: 'Finding Spine’s CPU bottlenecks with the profiler and reducing them with prioritized updates, fewer mesh rebuilds, and GPU instancing.',
       sections: [
-        ['Prioritized updates', 'Unity Profiler and Deep Profiling pointed to Spine animation processing and mesh updates as CPU bottlenecks. I built an UpdateManager, wired the Spine runtime into it through IUpdate, and kept game logic on a fixed 60 Hz tick. Each character gets a priority from 0 to 4. With Update Managing and Limit 60 FPS enabled, raising the count from 10 to 200 shows the priority-0 goblin updating less often under load while the priority-4 dinosaur keeps a higher update rate.'],
-        ['Fixed-step logic and LateMeshUpdate', 'Stock Spine builds a mesh once per frame, but tying it to a fixed 60 Hz tick means two builds in a 30 FPS frame. With LateMeshUpdate on, Spine runs only on the last tick of a frame and advances by all elapsed ticks at once, so playback speed stays the same. The trade-off is that transitions and events from skipped ticks are handled together on that last tick, so tick-accurate logic should not rely on Spine events. The approach was inspired by the frame skipping in Terraria, built with XNA.'],
+        ['Prioritized updates', 'Unity Profiler and Deep Profiling pointed to Spine animation processing and mesh updates as CPU bottlenecks. I built an UpdateManager, wired the Spine runtime into it through IUpdate, and kept game logic on a fixed 60 Hz tick. Each character gets a priority from 0 to 4. With Update Managing and Limit 60 FPS enabled, raising the count from 10 to 200 shows the priority-0 goblin updating less often under load while the priority-4 dinosaur keeps a higher update rate. With 100 of each, the interval formula gives 106.25 updates per tick at the highest load level instead of 200 (a calculated count, not a timing).'],
+        ['Fixed-step logic and LateMeshUpdate', 'Stock Spine builds a mesh once per frame, but tying it to a fixed 60 Hz tick means two builds in a 30 FPS frame. With LateMeshUpdate on, Spine runs only on the last tick of a frame and advances by all elapsed ticks at once, so playback speed stays the same. The trade-off is that transitions and events from skipped ticks are handled together on that last tick, so tick-accurate logic should not rely on Spine events. One gap remains: combined with the reduced update rates, a character whose turn never falls on a last tick can miss updates, so a shipping version should carry the missed turn over. The approach follows the fixed-step catch-up in XNA.'],
         ['GPU instancing and mesh reuse', 'I adapted the Spine shader for GPU instancing and used Graphics.DrawMeshInstanced to draw shared geometry and material with different transforms. This reduces draw calls, but the instances share a mesh shape. Independently animated vertex poses need separate mesh data or GPU-side animation. Reusing an existing mesh is a separate technique that can save CPU mesh generation work.'],
       ],
     },
@@ -27,8 +27,8 @@ const demos: Record<Exclude<Locale, 'ko'>, Record<string, Demo>> = {
       title: 'Spine最適化 技術デモ',
       description: 'SpineのCPUボトルネックをプロファイラーで特定し、優先度付き更新、メッシュ生成の削減、GPUインスタンシングで減らしました。',
       sections: [
-        ['優先度に応じた更新', 'Unity ProfilerとDeep Profilingで、Spineのアニメーション処理とメッシュ更新にCPUコストがかかることを確認しました。UpdateManagerからIUpdateを通してSpineランタイムを呼び出し、ゲームロジックの更新を60 Hzに固定しました。優先度は0〜4です。Update ManagingとLimit 60 FPSを有効にして10体から200体に増やすと、負荷に応じて優先度0のゴブリンの更新頻度が下がり、優先度4の恐竜は高い更新頻度を維持します。'],
-        ['固定ステップとLateMeshUpdate', '標準のSpineは1フレームに1回メッシュを作りますが、60 Hzの固定ティックに結び付けると、30 FPSでは1フレームに2回作ることになります。LateMeshUpdateではフレーム最後のティックだけでSpineを動かし、経過したティック分の時間をまとめて進めるため、再生速度は変わりません。その代わり、途中のティックで起きる切替やイベントは最後にまとめて処理されます。XNAで作られたTerrariaのフレームスキップを参考にしました。'],
+        ['優先度に応じた更新', 'Unity ProfilerとDeep Profilingで、Spineのアニメーション処理とメッシュ更新にCPUコストがかかることを確認しました。UpdateManagerからIUpdateを通してSpineランタイムを呼び出し、ゲームロジックの更新を60 Hzに固定しました。優先度は0〜4です。Update ManagingとLimit 60 FPSを有効にして10体から200体に増やすと、負荷に応じて優先度0のゴブリンの更新頻度が下がり、優先度4の恐竜は高い更新頻度を維持します。100体ずつの場合、最大負荷での更新数は1ティックあたり200から106.25に減ります（間隔の式による計算値で、計測した時間ではありません）。'],
+        ['固定ステップとLateMeshUpdate', '標準のSpineは1フレームに1回メッシュを作りますが、60 Hzの固定ティックに結び付けると、30 FPSでは1フレームに2回作ることになります。LateMeshUpdateではフレーム最後のティックだけでSpineを動かし、経過したティック分の時間をまとめて進めるため、再生速度は変わりません。その代わり、途中のティックで起きる切替やイベントは最後にまとめて処理されます。また、更新間隔の調整と併用すると、順番が最後のティックに当たらないキャラクターが更新を逃すことがあります。実際のゲームでは、逃した順番を次に持ち越す処理が必要です。XNAの固定ステップ方式を参考にしました。'],
         ['GPUインスタンシングとメッシュ再利用', 'SpineのシェーダーをGPUインスタンシングに対応させ、Graphics.DrawMeshInstancedで同じメッシュとマテリアルを個別のTransformで描画しました。ドローコールは減りますが、インスタンスは同じ形状を共有します。頂点アニメーションを個別に再生するには、メッシュデータを分けるかGPU側でアニメーションを処理する必要があります。生成済みメッシュの再利用は、CPU側の生成コストを抑える別の手法です。'],
       ],
     },
@@ -47,8 +47,8 @@ const demos: Record<Exclude<Locale, 'ko'>, Record<string, Demo>> = {
       title: 'Spine 优化技术演示',
       description: '用性能分析器找出 Spine 的 CPU 瓶颈，并通过按优先级更新、减少网格生成和 GPU 实例化来降低开销。',
       sections: [
-        ['按优先级更新', '通过 Unity Profiler 和 Deep Profiling 确认 Spine 动画处理及网格更新是 CPU 瓶颈。UpdateManager 通过 IUpdate 调用 Spine 运行时，同时让游戏逻辑以固定 60 Hz 更新。角色的优先级可设为 0 至 4。开启 Update Managing 与 Limit 60 FPS 后，将角色数从 10 增至 200，负载升高时，优先级为 0 的哥布林先降低更新频率，优先级为 4 的恐龙仍保持较高频率。'],
-        ['固定逻辑步长与 LateMeshUpdate', '标准 Spine 每帧生成一次网格，但绑定到 60 Hz 固定更新后，30 FPS 时一帧会生成两次。开启 LateMeshUpdate 后，Spine 只在每帧最后一次更新时运行，并一次推进累计的时间，因此播放速度不变。代价是中间更新里的动画切换和事件会在最后一并处理。该做法参考了使用 XNA 开发的《泰拉瑞亚》的跳帧方式。'],
+        ['按优先级更新', '通过 Unity Profiler 和 Deep Profiling 确认 Spine 动画处理及网格更新是 CPU 瓶颈。UpdateManager 通过 IUpdate 调用 Spine 运行时，同时让游戏逻辑以固定 60 Hz 更新。角色的优先级可设为 0 至 4。开启 Update Managing 与 Limit 60 FPS 后，将角色数从 10 增至 200，负载升高时，优先级为 0 的哥布林先降低更新频率，优先级为 4 的恐龙仍保持较高频率。各放 100 个时，最高负载下每次更新的角色数由 200 降至 106.25（按间隔公式计算，并非实测时间）。'],
+        ['固定逻辑步长与 LateMeshUpdate', '标准 Spine 每帧生成一次网格，但绑定到 60 Hz 固定更新后，30 FPS 时一帧会生成两次。开启 LateMeshUpdate 后，Spine 只在每帧最后一次更新时运行，并一次推进累计的时间，因此播放速度不变。代价是中间更新里的动画切换和事件会在最后一并处理。另外，与更新间隔调整同时开启时，若角色的轮次总不落在最后一次更新上，就可能漏掉更新；用于正式游戏时需要把漏掉的轮次顺延。该做法参考了 XNA 的固定步长方式。'],
         ['GPU 实例化与网格复用', '调整 Spine 着色器以支持 GPU 实例化，并使用 Graphics.DrawMeshInstanced，以不同变换绘制共享网格和材质。这能减少绘制调用，但实例共用同一网格形状。各自独立的顶点动画需要单独的网格数据或 GPU 动画方案。复用已生成的网格是另一种方法，可降低 CPU 侧网格生成的开销。'],
       ],
     },
