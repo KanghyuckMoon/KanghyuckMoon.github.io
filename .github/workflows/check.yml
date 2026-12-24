@@ -1,0 +1,23 @@
+name: Check build
+
+# PR에서 빌드만 확인한다. 배포는 main에 병합될 때 deploy.yml이 한다.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - run: python scripts/fetch-web-builds.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build

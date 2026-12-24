@@ -3,6 +3,7 @@ import type { Locale } from './locale';
 type ProjectCopy = {
   title: string; type: string; summary: string; role?: string; note?: string;
   contributions?: string[]; controls?: string;
+  story?: { problem: string; approach: string; result: string };
 };
 type Rows = Record<Exclude<Locale, 'ko'>, Record<string, ProjectCopy>>;
 
@@ -12,14 +13,14 @@ const copy: Rows = {
       title: 'Hashire HEBEREKE: EX', type: 'CRT Games · Commercial action racer',
       summary: 'Race through courses full of items and obstacles with characters who each have their own abilities.',
       role: 'Development lead and owner of client and network programming',
-      note: 'To keep the animated Spine grass on Nintendo Switch, I shared a representative Spine mesh across grass patches playing the same animation and drew them with GPU instancing. This reduced CPU mesh updates and draw calls while preserving the art team’s intended motion on hardware.',
-      contributions: ['Implemented gameplay logic and AI state machines.', 'Implemented network play and handled the Nintendo Switch port.', 'Adjusted Spine update frequency and used GPU instancing to draw repeated meshes.', 'Built a tool that can replace Spine animations with sprites.'],
+      story: { problem: 'Grass across the courses is animated with Spine, so updating every mesh and issuing every draw call was a heavy cost on Nintendo Switch.', approach: 'Grass patches playing the same animation share one representative Spine mesh and are drawn together with GPU instancing.', result: 'The art team’s intended motion runs on real hardware without removing or freezing the grass.' },
+      contributions: ['Implemented gameplay logic and AI state machines.', 'Implemented network play and handled the Nintendo Switch port.', 'Adjusted Spine update frequency and used GPU instancing to draw repeated meshes.', 'Built a tool that can replace Spine animations with sprites.', 'Finished all of my development work before leaving in February 2026.'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · Commercial arcade action',
       summary: 'A remake of the 1994 arcade game with updated visuals and multiplayer.',
       role: 'Netcode, leaderboards, and console porting',
-      note: 'I ported the GGPO-based rollback netcode to C#, adapted it for Nintendo Switch, and implemented delay-based netcode separately.',
+      story: { problem: 'The public GGPO is a C++ library for Windows, so it could not be used as is in a Unity C# project or on Nintendo Switch.', approach: 'I ported GGPO’s rollback structure to C#, adapted it for Nintendo Switch, and implemented delay-based netcode separately.', result: 'Rollback netcode now runs on Nintendo Switch.' },
       contributions: ['Ported GGPO-based rollback netcode to C# and adapted it for Nintendo Switch.', 'Implemented delay-based netcode and leaderboards.', 'Contributed to several bosses and the console port.'],
     },
     ggmallstar: { title: 'GGMALLSTAR', type: 'Two-person team · Fighting', summary: 'Collect stars by landing hits to unlock more moves.', role: 'I worked on UI, inventory, maps, and character AI.', note: 'I added combo-specific leaf nodes to the behavior tree so AI fighters could chain moves.' },
@@ -39,14 +40,14 @@ const copy: Rows = {
       title: 'はしれへべれけEX', type: 'CRT Games · 商業レースアクション',
       summary: 'キャラクターごとの技を使いながら、アイテムや障害物があるコースを走るレースアクションです。',
       role: '開発リード、クライアントとネットワークの開発を担当',
-      note: 'Nintendo SwitchでもSpineで動く草を維持するため、同じアニメーションを再生する草で代表メッシュを共有し、GPUインスタンシングで描画しました。CPU側のメッシュ更新とドローコールを減らし、実機でアートチームが意図した動きを実現しました。',
-      contributions: ['ゲームプレイのロジックとAIのステートマシンを実装しました。', 'ネットワーク対戦を実装し、Nintendo Switchへの移植を担当しました。', 'Spineの更新頻度を調整し、繰り返し描画するメッシュにGPUインスタンシングを適用しました。', 'Spineアニメーションをスプライトに置き換えるツールを開発しました。'],
+      story: { problem: 'コースの草がSpineアニメーションのため、メッシュを個別に更新するCPUコストとドローコールがNintendo Switchで負担になっていました。', approach: '同じアニメーションを再生する草で代表のSpineメッシュを共有し、GPUインスタンシングでまとめて描画しました。', result: '草を減らしたり止めたりせず、アートチームが意図した動きを実機で保ちました。' },
+      contributions: ['ゲームプレイのロジックとAIのステートマシンを実装しました。', 'ネットワーク対戦を実装し、Nintendo Switchへの移植を担当しました。', 'Spineの更新頻度を調整し、繰り返し描画するメッシュにGPUインスタンシングを適用しました。', 'Spineアニメーションをスプライトに置き換えるツールを開発しました。', '担当した開発は2026年2月の退職前にすべて終えました。'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · 商業アーケードアクション',
       summary: '1994年のアーケードゲームをグラフィックとマルチプレイを刷新してリメイクした作品です。',
       role: 'ネットコードとランキングの開発、家庭用ゲーム機への移植に参加',
-      note: 'GGPOベースのロールバックネットコードをC#に移植し、Nintendo Switchで動作するように調整しました。ディレイ方式のネットコードも別途実装しました。',
+      story: { problem: '公開されているGGPOはWindows向けのC++ライブラリで、UnityのC#プロジェクトやNintendo Switchではそのまま使えませんでした。', approach: 'GGPOのロールバックの仕組みをC#に移植し、Nintendo Switchで動くように調整しました。ディレイ方式のネットコードも別途実装しました。', result: 'Nintendo Switchでもロールバックネットコードが動作するようになりました。' },
       contributions: ['GGPOベースのロールバックネットコードをC#に移植し、Nintendo Switchに対応しました。', 'ディレイ方式のネットコードとランキングを実装しました。', '一部のボスの開発と家庭用ゲーム機への移植に参加しました。'],
     },
     ggmallstar: { title: 'GGMALLSTAR', type: '2人チーム · 対戦格闘', summary: '攻撃で星を集めると使える技が増える対戦格闘ゲームです。', role: 'UI、インベントリ、マップ、キャラクターAIを担当しました。', note: 'AIが技をつなげられるよう、ビヘイビアツリーにコンボ専用のリーフノードを追加しました。' },
@@ -66,14 +67,14 @@ const copy: Rows = {
       title: 'Hashire HEBEREKE: EX', type: 'CRT Games · 商业竞速动作游戏',
       summary: '使用不同角色的技能，在遍布道具和障碍的赛道上竞速。',
       role: '担任开发负责人，负责客户端和网络开发',
-      note: '为了在 Nintendo Switch 上保留 Spine 草地动画，我让播放相同动画的草地共享一份 Spine 网格，并用 GPU 实例化绘制。这样减少了 CPU 网格更新和绘制调用，在实机上保留了美术团队设计的动态效果。',
-      contributions: ['实现游戏玩法逻辑和 AI 状态机。', '实现联网玩法并负责 Nintendo Switch 移植。', '调整 Spine 更新频率，并用 GPU 实例化绘制重复网格。', '开发了可将 Spine 动画替换为精灵的工具。'],
+      story: { problem: '赛道中的草使用 Spine 动画，逐个更新网格的 CPU 开销和绘制调用在 Nintendo Switch 上负担较大。', approach: '播放相同动画的草共用一个代表性 Spine 网格，并通过 GPU 实例化一次绘制。', result: '无需减少或静止草丛，即可在实机上保留美术团队想要的动态效果。' },
+      contributions: ['实现游戏玩法逻辑和 AI 状态机。', '实现联网玩法并负责 Nintendo Switch 移植。', '调整 Spine 更新频率，并用 GPU 实例化绘制重复网格。', '开发了可将 Spine 动画替换为精灵的工具。', '我负责的开发工作在 2026 年 2 月离职前已全部完成。'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · 商业街机动作游戏',
       summary: '重制 1994 年的街机游戏，更新了画面并加入多人玩法。',
       role: '开发网络同步和排行榜，参与主机移植',
-      note: '我将基于 GGPO 的回滚网络代码移植到 C#，并适配 Nintendo Switch，同时单独实现了基于延迟的网络同步。',
+      story: { problem: '公开的 GGPO 是面向 Windows 的 C++ 库，无法直接用于 Unity C# 项目和 Nintendo Switch。', approach: '将 GGPO 的回滚结构移植到 C#，并调整至可在 Nintendo Switch 上运行，另外实现了延迟式网络代码。', result: '回滚网络代码得以在 Nintendo Switch 上运行。' },
       contributions: ['将基于 GGPO 的回滚网络代码移植到 C#，并适配 Nintendo Switch。', '实现基于延迟的网络同步与排行榜。', '参与部分首领的开发及主机移植。'],
     },
     ggmallstar: { title: 'GGMALLSTAR', type: '双人团队 · 格斗', summary: '击中对手可收集星星并解锁更多招式的格斗游戏。', role: '我负责界面、物品栏、地图和角色 AI。', note: '我在行为树中加入连招专用叶节点，使 AI 能够衔接招式。' },

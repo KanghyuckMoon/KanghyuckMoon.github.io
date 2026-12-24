@@ -56,7 +56,6 @@ const arcadeEntries = (locale: Locale): WorkEntry[] => webGames
 export const newestFirst = <T extends { addedAt: string }>(a: T, b: T) => b.addedAt.localeCompare(a.addedAt);
 
 export async function getWorkEntries(locale: Locale = 'ko') {
-  const t = strings(locale);
   const posts = await getCollection('blog');
   const portfolioPosts: WorkEntry[] = posts.flatMap(({ id, data }) => {
     const copy = demoCopy(id, locale);
@@ -65,10 +64,10 @@ export async function getWorkEntries(locale: Locale = 'ko') {
       category: 'demo',
       title: copy?.title ?? data.title,
       group: 'system',
-      type: t(data.portfolio.category, 'EPID Games portfolio', 'EPID Games向けポートフォリオ', 'EPID Games 作品集'),
+      type: 'Unity 6 · Spine · URP',
       addedAt: data.pubDate.toISOString(),
       summary: copy?.description ?? data.description,
-      stack: ['Unity', 'Spine', 'WebGL'],
+      stack: ['Unity', 'Spine', 'URP'],
       cover: data.portfolio.poster.src,
       href: pagePath('/blog/' + id + '/', locale),
     }] : [];

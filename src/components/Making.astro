@@ -1,0 +1,84 @@
+---
+import { makingFor, sites, x, xHandle } from '../data/links';
+import { localeFor, strings } from '../data/locale';
+const locale = localeFor(Astro.url.pathname);
+const t = strings(locale);
+const soon = t('개발 중', 'In development', '開発中', '开发中');
+const { main, sub } = makingFor(locale);
+---
+<section id="making" class="making" aria-labelledby="making-title">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">MOONSWORK</p>
+      <h2 id="making-title">{t('지금 만드는 것', 'What I’m Building Now', '制作中のもの', '正在制作')}</h2>
+    </div>
+    <div class="making-links">
+      <a class="button" href={x}>{t('작업 과정은 X에서', 'Follow along on X', '制作過程はXで', '在 X 上查看制作过程')} {xHandle} ↗</a>
+      {sites.moonswork.live && <a class="button" href={sites.moonswork.url}>moonswork.stream ↗</a>}
+    </div>
+  </div>
+  <p class="making-note">{t('AI(Claude)와 함께 만드는 개인 프로젝트입니다. 방향과 완성 기준을 제가 정하고, AI와 함께 구현합니다.',
+    'Personal projects made with AI (Claude). I set the direction and the quality bar, and build them together with AI.',
+    'AI（Claude）と一緒に作っている個人プロジェクトです。方向性と完成の基準は自分で決め、AIと一緒に実装しています。',
+    '与 AI（Claude）合作的个人项目。方向和完成标准由我决定，并与 AI 一起实现。')}</p>
+  <ul class="making-main">
+    {main.map(item => (
+      <li>
+        <span class="soon">{item.site?.live ? t('공개', 'Live', '公開中', '已公开') : soon}</span>
+        <h3>{item.title}</h3>
+        <p>{item.text}</p>
+        {item.site?.live && <a href={item.site.url}>{t('사이트 열기', 'Visit site', 'サイトを開く', '打开网站')} ↗</a>}
+      </li>
+    ))}
+  </ul>
+  <ul class="making-sub">
+    {sub.map(item => (
+      <li>
+        {item.video
+          ? <video data-loop src={item.video} poster={item.image} width="960" height="540" muted loop playsinline preload="none" controls aria-label={item.title}></video>
+          : <img src={item.image} width="960" height="540" alt={item.title} loading="lazy" decoding="async" />}
+        <div><h3>{item.title}</h3><p>{item.text}</p></div>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  // 화면에 들어왔을 때만 재생하고, 움직임 줄이기 설정이면 재생하지 않는다.
+  // 조작 막대는 마우스를 올리거나 초점이 갔을 때만 보인다.
+  document.querySelectorAll<HTMLVideoElement>('video[data-loop]').forEach(video => {
+    video.controls = false;
+    video.tabIndex = 0;
+    for (const type of ['pointerenter', 'focus', 'touchstart']) video.addEventListener(type, () => { video.controls = true; }, { passive: true });
+    for (const type of ['pointerleave', 'blur']) video.addEventListener(type, () => { video.controls = false; });
+  });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+      const video = target as HTMLVideoElement;
+      if (isIntersecting) video.play().catch(() => {});
+      else { video.pause(); video.load(); }
+    }), { threshold: .4 });
+    document.querySelectorAll('video[data-loop]').forEach(video => observer.observe(video));
+  }
+</script>
+<style>
+  .making{margin-top:clamp(2.2rem,5vw,3.6rem);padding-top:1.75rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+  .making h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.05em;line-height:1.2}
+  .making .section-head{margin-bottom:.8rem}
+  .making-links{display:flex;flex-wrap:wrap;gap:.5rem}
+  .making-links .button{font-size:.86rem}
+  .making-note{color:var(--muted);max-width:46rem;margin-bottom:1.2rem}
+  .making-main,.making-sub{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .making-main{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .making-main li{padding:1rem 1.1rem 1.15rem;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse at 0 0,#0053664d,transparent 70%),var(--panel)}
+  .making h3{font-size:1.12rem;margin-bottom:.35rem}
+  .making-main h3{margin-top:.6rem}
+  .making li p{color:var(--muted);font-size:.9rem}
+  .making li a{color:var(--accent);text-underline-offset:4px}
+  .soon{display:inline-block;padding:.08rem .5rem;border:1px solid var(--warm);border-radius:99px;color:#ff929d;font-size:.72rem}
+  .making-sub{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1rem}
+  .making-sub li{display:grid;grid-template-columns:52% minmax(0,1fr);align-items:center;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .making-sub :is(img,video){display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;background:#101927}
+  .making-sub li>div{padding:.8rem 1rem}
+  @media(max-width:860px){.making-main{grid-template-columns:repeat(2,minmax(0,1fr))}.making-sub{grid-template-columns:1fr}}
+  @media(max-width:480px){.making-main{gap:.7rem}.making-main li{padding:.8rem .85rem}.making-sub li{grid-template-columns:1fr}}
+</style>

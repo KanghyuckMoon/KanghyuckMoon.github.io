@@ -4,16 +4,14 @@ import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
 import FormattedDate from '../../components/FormattedDate.astro';
 import GameVideos from '../../components/GameVideos.astro';
 import PrivateBlogLink from '../../components/PrivateBlogLink.astro';
-import { isTemplatePost } from '../../data/blog';
 import { getFeed } from '../../data/feed';
-import { localeFor, pagePath, strings } from '../../data/locale';
+import { localeFor, strings } from '../../data/locale';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
-const blogTitle = t('게시글', 'Blog', 'ブログ', '博客');
+const blogTitle = t('블로그', 'Blog', 'ブログ', '博客');
 
 const description = t('개발 블로그와 작품 소개, 게임 영상과 공략을 모았습니다.', 'Development notes, projects, gameplay videos, and guides.', '開発の記録、作品紹介、プレイ動画や攻略をまとめています。', '开发笔记、作品介绍、游戏实况和攻略。');
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-const examples = posts.filter(isTemplatePost);
 const categories = {
   design: t('기획고찰', 'Game Design Reflections', '企画考察', '策划思考'),
   engineering: t('개발고찰', 'Development Reflections', '開発考察', '开发思考'),
@@ -27,7 +25,7 @@ const categories = {
 const feed = await getFeed(locale, posts);
 const sections = [
   { id: 'posts', title: t('전체 게시글', 'All Posts', 'すべての記事', '全部文章'), items: feed.slice(0, 5) },
-  ...Object.entries(categories).map(([id, title]) => ({ id, title, items: feed.filter(post => post.category === id) })),
+  ...Object.entries(categories).map(([id, title]) => ({ id, title, items: feed.filter(post => post.category === id) })).filter(section => section.items.length),
 ];
 ---
 <PortfolioLayout title={blogTitle + ' | ' + t('문강혁', 'Kanghyuck Moon', 'ムン・ガンヒョク', 'Kanghyuck Moon')} description={description}>
@@ -35,7 +33,7 @@ const sections = [
     <h1>{blogTitle}<span class="headline-dot">.</span></h1>
     <p class="lede">{description}</p>
     <div class="actions">
-      <button class="button primary" type="button" data-write>{t('글 쓰기', 'Write a post', '記事を書く', '写文章')} ＋</button>
+      <button class="button primary" type="button" data-write hidden>{t('글 쓰기', 'Write a post', '記事を書く', '写文章')} ＋</button>
       <PrivateBlogLink />
     </div>
     <dialog aria-labelledby="write-title"
@@ -61,7 +59,6 @@ const sections = [
     <div class="feeds">
     {sections.map(section => <section class="blog-section" aria-labelledby={section.id}>
       <div class="feed-head"><h2 id={section.id}>{section.title}</h2><span>{section.items.length}</span></div>
-      {!section.items.length && <p class="empty">{t('아직 게시글이 없습니다.', 'No posts yet.', 'まだ記事がありません。', '暂无文章。')}</p>}
       <ul class="posts"  tabindex="0" aria-labelledby={section.id}>
         {section.items.map(post => (
           <li>
@@ -78,7 +75,6 @@ const sections = [
     </section>)}
     </div>
     <GameVideos />
-    {examples.length > 0 && <details class="examples"><summary>{t('기존 Astro 예제 글', 'Astro Sample Posts', 'Astroのサンプル記事', 'Astro 示例文章')}</summary><ul>{examples.map(post => <li><a href={pagePath('/blog/' + post.id + '/', locale)}>{post.data.title}</a></li>)}</ul></details>}
   </article>
 </PortfolioLayout>
 <script>
@@ -94,6 +90,8 @@ const sections = [
     });
     if (!response.ok) throw Error();
   }
+  // 글 쓰기 버튼은 주인만 쓰므로 /blog/?write 로 열었을 때만 보인다.
+  document.querySelector<HTMLElement>('[data-write]')!.hidden = !new URLSearchParams(location.search).has('write');
   document.querySelector('[data-write]')?.addEventListener('click', async () => {
     dialog.showModal();
     if (busy) return;
@@ -144,7 +142,6 @@ const sections = [
   .feeds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
   .blog-section:first-child{grid-column:1/-1}
   .blog-section:first-child .posts{max-height:none}
-  .empty{color:var(--muted);font-size:.9rem}
   .feed-head span{color:var(--accent)}
   .posts img{grid-column:1;grid-row:1/4;align-self:center;width:76px;height:52px;object-fit:cover;border-radius:7px;background:#18212b}
   .posts img[src="/portfolio-mark.svg"]{object-fit:contain}
@@ -153,10 +150,10 @@ const sections = [
   .feed-head h2{scroll-margin-top:1rem}
   .posts{max-height:min(25rem,60vh);overflow-y:auto;scrollbar-color:var(--accent) var(--panel);padding-right:.7rem}
   .actions:empty{display:none}
-  .blog-section,.examples{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
+  .blog-section{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line)}
   .feed-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.5rem 1rem;margin-bottom:.65rem}
   .feed-head h2{font-size:clamp(1.35rem,3.5vw,2rem);letter-spacing:-.04em}
-  .feed-head a,.examples a{color:var(--accent);text-underline-offset:4px}
+  .feed-head a{color:var(--accent);text-underline-offset:4px}
   .posts{list-style:none;margin:0;padding:0}
   .posts li{border-bottom:1px solid var(--edge)}
   .posts a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.15rem .65rem;padding:.65rem .3rem;text-decoration:none;border-radius:5px}
@@ -167,5 +164,4 @@ const sections = [
   .feed-meta span{color:var(--accent)}
   .posts strong{grid-column:2;font-size:1.03rem}
   .feed-arrow{grid-column:3;grid-row:2;color:var(--accent)}
-  .examples summary{cursor:pointer}
 </style>
