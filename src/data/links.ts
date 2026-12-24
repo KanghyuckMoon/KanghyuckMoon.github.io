@@ -7,7 +7,7 @@ export const x = 'https://x.com/Bx23pikmin';
 export const youtube = 'https://www.youtube.com/channel/UCShwBIXYUcIGtGz_tNENRrA';
 
 // 값을 넣으면 홈·소개·하단에 연락 버튼이 나타납니다.
-export const email: string | undefined = undefined;
+export const email: string | undefined = 'moonkanghyuck@gmail.com';
 export const resume: string | undefined = undefined;
 
 // 공개하면 live를 true로 바꿉니다. 그 전에는 링크 없이 "개발 중"으로 표시합니다.

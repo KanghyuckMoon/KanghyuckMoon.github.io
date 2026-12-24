@@ -17,10 +17,10 @@ const { main, sub } = makingFor(locale);
       {sites.moonswork.live && <a class="button" href={sites.moonswork.url}>moonswork.stream ↗</a>}
     </div>
   </div>
-  <p class="making-note">{t('AI(Claude)와 함께 만드는 개인 프로젝트입니다. 무엇을 만들지와 합격 기준은 제가 정하고, 구현은 AI와 진행합니다.',
-    'Personal projects made with AI (Claude). I decide what to build and what counts as good enough, and work with AI on the implementation.',
-    'AI（Claude）と一緒に作っている個人プロジェクトです。何を作るか、どこまでを合格とするかは自分で決め、実装はAIと進めています。',
-    '与 AI（Claude）合作的个人项目。做什么、达到什么标准由我决定，实现部分与 AI 一起完成。')}</p>
+  <p class="making-note">{t('AI(Claude)와 함께 만드는 개인 프로젝트입니다. 방향과 완성 기준을 제가 정하고, AI와 함께 구현합니다.',
+    'Personal projects made with AI (Claude). I set the direction and the quality bar, and build them together with AI.',
+    'AI（Claude）と一緒に作っている個人プロジェクトです。方向性と完成の基準は自分で決め、AIと一緒に実装しています。',
+    '与 AI（Claude）合作的个人项目。方向和完成标准由我决定，并与 AI 一起实现。')}</p>
   <ul class="making-main">
     {main.map(item => (
       <li>

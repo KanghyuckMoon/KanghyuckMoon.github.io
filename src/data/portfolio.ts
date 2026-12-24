@@ -29,6 +29,7 @@ export const projects: Project[] = [
         '네트워크 플레이를 구현하고 Nintendo Switch 포팅을 맡았습니다.',
         'Spine 갱신 빈도를 조절하고, 같은 메시를 반복 렌더링하는 데 GPU Instancing을 적용했습니다.',
         'Spine 애니메이션을 스프라이트로 대체할 수 있는 도구를 개발했습니다.',
+        '맡은 개발은 2026년 2월 퇴사 전에 모두 마쳤습니다.',
       ],
       story: {
         problem: '코스 곳곳의 잔디가 Spine 애니메이션이라, 메시를 각각 갱신하는 CPU 비용과 드로우콜이 Nintendo Switch에서 부담이 됐습니다.',

@@ -36,6 +36,7 @@ const { Content } = await render(post);
 	{demo ? (
 		<>
 			<p>{t('기술 요약', 'Technical overview', '技術概要', '技术概览')} · {demo.description}</p>
+			<p>{t('셰이더 코드를 작성할 때는 AI의 도움을 받았습니다.', 'I used AI assistance when writing the shader code.', 'シェーダーコードの作成ではAIの助けを借りました。', '编写着色器代码时使用了 AI 辅助。')}</p>
 			{demo.sections.map(([title, body], index) => (
 				<section>
 					<h2>{title}</h2>

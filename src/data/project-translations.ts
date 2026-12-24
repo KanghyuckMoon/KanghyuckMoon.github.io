@@ -14,7 +14,7 @@ const copy: Rows = {
       summary: 'Race through courses full of items and obstacles with characters who each have their own abilities.',
       role: 'Development lead and owner of client and network programming',
       story: { problem: 'Grass across the courses is animated with Spine, so updating every mesh and issuing every draw call was a heavy cost on Nintendo Switch.', approach: 'Grass patches playing the same animation share one representative Spine mesh and are drawn together with GPU instancing.', result: 'The art team’s intended motion runs on real hardware without removing or freezing the grass.' },
-      contributions: ['Implemented gameplay logic and AI state machines.', 'Implemented network play and handled the Nintendo Switch port.', 'Adjusted Spine update frequency and used GPU instancing to draw repeated meshes.', 'Built a tool that can replace Spine animations with sprites.'],
+      contributions: ['Implemented gameplay logic and AI state machines.', 'Implemented network play and handled the Nintendo Switch port.', 'Adjusted Spine update frequency and used GPU instancing to draw repeated meshes.', 'Built a tool that can replace Spine animations with sprites.', 'Finished all of my development work before leaving in February 2026.'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · Commercial arcade action',
@@ -41,7 +41,7 @@ const copy: Rows = {
       summary: 'キャラクターごとの技を使いながら、アイテムや障害物があるコースを走るレースアクションです。',
       role: '開発リード、クライアントとネットワークの開発を担当',
       story: { problem: 'コースの草がSpineアニメーションのため、メッシュを個別に更新するCPUコストとドローコールがNintendo Switchで負担になっていました。', approach: '同じアニメーションを再生する草で代表のSpineメッシュを共有し、GPUインスタンシングでまとめて描画しました。', result: '草を減らしたり止めたりせず、アートチームが意図した動きを実機で保ちました。' },
-      contributions: ['ゲームプレイのロジックとAIのステートマシンを実装しました。', 'ネットワーク対戦を実装し、Nintendo Switchへの移植を担当しました。', 'Spineの更新頻度を調整し、繰り返し描画するメッシュにGPUインスタンシングを適用しました。', 'Spineアニメーションをスプライトに置き換えるツールを開発しました。'],
+      contributions: ['ゲームプレイのロジックとAIのステートマシンを実装しました。', 'ネットワーク対戦を実装し、Nintendo Switchへの移植を担当しました。', 'Spineの更新頻度を調整し、繰り返し描画するメッシュにGPUインスタンシングを適用しました。', 'Spineアニメーションをスプライトに置き換えるツールを開発しました。', '担当した開発は2026年2月の退職前にすべて終えました。'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · 商業アーケードアクション',
@@ -68,7 +68,7 @@ const copy: Rows = {
       summary: '使用不同角色的技能，在遍布道具和障碍的赛道上竞速。',
       role: '担任开发负责人，负责客户端和网络开发',
       story: { problem: '赛道中的草使用 Spine 动画，逐个更新网格的 CPU 开销和绘制调用在 Nintendo Switch 上负担较大。', approach: '播放相同动画的草共用一个代表性 Spine 网格，并通过 GPU 实例化一次绘制。', result: '无需减少或静止草丛，即可在实机上保留美术团队想要的动态效果。' },
-      contributions: ['实现游戏玩法逻辑和 AI 状态机。', '实现联网玩法并负责 Nintendo Switch 移植。', '调整 Spine 更新频率，并用 GPU 实例化绘制重复网格。', '开发了可将 Spine 动画替换为精灵的工具。'],
+      contributions: ['实现游戏玩法逻辑和 AI 状态机。', '实现联网玩法并负责 Nintendo Switch 移植。', '调整 Spine 更新频率，并用 GPU 实例化绘制重复网格。', '开发了可将 Spine 动画替换为精灵的工具。', '我负责的开发工作在 2026 年 2 月离职前已全部完成。'],
     },
     'snow-bros-2-special': {
       title: 'SNOW BROS. 2 SPECIAL', type: 'CRT Games · 商业街机动作游戏',
