@@ -12,7 +12,7 @@ export const resume: string | undefined = undefined;
 
 // 공개하면 live를 true로 바꿉니다. 그 전에는 링크 없이 "개발 중"으로 표시합니다.
 export const sites = {
-  moonswork: { url: 'https://moonswork.stream/', live: false },
+  moonswork: { url: 'https://moonswork.stream/', live: true },
   galateapage: { url: 'https://galateapage.moonswork.stream/', live: false },
 };
 
