@@ -24,6 +24,7 @@ const categories = {
 };
 const feed = await getFeed(locale, posts);
 const sections = [
+  { id: 'posts', title: t('전체 게시글', 'All Posts', 'すべての記事', '全部文章'), items: feed.slice(0, 5) },
   ...Object.entries(categories).map(([id, title]) => ({ id, title, items: feed.filter(post => post.category === id) })).filter(section => section.items.length),
 ];
 ---
@@ -65,7 +66,7 @@ const sections = [
               <img src={post.cover || "/portfolio-mark.svg"} alt="" width="76" height="52" loading="lazy" />
               <span class="feed-meta"><span>{categories[post.category]}</span><FormattedDate date={post.date} /></span>
               <strong>{post.title}</strong>
-              {section.id === 'demo' && <span class="feed-summary">{post.description}</span>}
+              {section.id === 'posts' && <span class="feed-summary">{post.description}</span>}
               <span class="feed-arrow" aria-hidden="true">↗</span>
             </a>
           </li>

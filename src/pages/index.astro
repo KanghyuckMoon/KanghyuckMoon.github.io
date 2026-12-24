@@ -17,7 +17,10 @@ import '../styles/home.css';
 const locale = localeFor(Astro.url.pathname);
 const t = strings(locale);
 const link = (href: string) => pagePath(href, locale);
-const demos = (await getFeed(locale)).filter(post => post.category === 'demo');
+const feed = await getFeed(locale);
+const demos = feed.filter(post => post.category === 'demo');
+// 블로그에 직접 쓴 글이 있을 때만 홈에 보인다. 작품과 데모는 위쪽 구역에 이미 있다.
+const recent = feed.filter(post => !['demo', 'commercial', 'personal'].includes(post.category)).slice(0, 4);
 const releases = projects.filter(project => project.commercial).map(project => projectFor(project, locale));
 const strengths = [
   { title: t('네트워크', 'Networking', 'ネットワーク', '网络'), text: t('GGPO 기반 롤백 넷코드를 C#으로 포팅해 Nintendo Switch에서 동작하게 하고, 딜레이 넷코드와 리더보드를 구현했습니다.', 'Ported GGPO-based rollback netcode to C# and got it running on Nintendo Switch, and built delay-based netcode and leaderboards.', 'GGPOベースのロールバックネットコードをC#に移植してNintendo Switchで動作させ、ディレイ方式とランキングも実装しました。', '将基于 GGPO 的回滚网络代码移植到 C# 并在 Nintendo Switch 上运行，还实现了延迟式网络代码和排行榜。'), href: '/work/snow-bros-2-special/', label: t('스노우 브라더스 2 스페셜', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL', 'SNOW BROS. 2 SPECIAL') },
@@ -99,6 +102,15 @@ const latestWork = (await getWorkEntries(locale)).slice(0, 3);
         </ul>
       </section>
       <Making />
+      {recent.length > 0 && <aside class="recent-feed">
+        <header><h2>{t('최근 글','Latest Posts','最新記事','最新文章')}</h2><a href={link('/blog/')}>{t('전체 보기','View all','一覧へ','查看全部')} →</a></header>
+        <div class="recent-list">
+          {recent.map(post => <a href={post.href}>
+            <img src={post.cover || '/portfolio-mark.svg'} width="56" height="40" alt="" />
+            <span><strong>{post.title}</strong><FormattedDate date={post.date} /></span>
+          </a>)}
+        </div>
+      </aside>}
     </div>
 
     <div class="shell motion-library">
