@@ -60,12 +60,13 @@ export function makingFor(locale: Locale) {
           '刃の軌道と物質の性質を数値で決めると、炎・水・雷の斬撃を描き、UnityとGodot用のフリップブックに書き出します。',
           '用数值设定刀刃轨迹和物质特性，即可绘制火、水、雷的斩击，并导出为 Unity 和 Godot 可用的序列帧。'),
         image: '/media/making/slash.webp', video: '/media/making/slash.mp4',
+        repo: 'https://github.com/KanghyuckMoon/slashfx',
       },
       {
         title: t('몬스터 디플로돈', 'Diplodon the Monster', 'モンスター「ディプロドン」', '怪物 Diplodon'),
         text: t('갈라테아모델러로 만들고 있는 몬스터입니다.', 'A monster being made with Galatea Modeler.', 'ガラテアモデラーで制作中のモンスターです。', '正在用 Galatea Modeler 制作的怪物。'),
         image: '/media/making/diplodon.webp',
       },
-    ] as { title: string; text: string; image: string; video?: string }[],
+    ] as { title: string; text: string; image: string; video?: string; repo?: string }[],
   };
 }
